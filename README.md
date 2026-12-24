@@ -135,4 +135,8 @@ This is a student project built with a lot of help from AI (Anthropic's Claude),
 - **Sarvin02:** the idea and goals, running the fine-tune on their own GPU, exporting the model, running the evaluations, and deciding what to do next.
 - **Claude:** most of the code, including the question generator and `eval.py`, plus the training settings, most of the error analysis, and the first drafts of these docs.
 
+## License
+
+[MIT](LICENSE)
+
 SAT is a trademark of the College Board, which is not affiliated with and does not endorse this project.
