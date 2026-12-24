@@ -1,18 +1,67 @@
 # SAT Coach
 
-A free SAT tutor built on a small fine-tuned language model. The goal is for the model to run on the
-student's own computer, inside the browser, so they can study without internet, accounts or fees.
+**A free SAT tutor that runs on the student's own computer.**
 
-**Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
-The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)).
-The website has not been started.
+SAT Coach is a study website built around a small language model fine-tuned to teach the digital SAT.
+The student will open the site, download the model once (roughly 1 GB), and from then on study with
+no internet, no account and no fees. The model will run inside the browser on the student's own
+graphics hardware.
 
-## Objectives
+> **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
+> The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)), and
+> **the website has not been started**. Product features below are planned unless marked otherwise.
 
-- **Free and offline.** Download the model once, then study with no connection (WebGPU in the browser).
-- **Accurate.** Every training question is original, and its answer is checked by code. No College Board questions are used.
-- **A tutor, not an answer key.** Solve step by step, explain a student's specific mistake, give hints, write new practice questions and build study plans.
-- **Measured.** A fine-tune ships only if it beats the untrained model on held-out questions.
+## Why build it
+
+- **Cost.** Tutoring and many prep tools cost money. Here each student's computer does the work, so there is no per-question server bill to pass on.
+- **Access.** Once downloaded, it is meant to work on a bus, in a library with bad Wi-Fi, or in a home without reliable internet.
+- **Privacy.** Questions, mistakes and progress are meant to stay on the student's device.
+- **Trust.** Small models make math mistakes and sound confident doing it. A tutor that teaches a wrong method is worse than none, so accuracy is measured before anything ships.
+
+## What the tutor will do
+
+| Feature | What the student gets | Status |
+|---|---|---|
+| Step-by-step solutions | A worked explanation in short, clear steps, ending in a clear answer | In training data, being improved |
+| "Why was I wrong?" | An explanation of the specific mistake behind the choice they picked, then the right method | In training data |
+| Hints | One nudge forward without giving away the answer | In training data |
+| New practice questions | Fresh questions by skill and difficulty, with answers checked by code | Python generator built, website version planned |
+| Study plans | A plan built from the student's weak areas | In training data |
+| Missed-question review | A saved list of missed questions to retry | Planned |
+| Progress tracking | Strengths and gaps by SAT skill, stored on the device | Planned |
+
+"In training data" means the model has been trained on examples of that task. So far only solving has been scored.
+
+### A typical session (planned)
+
+1. Pick a skill, such as linear equations, or let the study plan choose one.
+2. Answer a practice question that was built and checked by code.
+3. If it's wrong, see the specific mistake that leads to that choice, then the right method.
+4. Try a similar question. Missed ones come back later for review.
+
+### How it stays accurate
+
+- **Code writes the template questions, not the model.** Each template picks the answer first, builds the question around it, then checks the answer a second way.
+- **Each wrong choice has a reason.** Template choices come from named errors, such as using the diameter as the radius, so feedback can be specific.
+- **No College Board questions.** Its guidelines forbid training AI on its content, so everything here is original.
+- **Measured before release.** A fine-tune ships only if it beats the untrained model on held-out questions.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[Question generator] --> B[Training chats]
+  A --> C[Held-out test set]
+  B --> D[Fine-tune with Unsloth]
+  D --> E{Beats the base model?}
+  C --> E
+  E -- no --> A
+  E -- yes --> F[Export for the browser]
+  F --> G[Website, runs offline]
+```
+
+Everything up to the "Beats the base model?" check exists today. The last two boxes are planned.
+[docs/DESIGN.md](docs/DESIGN.md) explains the choices behind it.
 
 ## What's here
 
@@ -21,6 +70,7 @@ The website has not been started.
 | [`question-generator/`](question-generator/) | Python generator (36 templates, no dependencies), the dataset, and `eval.py` |
 | [`training/`](training/) | Unsloth Studio settings for the QLoRA fine-tune, with a comment on each one |
 | [`results/`](results/) | Every reply from the base and fine-tuned models on the test set |
+| [`docs/`](docs/) | [Design choices](docs/DESIGN.md) and a [training guide](docs/TRAINING.md) |
 
 The dataset has 5,700 verified training questions, which become 10,487 training chats, plus 412 held-out test questions.
 
@@ -74,6 +124,8 @@ python tests/selftest.py      # build and check questions from every template
 python eval.py --compare ../results/base.json ../results/finetuned-v2.json
 ```
 
-The [generator README](question-generator/README.md) covers making the dataset and scoring a model.
+The [generator README](question-generator/README.md) covers making the dataset, and the
+[training guide](docs/TRAINING.md) covers fine-tuning and scoring a model. To help out, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 SAT is a trademark of the College Board, which is not affiliated with and does not endorse this project.
