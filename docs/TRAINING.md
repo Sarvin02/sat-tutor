@@ -41,9 +41,24 @@ python eval.py --compare results/base.json results/tuned.json
 
 Each run took a little over 20 minutes. Close Unsloth first so the model gets the whole GPU.
 
-**Then read the wrong answers.** `eval.py` is strict and only counts the `Answer:` line, so a model can
-be marked wrong after solving a question correctly. That is how the first result turned out to be
-misleading.
+`eval.py` prints two scores. **Right value** counts a correct answer however it was written, so it measures
+solving. **Strict** also needs the answer on the `Answer:` line, so it measures solving and format together.
+Compare models on right value first. The last lines of `--compare` say whether a difference could be luck.
+
+**Then read the wrong answers** in the results file. They show what the training data needs next.
+
+## Choosing a base model
+
+Test the untrained models before spending hours on training. Thinking runs are slow, so use a fixed
+sample of the same questions:
+
+```bash
+ollama pull qwen3.5:2b-q8_0
+python eval.py --endpoint http://localhost:11434/v1@qwen3.5:2b-q8_0 --out results/qwen35-off.json
+python eval.py --endpoint http://localhost:11434/v1@qwen3.5:2b-q8_0 --think on --sample 100 --out results/qwen35-on.json
+```
+
+"Replies cut off" counts answers that hit the length limit, usually because the model went round in circles.
 
 ## What v2 taught us
 

@@ -82,12 +82,13 @@ tested on the same 412 questions as 8-bit GGUF files in Ollama, with thinking tu
 | Scoring | Base | Fine-tuned (v2) |
 |---|---|---|
 | Strict: right answer on the `Answer:` line | 82.5% (340) | **85.7% (353)** |
-| Lenient: right answer in any form | **90.8% (374)** | 85.9% (354) |
+| Right value: right answer in any form | **91.0% (375)** | 85.7% (353) |
 
-The strict score makes the fine-tune look better, but that is misleading. On 34 questions the base model
+The strict score makes the fine-tune look better, but that is misleading. On 35 questions the base model
 reached the right answer and then wrote it in the wrong form, such as "Answer: C" on a question with no
-choices. Those 34 were found by reading its replies and are listed in
-[`base-value-credit.csv`](results/base-value-credit.csv). The same check on the fine-tuned model's replies added one.
+choices. `eval.py` now reports both scores. Its right-value rule is tested against 34 base replies that were
+checked by reading them ([`base-value-credit.csv`](results/base-value-credit.csv)). The 35th answered 16.714,
+which is right but one digit too long for the SAT's answer box.
 
 **So v2 learned the answer format but got worse at solving.** The clearest case is systems of
 two linear equations, where the base model gets 19 of 20 right and v2 gets 8. The likely cause is that
@@ -109,7 +110,9 @@ Strict scores by section:
 - [x] Evaluation script, with base and fine-tuned scores
 - [x] First measured fine-tune (v2) and error analysis
 - [ ] Better data: full arithmetic steps, more varied grammar and transition questions
-- [ ] Fairer evaluation: score the value and the format separately, with more hand-written questions
+- [x] Fairer scoring: right value and format reported separately
+- [ ] More hand-written test questions
+- [ ] Compare untrained Qwen3-1.7B and Qwen3.5-2B, with thinking off and on
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
 - [ ] Website: tutor chat, practice, missed-question review and study plans
@@ -121,6 +124,7 @@ Needs Python 3.12 or newer.
 ```bash
 cd question-generator
 python tests/selftest.py      # build and check questions from every template
+python -m unittest discover tests   # check the scoring rules
 python eval.py --compare ../results/base.json ../results/finetuned-v2.json
 ```
 

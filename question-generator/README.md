@@ -110,8 +110,10 @@ python eval.py --endpoint http://localhost:11434/v1@<your tuned>  --out results/
 python eval.py --compare results/base.json results/tuned.json
 ```
 
-This reports accuracy overall and by section, domain, difficulty and source, plus how often the
-model produced a parseable `Answer:` line. The **"hand-written/teacher" source row is the honest
+This reports two scores: **right value** (the correct answer in any form) and **strict** (the correct answer
+on the `Answer:` line), split by section, domain, difficulty and source. Add `--think on` to test a model
+with hidden thinking, and `--sample 100` for a shorter run on a fixed mix of questions.
+The **"hand-written/teacher" source row is the honest
 number.** Template test items share structure with training data, so high scores there partly
 reflect pattern-matching. If the tuned model improves on templates but drops on hand-written
 items, it is overfitting: lower the epochs or the template share.
