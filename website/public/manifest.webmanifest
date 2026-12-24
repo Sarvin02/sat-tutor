@@ -1,0 +1,11 @@
+{
+  "name": "SAT Coach",
+  "short_name": "SAT Coach",
+  "description": "A free SAT tutor that runs on your own computer, online or off.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef5f0",
+  "theme_color": "#0b6b50",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -3,13 +3,13 @@
 **A free SAT tutor that runs on the student's own computer.**
 
 SAT Coach is a study website built around a small language model fine-tuned to teach the digital SAT.
-The student will open the site, download the model once (roughly 1 GB), and from then on study with
-no internet, no account and no fees. The model will run inside the browser on the student's own
+The student opens the site, downloads the model once (about 1.4 GB), and from then on studies with
+no internet, no account and no fees. The model runs inside the browser on the student's own
 graphics hardware.
 
 > **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
-> The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)), and
-> **the website has not been started**. Product features below are planned unless marked otherwise.
+> The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)). A **first version of
+> [the website](website/)** works, with a stock model standing in for the fine-tuned one. It isn't hosted yet.
 
 ## Why build it
 
@@ -18,21 +18,21 @@ graphics hardware.
 - **Privacy.** Questions, mistakes and progress are meant to stay on the student's device.
 - **Trust.** Small models make math mistakes and sound confident doing it. A tutor that teaches a wrong method is worse than none, so accuracy is measured before anything ships.
 
-## What the tutor will do
+## What the tutor does
 
 | Feature | What the student gets | Status |
 |---|---|---|
-| Step-by-step solutions | A worked explanation in short, clear steps, ending in a clear answer | In training data, being improved |
-| "Why was I wrong?" | An explanation of the specific mistake behind the choice they picked, then the right method | In training data |
-| Hints | One nudge forward without giving away the answer | In training data |
-| New practice questions | Fresh questions by skill and difficulty, with answers checked by code | Python generator built, website version planned |
-| Study plans | A plan built from the student's weak areas | In training data |
-| Missed-question review | A saved list of missed questions to retry | Planned |
-| Progress tracking | Strengths and gaps by SAT skill, stored on the device | Planned |
+| Step-by-step solutions | A worked explanation in short, clear steps, ending in a clear answer | Checked by code for practice questions. For pasted questions, by the stock model |
+| "Why was I wrong?" | An explanation of the specific mistake behind the choice they picked, then the right method | On the website, checked by code |
+| Hints | One nudge forward without giving away the answer | On the website |
+| Practice questions | 5,700 questions by skill and difficulty, with answers checked by code | On the website |
+| Study plans | A plan built from the student's weak areas | On the website |
+| Missed-question review | Missed questions come back after 1, 3, 7 and 14 days | On the website |
+| Progress tracking | Strengths and gaps by SAT skill, stored on the device | On the website |
 
-"In training data" means the model has been trained on examples of that task. So far only solving has been scored.
+The fine-tuned model has also been trained on solving, explaining mistakes, hints and study plans. So far only solving has been scored.
 
-### A typical session (planned)
+### A typical session
 
 1. Pick a skill, such as linear equations, or let the study plan choose one.
 2. Answer a practice question that was built and checked by code.
@@ -60,7 +60,7 @@ flowchart LR
   F --> G[Website, runs offline]
 ```
 
-Everything up to the "Beats the base model?" check exists today. The last two boxes are planned.
+Everything up to the "Beats the base model?" check exists, and so does the website. The export step is planned.
 [docs/DESIGN.md](docs/DESIGN.md) explains the choices behind it.
 
 ## What's here
@@ -68,6 +68,7 @@ Everything up to the "Beats the base model?" check exists today. The last two bo
 | Folder | Contents |
 |---|---|
 | [`question-generator/`](question-generator/) | Python generator (36 templates, no dependencies), the dataset, and `eval.py` |
+| [`website/`](website/) | The study site, with a guide to what each file does |
 | [`training/`](training/) | Unsloth Studio settings for the QLoRA fine-tune, with a comment on each one |
 | [`results/`](results/) | Every reply from the base and fine-tuned models on the test set |
 | [`docs/`](docs/) | [Design choices](docs/DESIGN.md) and a [training guide](docs/TRAINING.md) |
@@ -112,7 +113,9 @@ Strict scores by section:
 - [ ] Fairer evaluation: score the value and the format separately, with more hand-written questions
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
-- [ ] Website: tutor chat, practice, missed-question review and study plans
+- [x] Website, first version: tutor chat, practice, missed-question review and study plans
+- [ ] Put the website online
+- [ ] Swap in the fine-tuned model
 
 ## Try it
 
@@ -124,6 +127,14 @@ python tests/selftest.py      # build and check questions from every template
 python eval.py --compare ../results/base.json ../results/finetuned-v2.json
 ```
 
+To run the website (needs Node.js 22 or newer):
+
+```bash
+cd website
+npm install
+npm run dev
+```
+
 The [generator README](question-generator/README.md) covers making the dataset, and the
 [training guide](docs/TRAINING.md) covers fine-tuning and scoring a model. To help out, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -133,7 +144,7 @@ The [generator README](question-generator/README.md) covers making the dataset, 
 This is a student project built with a lot of help from AI (Anthropic's Claude), and the commits list it as co-author.
 
 - **Sarvin02:** the idea and goals, running the fine-tune on their own GPU, exporting the model, running the evaluations, and deciding what to do next.
-- **Claude:** most of the code, including the question generator and `eval.py`, plus the training settings, most of the error analysis, and the first drafts of these docs.
+- **Claude:** most of the code, including the question generator, `eval.py` and the website, plus the training settings, most of the error analysis, and the first drafts of these docs.
 
 ## License
 

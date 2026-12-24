@@ -1,0 +1,161 @@
+// Runs the model. This is a "web worker": a second thread, so the page stays smooth while the
+// model thinks. The page talks to it by messages (see tutor.js for the other end).
+import {
+  AutoModelForCausalLM,
+  AutoTokenizer,
+  InterruptableStoppingCriteria,
+  ModelRegistry,
+  TextStreamer,
+  env,
+} from '@huggingface/transformers';
+import { SYSTEM_PROMPT } from '../generated/system-prompt.js';
+import * as store from './model-store.js';
+
+const MAX_PROMPT_TOKENS = 3000; // older messages are dropped past this, to save memory
+const MAX_REPLY_TOKENS = 1024;
+
+let siteUrl;
+let model;
+let tokenizer;
+let loading; // shared by callers, so two questions in a row don't load the model twice
+let downloadStop;
+const stopper = new InterruptableStoppingCriteria();
+
+const fileUrl = (id, file) => env.remoteHost + env.remotePathTemplate.replace('{model}', id).replace('{revision}', 'main') + file;
+const engineUrls = () => ({
+  mjs: new URL('ort/ort-wasm-simd-threaded.asyncify.mjs', siteUrl).href,
+  wasm: new URL('ort/ort-wasm-simd-threaded.asyncify.wasm', siteUrl).href,
+});
+
+const actions = {
+  /** Finds out what this computer can do. */
+  async check({ baseUrl, modelHost }) {
+    siteUrl = baseUrl;
+    if (modelHost) env.remoteHost = modelHost;
+    env.allowLocalModels = false;
+    env.useWasmCache = false; // the service worker saves the engine
+    env.useCustomCache = true;
+    env.customCache = { match: store.openFile, put: async () => {} }; // download() does the saving
+    env.backends.onnx.wasm.wasmPaths = engineUrls();
+    const adapter = await self.navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' });
+    return { webgpu: Boolean(adapter), halfPrecision: Boolean(adapter?.features.has('shader-f16')) };
+  },
+
+  async saved({ model }) {
+    const record = await store.readRecord(model);
+    return record && { bytes: record.bytes, complete: record.complete };
+  },
+
+  async download({ model }, report) {
+    downloadStop = new AbortController();
+    const { signal } = downloadStop;
+    // Only one tab may download at a time, or both would fetch the same gigabyte.
+    return navigator.locks.request('sat-coach-download', { ifAvailable: true }, async (lock) => {
+      if (!lock) throw new Error('Another SAT Coach tab is already downloading. Wait for it to finish, then reload this page.');
+      const list = await ModelRegistry.get_files(model.id, { dtype: model.dtype, device: 'webgpu', include_processor: false });
+      const files = [...new Set(list)].map((f) => fileUrl(model.id, f));
+      await store.writeRecord(model, { files, bytes: 0, complete: false });
+      // Small files first, so the one big file drives the progress bar.
+      files.sort((a, b) => /\.onnx/.test(a) - /\.onnx/.test(b));
+      let finished = 0;
+      let last = 0;
+      for (const url of files) {
+        finished += await store.downloadFile(url, {
+          signal,
+          onProgress: (loaded, total) => {
+            if (Date.now() - last < 200) return;
+            last = Date.now();
+            report({ loaded: finished + loaded, total: Math.max(model.bytes, finished + total) });
+          },
+        });
+      }
+      await Promise.all(Object.values(engineUrls()).map(async (url) => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('The engine that runs the model did not download.');
+        await response.arrayBuffer();
+      }));
+      await store.writeRecord(model, { files, bytes: finished, complete: true });
+      return { bytes: finished };
+    });
+  },
+
+  async stopDownload() {
+    downloadStop?.abort(new DOMException('Download paused.', 'AbortError'));
+  },
+
+  load({ model: choice }) {
+    loading ??= (async () => {
+      tokenizer = await AutoTokenizer.from_pretrained(choice.id, { local_files_only: true });
+      model = await AutoModelForCausalLM.from_pretrained(choice.id, {
+        dtype: choice.dtype,
+        device: 'webgpu',
+        local_files_only: true,
+      });
+    })().catch((error) => {
+      loading = null;
+      throw error;
+    });
+    return loading;
+  },
+
+  async unload() {
+    await model?.dispose();
+    model = tokenizer = loading = null;
+  },
+
+  async remove({ model: choice }) {
+    await actions.unload();
+    await store.deleteModel(choice);
+  },
+
+  async reply({ messages }, report) {
+    stopper.reset();
+    const inputs = fitPrompt(messages);
+    const streamer = new TextStreamer(tokenizer, {
+      skip_prompt: true,
+      skip_special_tokens: true,
+      callback_function: (text) => report({ text }),
+    });
+    const output = await model.generate({
+      ...inputs,
+      max_new_tokens: MAX_REPLY_TOKENS,
+      do_sample: false, // always the likeliest next word: same as our evaluation, and best for math
+      streamer,
+      stopping_criteria: stopper,
+    });
+    const tokens = output.dims.at(-1) - inputs.input_ids.dims.at(-1);
+    return { cutOff: !stopper.interrupted && tokens >= MAX_REPLY_TOKENS };
+  },
+
+  async stopReply() {
+    stopper.interrupt();
+  },
+};
+
+/** Turns the chat into tokens, dropping the oldest follow-ups if it has grown too long. */
+function fitPrompt(messages) {
+  const encode = (list) =>
+    tokenizer.apply_chat_template([{ role: 'system', content: SYSTEM_PROMPT }, ...list], {
+      add_generation_prompt: true,
+      enable_thinking: false, // the model is trained and tested with thinking off
+      return_dict: true,
+    });
+  // The first exchange is kept because it holds the question the chat is about.
+  const start = messages.slice(0, 2);
+  let rest = messages.slice(2);
+  let inputs = encode([...start, ...rest]);
+  while (inputs.input_ids.dims.at(-1) > MAX_PROMPT_TOKENS && rest.length > 1) {
+    rest = rest.slice(2);
+    inputs = encode([...start, ...rest]);
+  }
+  return inputs;
+}
+
+self.onmessage = async ({ data: { id, action, payload } }) => {
+  try {
+    const result = await actions[action](payload ?? {}, (progress) => self.postMessage({ id, progress }));
+    self.postMessage({ id, result });
+  } catch (error) {
+    self.postMessage({ id, error: { name: error?.name ?? 'Error', message: error?.message ?? String(error) } });
+  }
+};
