@@ -30,7 +30,7 @@ export function progressPage(main) {
         const percent = accuracy(own);
         return h('tr', h('th', { scope: 'row' }, d.name),
           h('td.bar-cell', h('span.bar', { 'aria-hidden': 'true' }, percent != null && h('span.bar-fill', { style: `width:${percent}%` }))),
-          h('td.bar-value', percent == null ? 'No answers' : `${percent}%`));
+          h('td.bar-value', percent == null ? 'No answers' : own.length < 5 ? `${own.filter((a) => a.correct).length} of ${own.length}` : `${percent}%`));
       })))),
     h('h2', 'Last 5 weeks'),
     calendar(attempts, today),

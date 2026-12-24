@@ -16,7 +16,7 @@ export function todayPage(main) {
   const due = dueReviews([...state.reviews.values()], today);
   const { session } = settings;
 
-  if (attempts.length < CHECKUP && !session) return welcome(main, attempts.length > 0);
+  if (attempts.length < CHECKUP && !session && !due.length) return welcome(main, attempts.length > 0);
 
   const plan = buildPlan({ attempts, settings, today, available: availableDomains() });
   const doneToday = answeredOn(attempts, today);

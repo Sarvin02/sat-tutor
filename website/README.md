@@ -49,6 +49,8 @@ time on the graphics chip, and each piece appears as it is written.
 ## Swap in a different model
 
 1. Export the model to ONNX, the format browsers can run, in the `q4f16` size, and upload it to Hugging Face.
+   If the export makes a separate `.onnx_data` file, add `"transformers.js_config": {"use_external_data_format": true}`
+   to the model's `config.json`, or the site won't know to download it.
 2. Add it to the top of the list in `src/ai/models.js`, with `stock: false`.
 
 Any text model that [Transformers.js](https://huggingface.co/docs/transformers.js) supports will do; the

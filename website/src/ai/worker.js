@@ -11,6 +11,9 @@ import {
 import { SYSTEM_PROMPT } from '../generated/system-prompt.js';
 import * as store from './model-store.js';
 
+// The recipe for laying out a chat as text. Older models keep it inside tokenizer_config.json,
+// newer exports in this separate file, which Transformers.js doesn't fetch by itself.
+const TEMPLATE_FILE = 'chat_template.jinja';
 const MAX_PROMPT_TOKENS = 3000; // older messages are dropped past this, to save memory
 const MAX_REPLY_TOKENS = 1024;
 
@@ -22,6 +25,9 @@ let downloadStop;
 const stopper = new InterruptableStoppingCriteria();
 
 const fileUrl = (id, file) => env.remoteHost + env.remotePathTemplate.replace('{model}', id).replace('{revision}', 'main') + file;
+// While the model loads, everything must come from what is saved. A few optional files don't
+// exist for every model, and "not found" is the answer the library expects for those.
+const savedFilesOnly = async () => new Response(null, { status: 404 });
 const engineUrls = () => ({
   mjs: new URL('ort/ort-wasm-simd-threaded.asyncify.mjs', siteUrl).href,
   wasm: new URL('ort/ort-wasm-simd-threaded.asyncify.wasm', siteUrl).href,
@@ -54,6 +60,8 @@ const actions = {
       if (!lock) throw new Error('Another SAT Coach tab is already downloading. Wait for it to finish, then reload this page.');
       const list = await ModelRegistry.get_files(model.id, { dtype: model.dtype, device: 'webgpu', include_processor: false });
       const files = [...new Set(list)].map((f) => fileUrl(model.id, f));
+      const template = fileUrl(model.id, TEMPLATE_FILE);
+      if ((await fetch(template, { headers: { Range: 'bytes=0-0' }, signal })).ok) files.push(template);
       await store.writeRecord(model, { files, bytes: 0, complete: false });
       // Small files first, so the one big file drives the progress bar.
       files.sort((a, b) => /\.onnx/.test(a) - /\.onnx/.test(b));
@@ -85,16 +93,19 @@ const actions = {
 
   load({ model: choice }) {
     loading ??= (async () => {
-      tokenizer = await AutoTokenizer.from_pretrained(choice.id, { local_files_only: true });
-      model = await AutoModelForCausalLM.from_pretrained(choice.id, {
-        dtype: choice.dtype,
-        device: 'webgpu',
-        local_files_only: true,
-      });
-    })().catch((error) => {
-      loading = null;
-      throw error;
-    });
+      const online = env.fetch;
+      env.fetch = savedFilesOnly;
+      try {
+        tokenizer = await AutoTokenizer.from_pretrained(choice.id);
+        tokenizer.chat_template ??= await (await store.openFile(fileUrl(choice.id, TEMPLATE_FILE)))?.text();
+        model = await AutoModelForCausalLM.from_pretrained(choice.id, { dtype: choice.dtype, device: 'webgpu' });
+      } catch (error) {
+        loading = null;
+        throw error;
+      } finally {
+        env.fetch = online;
+      }
+    })();
     return loading;
   },
 

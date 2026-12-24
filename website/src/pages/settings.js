@@ -54,7 +54,7 @@ export function settingsPage(main) {
       try {
         const data = readBackup(await chosen.text());
         restoreSlot.replaceChildren(
-          h('p', `This backup has ${data.attempts.length} answers and ${data.reviews.length} missed questions. Restoring it replaces what’s on this device now.`),
+          h('p', `This backup was saved with answers: ${data.attempts.length}, missed questions: ${data.reviews.length}, chats: ${data.chats.length}. Restoring it replaces what’s on this device now.`),
           h('div.actions',
             h('button.primary', { onclick: async () => {
               await restoreBackup(data);

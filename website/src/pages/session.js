@@ -153,7 +153,7 @@ export function sessionPage(main) {
     function openChat() {
       const chat = chatAboutQuestion(q, answer.response, answer.correct);
       const starters = answer.correct
-        ? ['Is there a faster way?', 'What mistake do people usually make here?']
+        ? ['Explain that another way', 'What mistake do people usually make here?']
         : ['Explain that more simply', 'Which step did I most likely miss?', 'What rule should I remember?'];
       const view = chatView(chat, { starters, hideStart: true });
       chatSlot.replaceChildren(h('h2', 'Ask the tutor'), view.el);
