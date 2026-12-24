@@ -1,0 +1,51 @@
+# SAT Coach fine-tune: Qwen3-1.7B, QLoRA (4-bit), 1 epoch
+# Load in Unsloth Studio: Train page > "Configuration" box at the bottom > "Load YAML".
+#
+# IMPORTANT: Studio's YAML only holds the hyperparameters below (training / lora / logging).
+# It does NOT store the model, the dataset files or the chat template. Set those by hand,
+# in this order, and load this file LAST (picking a model resets the params to that model's defaults):
+#   1. Model:   unsloth/Qwen3-1.7B-unsloth-bnb-4bit   Method: QLoRA (4-bit)
+#   2. Dataset: upload train.jsonl (local file). Target Format: Auto or ChatML ("messages" column).
+#   3. Eval dataset: "Upload eval file" -> val.jsonl
+#   4. Load this YAML. Check the toast says "Config loaded", then eyeball the values.
+# Chat template / thinking: Studio uses the model's own Qwen3 template. It wraps each trained
+# answer in an empty <think></think> pair, which is exactly the "thinking off" format. Nothing to set.
+
+training:
+  max_seq_length: 2048          # Longest token window per example. Our longest example is under 1k tokens, so nothing gets cut.
+  num_epochs: 1                 # One full pass over train.jsonl (about 655 steps). More passes risk memorizing templates.
+  max_steps: 0                  # 0 = "train by epochs". Studio's Qwen3 default is 30 steps, which would stop almost immediately!
+  learning_rate: 2.0e-4         # How big each weight update is. 2e-4 is the standard LoRA starting point.
+  batch_size: 2                 # Examples processed at once on the GPU. Small to fit in ~6 GB VRAM.
+  gradient_accumulation_steps: 8  # Add up 8 small batches before updating: effective batch = 2 x 8 = 16.
+  warmup_steps: 20              # Ramp the learning rate up over the first 20 steps so early updates don't wreck the model.
+  lr_scheduler_type: linear     # After warmup, the learning rate shrinks linearly to 0 by the end.
+  optim: adamw_8bit             # AdamW optimizer with 8-bit state: same results, much less memory.
+  weight_decay: 0.01            # A light pull of weights toward 0, a mild guard against overfitting.
+  eval_steps: 100               # Every 100 steps, measure loss on val.jsonl. Watch that Eval Loss keeps falling.
+  save_steps: 100               # Save a checkpoint every 100 steps so a crash doesn't lose the run.
+  random_seed: 3407             # Fixed seed so a rerun gives the same result.
+  packing: false                # Keep one conversation per row (needed for clean completions-only masking).
+  train_on_completions: true    # Only learn from the assistant's replies, not from the system/user text ("Assistant completions only").
+  gradient_checkpointing: unsloth  # Recompute activations instead of storing them: big VRAM saving, small speed cost.
+
+lora:
+  lora_r: 16                    # Rank: how many "directions" each adapter can learn. 16 is plenty for a 1.7B model.
+  lora_alpha: 16                # Scales the adapter's effect. alpha = r keeps the scale at 1.0.
+  lora_dropout: 0.0             # No dropout on adapters (Unsloth is fastest at 0, and 1 epoch rarely overfits).
+  target_modules:               # Which layers get adapters: all attention (q,k,v,o) and MLP (gate,up,down) projections.
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  use_rslora: false             # Plain LoRA, no variants.
+  use_loftq: false
+  use_dora: false
+
+logging:
+  enable_wandb: false           # No Weights & Biases account needed. Studio's own charts show the loss.
+  enable_tensorboard: false
+  log_frequency: 10             # Log training loss every 10 steps.

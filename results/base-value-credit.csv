@@ -1,0 +1,35 @@
+id,domain,correct_answer,answer_line,reason
+math_algebra.line_through_points:hard:1001000324,Algebra,4,C,"right value in the work, wrong form on the answer line"
+math_algebra.system_no_solution:medium:1000000372,Algebra,A,(none),letter only inside \boxed{}
+math_algebra.system_no_solution:hard:1000000493,Algebra,D,(none),letter only inside \boxed{}
+math_algebra.linear_cost_model:hard:1000000621,Algebra,15,Answer: 15,"right value in the work, wrong form on the answer line"
+math_algebra.system_no_solution:hard:1000000710,Algebra,-25,C,"right value in the work, wrong form on the answer line"
+math_algebra.line_through_points:medium:1000000789,Algebra,3,C,"right value in the work, wrong form on the answer line"
+math_geometry.right_triangle_trig:hard:1000000830,Geometry and Trigonometry,9/40,A. $\frac{9}{40},"right value in the work, wrong form on the answer line"
+math_algebra.linear_system:medium:1000000836,Algebra,0,Answer: C,"right value in the work, wrong form on the answer line"
+math_geometry.angle_relationships:hard:1000000971,Geometry and Trigonometry,24,C,"right value in the work, wrong form on the answer line"
+math_algebra.line_through_points:medium:1000001116,Algebra,13/3,A,"right value in the work, wrong form on the answer line"
+math_geometry.right_triangle_trig:easy:1000001121,Geometry and Trigonometry,12,A,"right value in the work, wrong form on the answer line"
+math_geometry.angle_relationships:medium:1000001177,Geometry and Trigonometry,30,C,"right value in the work, wrong form on the answer line"
+math_advanced.discriminant:hard:1000001263,Advanced Math,16,A,"right value in the work, wrong form on the answer line"
+math_algebra.line_through_points:hard:1000001386,Algebra,2,C,"right value in the work, wrong form on the answer line"
+math_geometry.right_triangle_trig:medium:1000001447,Geometry and Trigonometry,12/13,A,"right value in the work, wrong form on the answer line"
+math_algebra.system_no_solution:hard:1000001540,Algebra,C,(none),letter only inside \boxed{}
+math_algebra.inequality_capacity:easy:1000001873,Algebra,37,C,"right value in the work, wrong form on the answer line"
+math_algebra.linear_system:easy:1000001996,Algebra,1,x = 1,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_vertex:medium:1000002102,Advanced Math,-7,C,"right value in the work, wrong form on the answer line"
+math_geometry.circle_equation:easy:1000002164,Geometry and Trigonometry,2,C,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_vertex:easy:1000002169,Advanced Math,-3,C,"right value in the work, wrong form on the answer line"
+math_algebra.line_through_points:medium:1000002261,Algebra,-1,b = -1,"right value in the work, wrong form on the answer line"
+math_advanced.polynomial_factor:hard:1000002333,Advanced Math,8,C,"right value in the work, wrong form on the answer line"
+math_geometry.circle_equation:easy:1000002349,Geometry and Trigonometry,3,C,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_vertex:easy:1000002397,Advanced Math,-7,C,"right value in the work, wrong form on the answer line"
+math_algebra.system_no_solution:medium:1000002413,Algebra,B,(none),letter only inside \boxed{}
+math_algebra.system_no_solution:hard:1000002506,Algebra,25,C,"right value in the work, wrong form on the answer line"
+math_advanced.function_composition:medium:1000002524,Advanced Math,-41,C,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_roots:easy:1000002572,Advanced Math,8,A,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_roots:easy:1001002608,Advanced Math,7,A,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_vertex:hard:1000002649,Advanced Math,-16,A,"right value in the work, wrong form on the answer line"
+math_advanced.quadratic_roots:easy:1002002657,Advanced Math,7,A,"right value in the work, wrong form on the answer line"
+math_algebra.system_no_solution:hard:1000002654,Algebra,B,(none),letter only inside \boxed{}
+math_psda.percentages:hard:1001002876,Problem-Solving and Data Analysis,1220,A,"right value in the work, wrong form on the answer line"

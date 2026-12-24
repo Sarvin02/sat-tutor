@@ -1,0 +1,85 @@
+{
+  "questions": {
+    "train": 5700,
+    "val": 300,
+    "test": 412
+  },
+  "chat_examples": {
+    "train": 10487,
+    "val": 556
+  },
+  "train_by_section": {
+    "Math": 4517,
+    "Reading and Writing": 1183
+  },
+  "train_by_domain": {
+    "Algebra": 1645,
+    "Advanced Math": 1517,
+    "Problem-Solving and Data Analysis": 690,
+    "Information and Ideas": 679,
+    "Geometry and Trigonometry": 665,
+    "Standard English Conventions": 390,
+    "Expression of Ideas": 114
+  },
+  "train_by_skill": {
+    "Nonlinear functions": 841,
+    "Command of Evidence (Quantitative)": 679,
+    "Systems of two linear equations in two variables": 527,
+    "Equivalent expressions": 362,
+    "Nonlinear equations in one variable and systems of equations in two variables": 314,
+    "Linear functions": 287,
+    "Linear inequalities in one or two variables": 281,
+    "Linear equations in one variable": 276,
+    "Linear equations in two variables": 274,
+    "Lines, angles, and triangles": 223,
+    "Boundaries": 217,
+    "Circles": 191,
+    "Form, Structure, and Sense": 173,
+    "Right triangles and trigonometry": 152,
+    "Probability and conditional probability": 132,
+    "Inference from sample statistics and margin of error": 128,
+    "One-variable data: distributions and measures of center and spread": 126,
+    "Percentages": 108,
+    "Two-variable data: models and scatterplots": 107,
+    "Area and volume": 99,
+    "Ratios, rates, proportional relationships, and units": 89,
+    "Transitions": 59,
+    "Rhetorical Synthesis": 55
+  },
+  "train_by_difficulty": {
+    "medium": 1961,
+    "hard": 1923,
+    "easy": 1816
+  },
+  "train_by_format": {
+    "mcq": 4594,
+    "spr": 1106
+  },
+  "train_answer_letters": {
+    "B": 1252,
+    "C": 1236,
+    "A": 1161,
+    "D": 945
+  },
+  "train_by_task": {
+    "solve": 5700,
+    "explain_mistake": 2313,
+    "hint": 1185,
+    "create_question": 1139,
+    "study_plan": 150
+  },
+  "test_by_source": {
+    "programmatic": 400,
+    "seed-handwritten": 12
+  },
+  "test_by_domain": {
+    "Algebra": 113,
+    "Advanced Math": 96,
+    "Information and Ideas": 65,
+    "Problem-Solving and Data Analysis": 53,
+    "Geometry and Trigonometry": 43,
+    "Standard English Conventions": 24,
+    "Expression of Ideas": 12,
+    "Craft and Structure": 6
+  }
+}
