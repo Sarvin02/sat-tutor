@@ -1,0 +1,57 @@
+# Puts the website online with GitHub Pages whenever it, or the questions it uses, change.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "question-generator/data/questions_train.jsonl"
+      - "question-generator/satgen/formats.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check that GitHub Pages is turned on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Not published. Set Settings > Pages > Source to GitHub Actions, then run this again."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.pages.outputs.on
+      - uses: actions/setup-node@v4
+        if: steps.pages.outputs.on
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Test and build
+        if: steps.pages.outputs.on
+        working-directory: website
+        run: npm ci && npm test && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.on
+        with:
+          path: website/dist
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.on
+        id: deploy

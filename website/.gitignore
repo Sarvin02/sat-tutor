@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Made by "npm run prepare-data" from ../question-generator and node_modules.
+public/bank.json
+public/ort/
+src/generated/

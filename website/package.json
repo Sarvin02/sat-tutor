@@ -1,0 +1,25 @@
+{
+  "name": "sat-coach-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare-data": "node scripts/build-bank.mjs && node scripts/copy-runtime.mjs",
+    "predev": "npm run prepare-data",
+    "dev": "vite",
+    "prebuild": "npm run prepare-data",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pretest": "node scripts/build-bank.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
