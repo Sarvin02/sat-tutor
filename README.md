@@ -107,17 +107,19 @@ Strict scores by section:
 The untrained models were then tested against each other, with hidden thinking off and on. These are
 right-value scores.
 
-| Untrained model | Thinking | All 412 | Shared 100 | Seconds per question | Cut off (of 100) |
+| Untrained model | Thinking | All 412 | Shared 100 | Grammar (24) | Seconds per question |
 |---|---|---|---|---|---|
-| Qwen3-1.7B | off | 91.0% | 91% | not recorded | not recorded |
-| Qwen3-1.7B | on | not run yet | **99%** | 7.7 | 1 |
-| Qwen3.5-2B | off | **94.7%** | 96% | 5.3 | 2 |
-| Qwen3.5-2B | on | not run | 28% | 27.3 | 72 |
+| Qwen3-1.7B | off | 91.0% | 91% | 11 | not recorded |
+| Qwen3-1.7B | on | **95.9%** | **99%** | **13** | 7.4 |
+| Qwen3.5-2B | off | 94.7% | 96% | 11 | 4.7 |
+| Qwen3.5-2B | on | not run | 28% | not run | 27.3 |
 
-Qwen3.5-2B usually ran out of room while thinking, often repeating itself, so thinking doesn't work for it
-with these settings. The gap between 99% and 96% is only 3 questions, which could be luck. Grammar is the
-weak spot: with thinking off, each model gets only 11 of the 24 Standard English Conventions questions, and
-the 100-question sample had just 3 of them. No model has been chosen yet.
+- **Thinking helps Qwen3-1.7B.** It gained 27 questions and lost 7, which is unlikely to be luck.
+- **The top two are too close to call.** Qwen3-1.7B with thinking got 12 right that Qwen3.5-2B without it missed, and missed 7 that it got. That could easily be luck. Qwen3.5-2B is faster.
+- **Thinking doesn't work for Qwen3.5-2B with these settings.** It ran out of room on 72 of 100 questions, often repeating itself.
+- **Grammar is the weak spot.** "Grammar" is the Standard English Conventions questions, where no model does much better than half. Math is already at 98.7% for the best run, so there is little left for training to add there.
+
+No model has been chosen yet.
 
 **Limits of this test:** 400 of the 412 questions come from the same templates as the training data
 (with different content), and only 12 are hand-written. The training set is also about 80% math.
@@ -131,7 +133,8 @@ the 100-question sample had just 3 of them. No model has been chosen yet.
 - [x] Fairer scoring: right value and format reported separately
 - [ ] More hand-written test questions
 - [x] Compare untrained Qwen3-1.7B and Qwen3.5-2B, with thinking off and on
-- [ ] Test Qwen3-1.7B with thinking on for all 412 questions, then choose the model
+- [x] Test Qwen3-1.7B with thinking on for all 412 questions
+- [ ] Choose the model to train
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
 - [x] Website, first version: tutor chat, practice, missed-question review and study plans

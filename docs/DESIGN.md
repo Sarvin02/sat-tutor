@@ -23,8 +23,8 @@ an item, and other models must each solve it without seeing the answer. That scr
 Qwen3 can write hidden reasoning before it answers. SAT Coach is trained with that turned off, so the
 reasoning goes in the visible answer, where the student can learn from it. Replies are also shorter.
 
-**This choice is under review.** Untrained Qwen3-1.7B scored 99 of 100 with thinking on, against 91 with it off
-(see the [results](../README.md#which-model-to-train-next)). A full run comes next.
+**This choice is under review.** Untrained Qwen3-1.7B scored 95.9% with thinking on, against 91.0% with it
+off (see the [results](../README.md#which-model-to-train-next)).
 
 This has to match everywhere. The first evaluation scored 0% because the test ran with thinking on: the
 model put its whole reply in the hidden part, and the answer came back empty. Turning it off fixed the
