@@ -8,7 +8,8 @@ no internet, no account and no fees. The model runs inside the browser on the st
 graphics hardware.
 
 > **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
-> The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)). A **first version of
+> The current fine-tune is **not good enough to ship yet**, and untrained models have now been compared to choose
+> what to train next (see [Results](#results-so-far)). A **first version of
 > [the website](website/)** works, with a stock model standing in for the fine-tuned one. It isn't hosted yet.
 
 ## Why build it
@@ -129,12 +130,12 @@ No model has been chosen yet.
 - [x] Verified question generator and first dataset
 - [x] Evaluation script, with base and fine-tuned scores
 - [x] First measured fine-tune (v2) and error analysis
-- [ ] Better data: full arithmetic steps, more varied grammar and transition questions
+- [ ] Better data: full arithmetic steps, more varied grammar and transition questions. So far there is only a checker (`satgen/checks.py`) that finds wrong or skipped steps; the data itself is still v2
 - [x] Fairer scoring: right value and format reported separately
 - [ ] More hand-written test questions
 - [x] Compare untrained Qwen3-1.7B and Qwen3.5-2B, with thinking off and on
 - [x] Test Qwen3-1.7B with thinking on for all 412 questions
-- [ ] Choose the model to train
+- [ ] Choose the model to train, and what training should focus on. One idea, not decided: grammar and teaching quality, since math is already strong
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
 - [x] Website, first version: tutor chat, practice, missed-question review and study plans

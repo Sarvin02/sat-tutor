@@ -65,3 +65,4 @@ python eval.py --endpoint http://localhost:11434/v1@qwen3.5:2b-q8_0 --think on -
 - Training solutions must write out every small arithmetic step.
 - Grammar and transition questions need more variety, and more careful explanations.
 - The test set needs many more hand-written questions. Twelve is too few to trust.
+- Test untrained models first, with thinking off and on. Qwen3-1.7B gained about 5 points from thinking alone, with no training.
