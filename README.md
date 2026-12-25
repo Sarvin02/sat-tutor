@@ -8,7 +8,8 @@ no internet, no account and no fees. The model runs inside the browser on the st
 graphics hardware.
 
 > **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
-> The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)). A **first version of
+> The current fine-tune is **not good enough to ship yet**, and untrained models have now been compared to choose
+> what to train next (see [Results](#results-so-far)). A **first version of
 > [the website](website/)** works, with a stock model standing in for the fine-tuned one. It isn't hosted yet.
 
 ## Why build it
@@ -83,12 +84,13 @@ tested on the same 412 questions as 8-bit GGUF files in Ollama, with thinking tu
 | Scoring | Base | Fine-tuned (v2) |
 |---|---|---|
 | Strict: right answer on the `Answer:` line | 82.5% (340) | **85.7% (353)** |
-| Lenient: right answer in any form | **90.8% (374)** | 85.9% (354) |
+| Right value: right answer in any form | **91.0% (375)** | 85.7% (353) |
 
-The strict score makes the fine-tune look better, but that is misleading. On 34 questions the base model
+The strict score makes the fine-tune look better, but that is misleading. On 35 questions the base model
 reached the right answer and then wrote it in the wrong form, such as "Answer: C" on a question with no
-choices. Those 34 were found by reading its replies and are listed in
-[`base-value-credit.csv`](results/base-value-credit.csv). The same check on the fine-tuned model's replies added one.
+choices. `eval.py` now reports both scores. Its right-value rule is tested against 34 base replies that were
+checked by reading them ([`base-value-credit.csv`](results/base-value-credit.csv)). The 35th answered 16.714,
+which is right but one digit too long for the SAT's answer box.
 
 **So v2 learned the answer format but got worse at solving.** The clearest case is systems of
 two linear equations, where the base model gets 19 of 20 right and v2 gets 8. The likely cause is that
@@ -101,6 +103,25 @@ Strict scores by section:
 | Math | 305 | 82.0% | 86.9% |
 | Reading and Writing | 107 | 84.1% | 82.2% |
 
+### Which model to train next
+
+The untrained models were then tested against each other, with hidden thinking off and on. These are
+right-value scores.
+
+| Untrained model | Thinking | All 412 | Shared 100 | Grammar (24) | Seconds per question |
+|---|---|---|---|---|---|
+| Qwen3-1.7B | off | 91.0% | 91% | 11 | not recorded |
+| Qwen3-1.7B | on | **95.9%** | **99%** | **13** | 7.4 |
+| Qwen3.5-2B | off | 94.7% | 96% | 11 | 4.7 |
+| Qwen3.5-2B | on | not run | 28% | not run | 27.3 |
+
+- **Thinking helps Qwen3-1.7B.** It gained 27 questions and lost 7, which is unlikely to be luck.
+- **The top two are too close to call.** Qwen3-1.7B with thinking got 12 right that Qwen3.5-2B without it missed, and missed 7 that it got. That could easily be luck. Qwen3.5-2B is faster.
+- **Thinking doesn't work for Qwen3.5-2B with these settings.** It ran out of room on 72 of 100 questions, often repeating itself.
+- **Grammar is the weak spot.** "Grammar" is the Standard English Conventions questions, where no model does much better than half. Math is already at 98.7% for the best run, so there is little left for training to add there.
+
+No model has been chosen yet.
+
 **Limits of this test:** 400 of the 412 questions come from the same templates as the training data
 (with different content), and only 12 are hand-written. The training set is also about 80% math.
 
@@ -109,8 +130,12 @@ Strict scores by section:
 - [x] Verified question generator and first dataset
 - [x] Evaluation script, with base and fine-tuned scores
 - [x] First measured fine-tune (v2) and error analysis
-- [ ] Better data: full arithmetic steps, more varied grammar and transition questions
-- [ ] Fairer evaluation: score the value and the format separately, with more hand-written questions
+- [ ] Better data: full arithmetic steps, more varied grammar and transition questions. So far there is only a checker (`satgen/checks.py`) that finds wrong or skipped steps; the data itself is still v2
+- [x] Fairer scoring: right value and format reported separately
+- [ ] More hand-written test questions
+- [x] Compare untrained Qwen3-1.7B and Qwen3.5-2B, with thinking off and on
+- [x] Test Qwen3-1.7B with thinking on for all 412 questions
+- [ ] Choose the model to train, and what training should focus on. One idea, not decided: grammar and teaching quality, since math is already strong
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
 - [x] Website, first version: tutor chat, practice, missed-question review and study plans
@@ -124,6 +149,7 @@ Needs Python 3.12 or newer.
 ```bash
 cd question-generator
 python tests/selftest.py      # build and check questions from every template
+python -m unittest discover tests   # check the scoring rules
 python eval.py --compare ../results/base.json ../results/finetuned-v2.json
 ```
 

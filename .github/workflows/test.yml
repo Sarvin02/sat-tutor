@@ -19,6 +19,9 @@ jobs:
       - name: Build and check questions from every template
         working-directory: question-generator
         run: python tests/selftest.py
+      - name: Check the scoring rules in eval.py
+        working-directory: question-generator
+        run: python -m unittest discover tests
 
   website:
     runs-on: ubuntu-latest
