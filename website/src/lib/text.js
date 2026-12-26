@@ -11,7 +11,8 @@ function math(source, displayMode) {
 }
 
 // Order matters: math first, so "*" or "_" inside a formula isn't read as formatting.
-// A lone "$" only opens math when it hugs its contents, so "$5 and $6" stays as prices.
+// A "$" that hugs its contents is math, so "$5 and $6" stays as prices. The tutor also writes
+// "$ x $" with spaces inside; those are looked at more closely by isSpacedMath.
 const INLINE = new RegExp(
   [
     String.raw`\\\[([\s\S]+?)\\\]`,
@@ -22,20 +23,40 @@ const INLINE = new RegExp(
     String.raw`\*(?![\s*])([^*\n]+?)(?<!\s)\*`,
     '`([^`\\n]+)`',
     String.raw`(_{4,})`,
+    String.raw`(?<!\\)\$((?:\\.|[^$\\\n])+)\$(?!\s*\d)`,
   ].join('|'),
   'g',
 );
 const unescape = (s) => s.replace(/\\([$%*_#])/g, '$1');
 
+/** Decides whether text between dollar signs, with a space just inside, is a formula or prices. */
+function isSpacedMath(source) {
+  const symbols = /[=^_<>\\]/.test(source);
+  const words = /[a-z]{3,}/i.test(source.replace(/\\(?:text|mathrm|operatorname)\{[^}]*\}|\\[a-z]+/gi, ' '));
+  const bothSides = /^\s.*\S.*\s$/.test(source);
+  return bothSides ? symbols || !words : symbols && !words;
+}
+
+/** Finds each piece of formatting. Exported for the tests. */
+export function* pieces(text) {
+  const pattern = new RegExp(INLINE);
+  let m;
+  while ((m = pattern.exec(text))) {
+    const spaced = m[9];
+    if (spaced !== undefined && !isSpacedMath(spaced)) pattern.lastIndex = m.index + 1; // just a dollar sign
+    else yield m;
+  }
+}
+
 export function inline(text) {
   const out = [];
   let last = 0;
-  for (const m of text.matchAll(INLINE)) {
+  for (const m of pieces(text)) {
     if (m.index > last) out.push(unescape(text.slice(last, m.index)));
     last = m.index + m[0].length;
-    const [, block1, block2, math1, math2, bold, italic, code, blank] = m;
+    const [, block1, block2, math1, math2, bold, italic, code, blank, spaced] = m;
     if (block1 ?? block2) out.push(math(block1 ?? block2, true));
-    else if (math1 ?? math2) out.push(math(math1 ?? math2, false));
+    else if (math1 ?? math2 ?? spaced) out.push(math((math1 ?? math2 ?? spaced).trim(), false));
     else if (bold) out.push(h('strong', inline(bold)));
     else if (italic) out.push(h('em', inline(italic)));
     else if (code) out.push(h('code', code));
