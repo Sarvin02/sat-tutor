@@ -5,7 +5,8 @@ const VERSION = '__VERSION__';
 const APP_FILES = ['__APP_FILES__'];
 const RUNTIME_FILES = ['__RUNTIME_FILES__'];
 const APP_CACHE = `sat-coach-app-${VERSION}`;
-const RUNTIME_CACHE = `sat-coach-runtime-${VERSION}`;
+// The engine is 27 MB, so it has its own version and is downloaded again only when it changes.
+const RUNTIME_CACHE = 'sat-coach-runtime-__RUNTIME_VERSION__';
 
 const cachesNamed = async (prefix) => (await caches.keys()).filter((name) => name.startsWith(prefix));
 
@@ -15,9 +16,13 @@ self.addEventListener('install', (event) => {
       const fresh = (files) => files.map((f) => new Request(f, { cache: 'reload' }));
       await (await caches.open(APP_CACHE)).addAll(fresh(APP_FILES));
       // Someone who already has the model needs the matching engine to keep working offline.
-      if ((await cachesNamed('sat-coach-runtime-')).length) {
+      const engines = await cachesNamed('sat-coach-runtime-');
+      if (engines.length && !engines.includes(RUNTIME_CACHE)) {
         await (await caches.open(RUNTIME_CACHE)).addAll(fresh(RUNTIME_FILES));
       }
+      // Take over now. Otherwise the old version keeps running, even after a reload, until
+      // every tab of the site is closed. src/lib/updates.js then moves open pages across.
+      await self.skipWaiting();
     })(),
   );
 });

@@ -4,6 +4,7 @@ import { modelCard, size } from '../ui/model-card.js';
 import { dayKey } from '../lib/dates.js';
 import { add, download, h } from '../lib/dom.js';
 import { eraseEverything, exportBackup, readBackup, restoreBackup, saveSetting, state } from '../lib/store.js';
+import { VERSION } from '../lib/version.js';
 import { applyTheme } from '../lib/theme.js';
 
 /** A button that asks once more before doing something that can't be undone. */
@@ -92,6 +93,7 @@ export function settingsPage(main) {
     restoreSlot, message,
     h('h2', 'About'),
     h('p', 'SAT Coach is a free, open-source student project. ', h('a', { href: 'https://github.com/Sarvin02/sat-tutor' }, 'See the code on GitHub'), '.'),
+    h('p.quiet', `Version ${VERSION}`),
     h('p.quiet', 'SAT is a trademark of the College Board, which is not affiliated with and does not endorse this project.'),
   );
   return () => (stop(), card.stop());

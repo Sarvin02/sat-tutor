@@ -34,6 +34,7 @@ follow-up questions and free chat. The site labels which is which, because a sma
 | `src/lib/review.js` | Brings missed questions back after 1, 3, 7 and 14 days. |
 | `src/lib/plan.js` | Ranks areas by how often they're missed times how much of the test they cover, then builds the schedule. |
 | `src/lib/prompts.js` | Writes the messages the model reads, in the same wording it was trained on. |
+| `src/lib/updates.js`, `version.js` | Moves open pages to a new version of the site, and says which version is running. |
 | `src/lib/text.js` | Draws math, tables and lists. Builds page elements itself, so model output can't run as code. |
 | `src/ai/models.js` | The list of models students can download. |
 | `src/ai/model-store.js` | Downloads the model in 32 MB pieces, so a dropped connection picks up where it stopped. |

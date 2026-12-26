@@ -7,6 +7,7 @@ import { initTutor, onTutorChange, tutor } from './ai/tutor.js';
 import { h } from './lib/dom.js';
 import { loadBank, loadState } from './lib/store.js';
 import { applyTheme } from './lib/theme.js';
+import { watchForUpdates } from './lib/updates.js';
 import { phaseLabel } from './ui/model-card.js';
 import { planPage } from './pages/plan.js';
 import { practicePage } from './pages/practice.js';
@@ -88,5 +89,5 @@ try {
 }
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch((error) => console.warn('Offline mode is off:', error));
+  watchForUpdates();
 }
