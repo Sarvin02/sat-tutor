@@ -8,9 +8,9 @@ no internet, no account and no fees. The model runs inside the browser on the st
 graphics hardware.
 
 > **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
-> The current fine-tune is **not good enough to ship yet**, and untrained models have now been compared to choose
-> what to train next (see [Results](#results-so-far)). A **first version of
-> [the website](website/)** works, with a stock model standing in for the fine-tuned one.
+> The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)). A **first version of
+> [the website](website/)** is online, with the original, untrained Qwen3-1.7B as its tutor.
+> The [project log](docs/LOG.md) tells the story so far, in order.
 > **Try it: https://sarvin02.github.io/sat-tutor/**
 
 ## Why build it
@@ -73,7 +73,7 @@ Everything up to the "Beats the base model?" check exists, and so does the websi
 | [`website/`](website/) | The study site, with a guide to what each file does |
 | [`training/`](training/) | Unsloth Studio settings for the QLoRA fine-tune, with a comment on each one |
 | [`results/`](results/) | Every reply from the base and fine-tuned models on the test set |
-| [`docs/`](docs/) | [Design choices](docs/DESIGN.md) and a [training guide](docs/TRAINING.md) |
+| [`docs/`](docs/) | [Project log](docs/LOG.md), [design choices](docs/DESIGN.md) and a [training guide](docs/TRAINING.md) |
 
 The dataset has 5,700 verified training questions, which become 10,487 training chats, plus 412 held-out test questions.
 
@@ -121,7 +121,9 @@ right-value scores.
 - **Thinking doesn't work for Qwen3.5-2B with these settings.** It ran out of room on 72 of 100 questions, often repeating itself.
 - **Grammar is the weak spot.** "Grammar" is the Standard English Conventions questions, where no model does much better than half. Math is already at 98.7% for the best run, so there is little left for training to add there.
 
-No model has been chosen yet.
+**Decision:** the next fine-tune (v3) will start from the original Qwen3-1.7B, not from v2, and keep thinking on.
+Its data hasn't been built yet. The website still runs the model with thinking off for now, and these scores come
+from 8-bit copies in Ollama, not the smaller 4-bit copy the website uses.
 
 **Limits of this test:** 400 of the 412 questions come from the same templates as the training data
 (with different content), and only 12 are hand-written. The training set is also about 80% math.
@@ -136,7 +138,9 @@ No model has been chosen yet.
 - [ ] More hand-written test questions
 - [x] Compare untrained Qwen3-1.7B and Qwen3.5-2B, with thinking off and on
 - [x] Test Qwen3-1.7B with thinking on for all 412 questions
-- [ ] Choose the model to train, and what training should focus on. One idea, not decided: grammar and teaching quality, since math is already strong
+- [x] Choose the model for v3: the original Qwen3-1.7B, with thinking on
+- [ ] Turn thinking on in the website's tutor
+- [ ] Decide what v3 training should focus on. One idea, not decided: grammar and teaching quality, since math is already strong
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
 - [x] Website, first version: tutor chat, practice, missed-question review and study plans
