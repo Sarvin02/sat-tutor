@@ -10,7 +10,8 @@ graphics hardware.
 > **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
 > The current fine-tune is **not good enough to ship yet**, and untrained models have now been compared to choose
 > what to train next (see [Results](#results-so-far)). A **first version of
-> [the website](website/)** works, with a stock model standing in for the fine-tuned one. It isn't hosted yet.
+> [the website](website/)** works, with a stock model standing in for the fine-tuned one.
+> **Try it: https://sarvin02.github.io/sat-tutor/**
 
 ## Why build it
 
@@ -139,7 +140,7 @@ No model has been chosen yet.
 - [ ] Retrain until it beats the base model on both scores
 - [ ] Export the model for the browser
 - [x] Website, first version: tutor chat, practice, missed-question review and study plans
-- [ ] Put the website online
+- [x] Put the website online
 - [ ] Swap in the fine-tuned model
 
 ## Try it
