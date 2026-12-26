@@ -1,0 +1,63 @@
+# Project log
+
+What we tried, what happened, and what we decided, oldest first. Dates are in 2026 and use UTC, like the
+commit history. The code only went on GitHub on December 24, so earlier entries come from project notes.
+
+## Before December 19: a first attempt
+
+An earlier fine-tune used public SAT datasets. Many of their questions were badly formatted or wrong, and the
+result scored worse than the model it started from. We have no saved scores from it.
+
+**Lesson:** the data matters more than the training settings.
+
+## December 19: build our own questions
+
+- College Board's guidelines forbid training AI on its content, so every question had to be original.
+- We wrote a [generator](../question-generator/) that picks the answer first, builds the question around it, then checks the answer a second way.
+- We picked Qwen3-1.7B because it can be trained on a laptop graphics card and is small enough to run in a browser.
+
+## December 20: train v2
+
+- One pass over 10,487 example chats with QLoRA in Unsloth Studio, on an RTX 3060 laptop. Thinking was off.
+- The loss, which measures how surprised the model is by each next word, ended low (0.046).
+
+## December 21: test it, and doubt the first score
+
+- The first test scored 0%. The model was putting its whole reply in the hidden "thinking" part, so the visible answer was empty. Turning thinking off in the test fixed it.
+- On 412 held-out questions, v2 then looked better than the original model: 85.7% against 82.5%.
+- Reading every reply showed why that was misleading. The original often found the right number and then wrote it in the wrong form. Counting right values, it was ahead: 91.0% against 85.7%.
+- The likely cause is that our training solutions skipped small arithmetic steps, so v2 learned to skip them too.
+
+**Decision:** don't ship v2.
+
+**Lesson:** low loss doesn't mean better answers, and one score can hide what is going on.
+
+## December 24: open the code, fix the scoring, build the website
+
+- The code, data and results went public.
+- `eval.py` started reporting two scores: right value, and right value in the right format.
+- The first [website](../website/) was built, with an untrained model as the tutor. Practice answers come from checked questions, so they don't depend on the model.
+
+## December 25: compare models before training again
+
+- We tested two untrained models with thinking on and off. Qwen3-1.7B with thinking on got 95.9%, better than anything else we tested, with no training. The [full table](../README.md#which-model-to-train-next) is in the README.
+- Its lead over the runner-up, Qwen3.5-2B at 94.7%, is small enough to be luck.
+- Grammar is the weak spot: 13 of 24.
+
+**Decision:** v3 will start from the original Qwen3-1.7B, not from v2, and will keep thinking on.
+
+**Lesson:** test the untrained models first.
+
+## December 26: the website goes online
+
+- The site went live at https://sarvin02.github.io/sat-tutor/.
+- On its first try on a real PC, the 1.4 GB tutor model failed to start with `std::bad_alloc`, which means it ran out of memory. The PC had 32 GB. The real limit was 4 GB, the most a browser gives this kind of program, and the engine was making extra copies of the model inside it.
+- The site now hands over the model's weights separately, so those copies are never made. The model itself didn't change.
+
+**Lesson:** the pre-launch tests covered only the smaller model, so they missed this. Test the one people will use.
+
+## Where things stand
+
+- The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
+- The 95.9% was measured with an 8-bit copy in Ollama. The browser uses a smaller 4-bit copy that hasn't been scored.
+- The training data is still v2. The v3 data hasn't been built.
