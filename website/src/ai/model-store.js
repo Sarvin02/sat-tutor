@@ -141,6 +141,20 @@ export async function openFile(url) {
   return new Response(body, { headers: { 'content-length': String(info.size) } });
 }
 
+/** Reads a finished file into one block of memory, without ever holding a second full copy. */
+export async function readFile(url) {
+  const response = await openFile(url);
+  if (!response) throw new Error('Part of the saved model is missing. Delete it and download it again.');
+  const bytes = new Uint8Array(Number(response.headers.get('content-length')));
+  let at = 0;
+  for (const reader = response.body.getReader(); ; ) {
+    const { done, value } = await reader.read();
+    if (done) return bytes;
+    bytes.set(value, at);
+    at += value.length;
+  }
+}
+
 // ---- Which models are fully saved --------------------------------------------------------
 
 const recordKey = (model) => `https://saved.invalid/${encodeURIComponent(model.id)}/${model.dtype}`;

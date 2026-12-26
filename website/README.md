@@ -37,6 +37,7 @@ follow-up questions and free chat. The site labels which is which, because a sma
 | `src/lib/text.js` | Draws math, tables and lists. Builds page elements itself, so model output can't run as code. |
 | `src/ai/models.js` | The list of models students can download. |
 | `src/ai/model-store.js` | Downloads the model in 32 MB pieces, so a dropped connection picks up where it stopped. |
+| `src/ai/split-weights.js` | Lets the engine read the weights straight from the page's memory. Without it, the 1.4 GB model hits WebAssembly's 4 GB limit and won't start. |
 | `src/ai/worker.js` | Loads and runs the model on a second thread, so the page stays smooth. |
 | `src/ai/tutor.js` | The page's end of that: sends requests and tracks whether the model is ready. |
 | `public/sw.js` | The service worker: keeps a copy of the site so it opens with no internet. |

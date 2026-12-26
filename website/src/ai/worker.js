@@ -10,6 +10,7 @@ import {
 } from '@huggingface/transformers';
 import { SYSTEM_PROMPT } from '../generated/system-prompt.js';
 import * as store from './model-store.js';
+import { splitWeights } from './split-weights.js';
 
 // The recipe for laying out a chat as text. Older models keep it inside tokenizer_config.json,
 // newer exports in this separate file, which Transformers.js doesn't fetch by itself.
@@ -22,12 +23,29 @@ let model;
 let tokenizer;
 let loading; // shared by callers, so two questions in a row don't load the model twice
 let downloadStop;
+const outlines = new Map(); // small versions of the model files, used in place of the big ones
 const stopper = new InterruptableStoppingCriteria();
 
 const fileUrl = (id, file) => env.remoteHost + env.remotePathTemplate.replace('{model}', id).replace('{revision}', 'main') + file;
 // While the model loads, everything must come from what is saved. A few optional files don't
 // exist for every model, and "not found" is the answer the library expects for those.
 const savedFilesOnly = async () => new Response(null, { status: 404 });
+const openSaved = async (url) => (outlines.has(url) ? new Response(outlines.get(url)) : store.openFile(url));
+
+/** Splits each saved model file (see split-weights.js) and returns the weights to hand the engine. */
+async function prepareWeights(choice) {
+  const { files } = await store.readRecord(choice);
+  const weights = [];
+  for (const url of files) {
+    // Models exported in two files are already split.
+    if (!url.endsWith('.onnx') || files.some((f) => f.startsWith(`${url}_data`))) continue;
+    const data = await store.readFile(url);
+    const path = `${url.split('/').pop()}.weights`;
+    outlines.set(url, splitWeights(data, path));
+    weights.push({ path, data });
+  }
+  return weights;
+}
 const engineUrls = () => ({
   mjs: new URL('ort/ort-wasm-simd-threaded.asyncify.mjs', siteUrl).href,
   wasm: new URL('ort/ort-wasm-simd-threaded.asyncify.wasm', siteUrl).href,
@@ -41,7 +59,7 @@ const actions = {
     env.allowLocalModels = false;
     env.useWasmCache = false; // the service worker saves the engine
     env.useCustomCache = true;
-    env.customCache = { match: store.openFile, put: async () => {} }; // download() does the saving
+    env.customCache = { match: openSaved, put: async () => {} }; // download() does the saving
     env.backends.onnx.wasm.wasmPaths = engineUrls();
     const adapter = await self.navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' });
     return { webgpu: Boolean(adapter), halfPrecision: Boolean(adapter?.features.has('shader-f16')) };
@@ -98,12 +116,18 @@ const actions = {
       try {
         tokenizer = await AutoTokenizer.from_pretrained(choice.id);
         tokenizer.chat_template ??= await (await store.openFile(fileUrl(choice.id, TEMPLATE_FILE)))?.text();
-        model = await AutoModelForCausalLM.from_pretrained(choice.id, { dtype: choice.dtype, device: 'webgpu' });
+        const externalData = await prepareWeights(choice);
+        model = await AutoModelForCausalLM.from_pretrained(choice.id, {
+          dtype: choice.dtype,
+          device: 'webgpu',
+          ...(externalData.length && { session_options: { externalData } }),
+        });
       } catch (error) {
         loading = null;
         throw error;
       } finally {
         env.fetch = online;
+        outlines.clear();
       }
     })();
     return loading;
