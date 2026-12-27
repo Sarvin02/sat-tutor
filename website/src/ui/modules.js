@@ -39,9 +39,9 @@ function roseModule() {
     return h('div.hero.first',
       h('div.hero-text',
         h('h2', attempts.length ? 'Pick up where you left off' : 'A free SAT tutor that lives on your computer'),
-        h('p.lead', 'Practice, see exactly why an answer was wrong, and get a plan for the areas costing you points. No account, no fees, and it works offline.'),
+        h('p.lead', 'See exactly why an answer was wrong, and get a plan for what to practice. No account, and it works offline.'),
         h('div.actions', h('button.primary', { onclick: startCheckup }, 'Take the quick check'), h('a.button', { href: '#/practice' }, 'Choose a skill instead')),
-        h('p.quiet', 'The quick check is 14 questions, about 20 minutes, two from each area we cover.')),
+        h('p.quiet', '14 questions, about 20 minutes, two from each area.')),
       rose());
   }
   const left = tasks.reduce((n, t) => n + t.count - t.done, 0) + due.length;
@@ -89,8 +89,8 @@ function focusModule() {
   if (!attempts.length) return null;
   return [h('h2', 'Where to focus'), h('ul.focus-tiles', plan.focus.map((d) => {
     const score = mastery(attempts.filter((a) => a.domain === d.name));
-    return h('li', h('strong', d.name), h('p.quiet', d.tip), meter(score.right, score.size, `${score.percent}% mastery`),
-      h('div.area-foot', h('span.quiet', `${score.percent}% mastery`), h('button.quiet-button', { 'aria-label': `Practice ${d.name}`, onclick: () => startPractice({ title: d.name, filter: { domain: d.name } }) }, 'Practice')));
+    return h('li', { title: d.tip }, h('strong', d.name), h('button.quiet-button', { 'aria-label': `Practice ${d.name}`, onclick: () => startPractice({ title: d.name, filter: { domain: d.name } }) }, 'Practice'),
+      meter(score.right, score.size, `${score.percent}% mastery`), h('span.quiet', `${score.percent}%`));
   }))];
 }
 
@@ -118,16 +118,16 @@ function streakModule() {
       h('span.sr-only', `${formatDay(day, { weekday: 'long' })}: ${studied ? 'studied' : day > today ? 'not here yet' : 'not studied'}`));
   });
   return [
-    h('div.module-head', h('h2', days ? `${days}-day streak` : 'No streak yet'), best > days && h('span.quiet', `Best: ${plural(best, 'day')}`)),
-    h('ol.week', week),
-    h('p.quiet', answeredOn(attempts, today).length ? 'Today counts already.' : days ? 'Answer one question today to keep it.' : 'Answer one question to start one.')];
+    h('div.module-head', h('h2', days ? `${days}-day streak` : 'No streak yet'),
+      h('span.quiet', answeredOn(attempts, today).length ? 'Today counts already.' : days ? 'Answer one question today to keep it.' : 'Answer one question to start one.', best > days && ` Best: ${plural(best, 'day')}.`)),
+    h('ol.week', week)];
 }
 
 function levelModule() {
   const { level, points, needed } = levelFor(state.attempts);
   return [h('div.module-head', h('h2', `Level ${level}`), h('span.quiet', `${points} of ${needed} points`)),
     meter(points, needed, `${points} of ${needed} points to level ${level + 1}`),
-    h('p.quiet', 'Harder questions earn more, and misses still earn a little.')];
+    h('p.quiet', 'Harder questions earn more points.')];
 }
 
 let range = 'today';
@@ -138,11 +138,11 @@ function numbersModule() {
     const tab = (value, label) => h('button.tab', { 'aria-pressed': String(range === value), onclick: () => { range = value; draw(); el.querySelector('[aria-pressed="true"]').focus(); } }, label);
     const stat = (value, label) => h('div', h('dd', value), h('dt', label));
     el.replaceChildren(
-      h('div.tabs', tab('today', 'Today'), tab('all', 'All time')),
+      h('div.module-head', h('h2', 'Your numbers'), h('div.tabs', tab('today', 'Today'), tab('all', 'All time'))),
       h('dl.stats', stat(String(own.length), 'Questions'), stat(own.length ? `${percentRight(own)}%` : '–', 'Right'), stat(own.length ? `${averageTime(own)}s` : '–', 'Average time')));
   };
   draw();
-  return [h('h2', 'Your numbers'), el];
+  return el;
 }
 
 function testModule() {

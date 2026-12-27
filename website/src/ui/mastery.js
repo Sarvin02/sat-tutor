@@ -27,10 +27,8 @@ function section(name) {
     return h('div.area',
       h('div.area-head', h('h4', d.name), h('strong.area-percent', `${score.percent}%`, h('span.sr-only', ' mastery'))),
       segments(score),
-      h('div.area-foot',
-        h('p.quiet', own.length ? `${plural(own.length, 'question')}, ${averageTime(own)}s each` : 'Not started'),
-        h('button.quiet-button', { 'aria-label': `Practice ${d.name}`, onclick: () => startPractice({ title: d.name, filter: { domain: d.name } }) }, 'Practice')),
-      h('details', h('summary', plural(skills.length, 'skill')), h('ul.area-skills', skills.map((skill) => {
+      h('button.quiet-button', { 'aria-label': `Practice ${d.name}`, onclick: () => startPractice({ title: d.name, filter: { domain: d.name } }) }, 'Practice'),
+      h('details', h('summary', plural(skills.length, 'skill')), h('p.quiet', own.length ? `${plural(own.length, 'question')}, ${averageTime(own)}s each` : 'Not started'), h('ul.area-skills', skills.map((skill) => {
         const s = mastery(bySkill.get(skill) ?? [], SKILL_WINDOW);
         return h('li', h('span', skill), segments(s), h('span.quiet', `${s.right} of last ${s.size}`));
       }))));

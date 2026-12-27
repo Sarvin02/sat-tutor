@@ -189,11 +189,11 @@ main > h2, main > .section-head { margin-top: 2.5rem; }
 /* ---- Modules ---- */
 main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.board { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; margin-top: 1.5rem; }
+.board { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1.25rem; }
 .board.single { grid-template-columns: minmax(0, 1fr); }
 .board.single .column:empty { display: none; }
-.column { display: grid; gap: 1.25rem; min-width: 0; }
-.module { display: grid; gap: 1rem; min-width: 0; padding: 1.4rem 1.5rem 1.5rem; border: 1.5px solid var(--line); border-radius: 16px; background: var(--paper); }
+.column { display: grid; gap: 1rem; min-width: 0; container-type: inline-size; }
+.module { display: grid; gap: 0.75rem; min-width: 0; padding: 1rem 1.25rem 1.1rem; border: 1.5px solid var(--line); border-radius: 16px; background: var(--paper); }
 .module.bare { padding: 0; border: 0; }
 .module > *, .module-body > * { min-width: 0; }
 .module-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 0.75rem; }
@@ -201,11 +201,12 @@ main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .arranging .module, .arranging .module.bare { gap: 0; padding: 0; overflow: hidden; border: 1.5px solid var(--line); }
 .module-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; padding: 0.3rem 0.4rem 0.3rem 0.8rem; background: var(--tint); cursor: grab; touch-action: none; user-select: none; }
 .module-bar strong { flex: 1 0 auto; margin-left: 0.4rem; }
+.module-bar .quiet { margin-left: 0.2rem; font-size: 0.8125rem; font-weight: 400; }
 .module-tools { display: flex; gap: 0.15rem; margin-left: auto; }
 .module-bar .icon { width: 1.125rem; height: 1.125rem; }
 .module-bar > .icon { stroke-width: 3; color: var(--soft); }
-.module-bar button { min-height: 2.5rem; width: 2.5rem; padding: 0; border-color: transparent; }
-.module-body { display: grid; gap: 1rem; padding: 1.1rem 1.25rem; }
+.module-bar button { min-height: 2.25rem; width: 2.15rem; padding: 0; border-color: transparent; }
+.module-body { display: grid; gap: 0.75rem; padding: 0.8rem 1.25rem 1rem; }
 .bare .module-body { padding: 0; }
 .module.dragging { position: relative; z-index: 2; box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); cursor: grabbing; pointer-events: none; }
 /* Only the bar is dragged, so a tall module doesn't cover the places it could go. */
@@ -213,14 +214,15 @@ main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .closed-off { opacity: 0.35; }
 .drop-line { height: 5px; border-radius: 3px; background: var(--action); }
 .tray-slot:empty { display: none; }
-.tray { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; background: var(--tint); border-radius: 12px; }
+.tray { display: grid; gap: 0.4rem; padding: 0.6rem 1.25rem; background: var(--tint); border-radius: 12px; }
+.tray p { flex: 1 1 24rem; max-width: none; }
 .tray-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .tray .quiet-button { padding: 0; }
 .meter { height: 0.625rem; background: var(--shade-0); border-radius: 4px; overflow: hidden; }
 .meter span { display: block; height: 100%; background: var(--action); border-radius: inherit; }
 .week { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; font-size: 0.875rem; color: var(--soft); text-align: center; }
 .week li { display: grid; gap: 0.3rem; justify-items: center; }
-.week .rose { width: min(100%, 4.5rem); }
+.week .rose { width: min(100%, 3.25rem); }
 .week .closed { fill: var(--paper); stroke: color-mix(in srgb, var(--soft) 55%, var(--paper)); stroke-width: 6; }
 .week .today { color: var(--ink); font-weight: 700; }
 .week .today span:not(.sr-only) { border-bottom: 2px solid var(--action); }
@@ -233,18 +235,21 @@ main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .stats dt { order: 1; color: var(--soft); font-size: 0.875rem; }
 
 /* ---- Today ---- */
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 2.5rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); background: var(--hero); color: var(--hero-ink); border-radius: 16px; }
-.hero h2 { font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); background: var(--hero); color: var(--hero-ink); border-radius: 16px; }
+.hero h2 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); line-height: 1.08; text-wrap: balance; }
 .numbers { display: grid; gap: 0.75rem; }
 .reason-list { list-style: none; }
 .reason-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
-.hero-text { display: grid; gap: 1.1rem; justify-items: start; min-width: 0; }
-.hero .rose { width: clamp(10rem, 24vw, 18rem); margin: -1rem; }
+.hero-text { display: grid; gap: 0.75rem; justify-items: start; min-width: 0; }
+.hero .rose { width: clamp(9rem, 17vw, 13rem); margin: -0.25rem -0.5rem; }
 .hero .quiet { color: #c9b8bb; }
 .hero .button:not(.primary) { color: var(--hero-ink); border-color: #6d4c54; }
 .hero .button:not(.primary):hover { background: #33161e; }
 @media (prefers-reduced-motion: no-preference) {
+  /* The leaves come last, so they never hang in the air around a rose that is still opening. */
+  .hero .leaves { animation: open 0.4s 0.8s backwards ease-out; }
   .hero .petal { animation: open 0.5s calc(var(--day) * 0.09s) backwards ease-out; }
+  .arranging .hero :is(.petal, .leaves) { animation: none; }
   @keyframes open { from { opacity: 0; } }
 }
 .features, .focus-tiles { list-style: none; display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
@@ -253,11 +258,16 @@ main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .features a { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
 .features a:hover { text-decoration: underline; }
 .features .icon { color: var(--accent); }
-.focus-tiles li { display: grid; gap: 0.6rem; grid-template-rows: auto 1fr auto auto; padding-top: 0.9rem; border-top: 1.5px solid var(--line); }
-.focus-tiles .area-foot { min-height: 0; }
+.focus-tiles { gap: 0.6rem 2rem; }
+.focus-tiles li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; }
+.focus-tiles button { min-height: 2rem; padding: 0; }
 .tasks { list-style: none; border-top: 1.5px solid var(--line); }
 .tasks li { display: grid; grid-template-columns: minmax(10rem, 1.2fr) minmax(0, 1fr) 7rem; gap: 0.5rem 1.5rem; align-items: center; min-height: 4.75rem; padding: 0.8rem 0; border-bottom: 1.5px solid var(--line); }
 .tasks .complete h3 { color: var(--soft); }
+@container (max-width: 34rem) {
+  .tasks li { grid-template-columns: minmax(0, 1fr) auto; }
+  .tasks .meter { grid-row: 2; grid-column: 1 / -1; }
+}
 
 /* ---- Practice ---- */
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; }
@@ -375,7 +385,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
 .activity { display: grid; gap: 0.75rem; min-width: 0; }
 .activity-scroll { overflow-x: auto; padding: 0 3px 3px; }
 .activity > * { min-width: 0; }
-.activity-months, .activity-grid { display: grid; grid-template-columns: repeat(26, minmax(1rem, 1fr)); gap: 0.25rem; min-width: 32rem; }
+.activity-months, .activity-grid { display: grid; grid-template-columns: repeat(39, minmax(0.8rem, 1fr)); gap: 0.2rem; min-width: 39rem; }
 .activity-months { margin-bottom: 0.35rem; color: var(--soft); font-size: 0.875rem; white-space: nowrap; }
 .activity-months span { width: 0; }
 .day-cell { aspect-ratio: 1; border-radius: 4px; background: var(--shade-0); }
@@ -390,11 +400,15 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
 .activity-key .day-cell { width: 0.875rem; }
 .activity-key .day-cell:nth-of-type(1) { margin-left: 0.35rem; }
 .activity-key .day-cell:last-of-type { margin-right: 0.35rem; }
-.mastery { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 3rem; }
-.mastery h3 { padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--ink); }
-.area { display: grid; gap: 0.45rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.area-head, .area-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-.area-foot .quiet-button { padding-right: 0; }
+.mastery { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 2.5rem; }
+.mastery h3 { padding-bottom: 0.35rem; border-bottom: 1.5px solid var(--ink); }
+.area { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; padding: 0.7rem 0 0.4rem; border-bottom: 1px solid var(--line); }
+.area:last-child { border-bottom: 0; }
+.area > * { grid-column: 1 / -1; }
+/* Practice sits on the same line as the skills, which open below both. */
+.area > details { grid-row: 3; }
+.area > .quiet-button { grid-area: 3 / 2; align-self: start; z-index: 1; min-height: 2rem; padding: 0; line-height: inherit; align-items: start; }
+.area-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 .area-percent { font: 600 1.375rem/1 var(--display); font-variant-numeric: lining-nums; }
 .area.empty h4 { color: var(--soft); }
 .segments { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }

@@ -2,12 +2,12 @@
 export const COLUMNS = ['main', 'side'];
 
 // These need room, so they can only go in the wide column. The rest fit in either one.
-const WIDE = ['rose', 'streak', 'plan', 'activity', 'mastery', 'scores', 'howto'];
+const WIDE = ['rose', 'activity', 'mastery', 'scores', 'howto'];
 export const columnsFor = (id) => (WIDE.includes(id) ? ['main'] : COLUMNS);
 
 export const DEFAULTS = {
   today: { main: ['rose', 'streak', 'plan', 'howto'], side: ['test', 'focus', 'level', 'numbers'] },
-  progress: { main: ['activity', 'mastery', 'scores'], side: ['level', 'numbers', 'reasons'] },
+  progress: { main: ['activity', 'mastery', 'scores'], side: ['level', 'numbers', 'streak', 'focus', 'reasons'] },
 };
 
 /**

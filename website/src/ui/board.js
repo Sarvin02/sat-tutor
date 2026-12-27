@@ -7,6 +7,7 @@ import { icon } from './icons.js';
 import { MODULES } from './modules.js';
 
 const KNOWN = Object.keys(MODULES);
+const SMALL_GAP = 120; // pixels one column may run past the other
 
 export function board(main, page, title) {
   let layout = layoutFor(page, state.settings.layouts, KNOWN);
@@ -27,21 +28,17 @@ export function board(main, page, title) {
     const from = placeOf(id);
     if (from) layout[from.column].splice(from.index, 1);
     if (column) layout[column].splice(index, 0, id);
-    draw();
+    draw(id);
     save();
   }
 
-  function draw() {
+  function draw(moved) {
     stopDrag?.();
     toggle.textContent = arranging ? 'Done' : 'Arrange';
     toggle.className = arranging ? 'primary' : '';
     grid.classList.toggle('arranging', arranging);
     drawColumns();
-    for (let id = overhanging(); id; id = overhanging()) {
-      layout.side.splice(layout.side.indexOf(id), 1);
-      layout.main.push(id);
-      drawColumns();
-    }
+    evenOut(moved);
     // With one column empty, the other takes the whole width, except while arranging.
     grid.classList.toggle('single', !arranging && COLUMNS.some((c) => !columns[c].children.length));
     drawTray();
@@ -51,28 +48,42 @@ export function board(main, page, title) {
     for (const column of COLUMNS) fill(columns[column], layout[column].map((id) => moduleView(id)));
   }
 
-  /** The last narrow module, if that column runs so far past the wide one that it should move over. */
-  function overhanging() {
-    const [main, side] = COLUMNS.map((c) => columns[c].getBoundingClientRect());
-    const last = columns.side.lastElementChild;
-    // On small screens the columns are stacked, so there is no gap to fill.
-    if (!last || !columns.main.children.length || main.top !== side.top) return null;
-    return side.height - main.height > last.offsetHeight ? last.dataset.module : null;
+  /**
+   * Moves modules from the end of the longer column to the shorter one, for as long as that brings
+   * their ends closer. It leaves alone the module the student just moved.
+   */
+  function evenOut(moved) {
+    const gap = () => columns.main.offsetHeight - columns.side.offsetHeight;
+    // On small screens the columns are stacked, and an empty column gives its room to the other.
+    if (columns.main.offsetTop !== columns.side.offsetTop || COLUMNS.some((c) => !columns[c].children.length)) return;
+    for (let before = gap(); Math.abs(before) > SMALL_GAP; before = gap()) {
+      const [from, to] = before > 0 ? ['main', 'side'] : ['side', 'main'];
+      const id = [...columns[from].children].map((m) => m.dataset.module).findLast((m) => m !== moved && columnsFor(m).includes(to));
+      if (!id || columns[from].children.length === 1) return;
+      const old = structuredClone(layout);
+      layout[from].splice(layout[from].indexOf(id), 1);
+      layout[to].push(id);
+      drawColumns();
+      if (Math.abs(gap()) < Math.abs(before)) continue;
+      layout = old;
+      drawColumns();
+      return;
+    }
   }
 
   function drawTray() {
     if (!arranging) return tray.replaceChildren();
     const hidden = hiddenFrom(layout, KNOWN);
     fill(tray, h('div.tray',
-      h('p', 'Drag a module by its bar, or use its buttons. Wide ones, such as the rose and Activity, stay in the wide column. Changes save by themselves.'),
+      h('div.tray-row', h('p', 'Drag a module by its bar, or use its buttons. The rose, Activity and other wide ones stay in the wide column.'),
+        h('button.quiet-button', { onclick: () => { layout = structuredClone(DEFAULTS[page]); draw(); save(); news.textContent = 'Back to the original layout.'; } }, 'Reset this page')),
       hidden.length > 0 && h('div.tray-row', h('strong', 'Add'), hidden.map((id) => h('button.chip', {
         onclick: () => {
           move(id, 'main', 0);
           news.textContent = `${MODULES[id].name} added at the top.`;
           grid.querySelector(`[data-module="${id}"] .module-bar button`).focus();
         },
-      }, `+ ${MODULES[id].name}`))),
-      h('div', h('button.quiet-button', { onclick: () => { layout = structuredClone(DEFAULTS[page]); save(); draw(); news.textContent = 'Back to the original layout.'; } }, 'Reset this page'))));
+      }, `+ ${MODULES[id].name}`)))));
   }
 
   function moduleView(id) {
@@ -100,9 +111,11 @@ export function board(main, page, title) {
       if (e.button === 0 && !e.target.closest('button')) startDrag(e, id, el);
     });
     // `inert` keeps a tap meant for arranging from starting a practice set.
-    el.append(bar, h('div.module-body', { inert: true }, body ?? h('p.quiet', 'Nothing to show here yet. It appears once you’ve answered some questions.')));
+    el.append(bar);
+    if (body) el.append(h('div.module-body', { inert: true }, body));
+    else bar.querySelector('strong').append(h('span.quiet', ' empty'));
     // The bar already says the name, so don't show the same title twice.
-    const heading = el.querySelector('.module-body > h2');
+    const heading = el.querySelector('.module-body > h2, .numbers h2');
     if (heading?.textContent === name) heading.remove();
     return el;
   }
