@@ -1,6 +1,6 @@
 // Builds the study plan. Plain rules, no model: the same recipe the model's training data
 // uses (question-generator/satgen/formats.py), so the page and the tutor agree.
-import { daysBetween, parseDay } from './dates.js';
+import { addDays, daysBetween, parseDay } from './dates.js';
 import { DOMAINS } from './domains.js';
 import { accuracy, WINDOW } from './stats.js';
 
@@ -44,12 +44,14 @@ export function buildPlan({ attempts, settings, today, available }) {
     weeks,
     hours: weeks ? Math.round((weeks * studyDays.length * minutes) / 60) : null,
     phases: weeks ? phases(weeks, focus) : [],
-    today: todayTasks({ focus, questions, studyDays, today }),
+    today: tasksOn({ focus, questions, studyDays, day: today }),
+    // The next seven days, as they'd go if nothing changed. New answers can change the focus.
+    week: Array.from({ length: 7 }, (_, i) => addDays(today, i)).map((day) => ({ day, tasks: tasksOn({ focus, questions, studyDays, day }) })),
   };
 }
 
-function todayTasks({ focus, questions, studyDays, today }) {
-  const weekday = parseDay(today).getDay();
+function tasksOn({ focus, questions, studyDays, day }) {
+  const weekday = parseDay(day).getDay();
   if (!studyDays.includes(weekday)) return [];
   // The last study day of the week is a mixed set, so stronger areas stay in practice too.
   const order = studyDays.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
