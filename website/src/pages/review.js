@@ -4,7 +4,7 @@ import { dayKey, formatDay } from '../lib/dates.js';
 import { dueReviews } from '../lib/review.js';
 import { dropReview, state } from '../lib/store.js';
 import { inline } from '../lib/text.js';
-import { plural } from '../ui/rail.js';
+import { plural } from '../lib/stats.js';
 import { reasonPicker } from './session.js';
 import { startReview } from './start.js';
 

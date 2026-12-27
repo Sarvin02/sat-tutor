@@ -1,7 +1,7 @@
 // The activity chart: one square for each day, darker or brighter red for more answers.
 import { h } from '../lib/dom.js';
 import { addDays, dayKey, formatDay, parseDay } from '../lib/dates.js';
-import { plural } from './rail.js';
+import { plural } from '../lib/stats.js';
 
 const WEEKS = 26;
 const STEPS = [1, 5, 10, 20]; // answers needed for each shade

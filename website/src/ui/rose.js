@@ -89,8 +89,12 @@ function leaf([x, y, turn, length]) {
 
 let drawn = 0; // each drawing needs its own names for its clipping shapes
 
-/** The drawing as SVG text. @param open how many of the seven parts are open */
-export function roseMarkup(open = FULL_BLOOM) {
+/**
+ * The drawing as SVG text.
+ * @param open how many of the seven parts are open
+ * @param leaves false for the flower alone, which stays clear at small sizes
+ */
+export function roseMarkup(open = FULL_BLOOM, leaves = true) {
   const id = `rose${drawn++}`;
   const petals = PETALS.map(({ day, rim, shade, points }, i) => {
     const d = curve(points);
@@ -100,11 +104,11 @@ export function roseMarkup(open = FULL_BLOOM) {
       <path fill="${RED.mid}" transform="translate(${rim.map((v) => n(v * 2)).join(' ')})" d="${d}"/><path fill="${RED.deep}" d="${curve(shade)}"/></g>
       <path fill="none" stroke="${INK}" stroke-width="6.5" stroke-linejoin="round" d="${d}"/></g>`;
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -12 464 464" class="rose" aria-hidden="true">${LEAVES.map(leaf).join('')}${petals.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${leaves ? '-24 -12 464 464' : '22 14 362 362'}" class="rose" aria-hidden="true">${leaves ? LEAVES.map(leaf).join('') : ''}${petals.join('')}</svg>`;
 }
 
-export function rose(open) {
+export function rose(open, leaves) {
   const holder = document.createElement('template');
-  holder.innerHTML = roseMarkup(open); // our own drawing, never text from a student or the model
+  holder.innerHTML = roseMarkup(open, leaves); // our own drawing, never text from a student or the model
   return holder.content.firstChild;
 }

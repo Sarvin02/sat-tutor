@@ -58,3 +58,5 @@ export function mastery(attempts, size = WINDOW) {
   const right = attempts.slice(-size).filter((a) => a.correct).length;
   return { right, size, percent: Math.round((100 * right) / size) };
 }
+
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;

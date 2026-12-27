@@ -37,7 +37,9 @@ follow-up questions and free chat. The site labels which is which, because a sma
 | `src/lib/levels.js`, `stats.js` | Work out levels, streaks and mastery from the saved answers. |
 | `src/lib/scores.js` | Checks the test scores a student types in. The site never estimates one. |
 | `src/ui/rose.js`, `scripts/build-icon.mjs` | Draw the logo and tab icon, a rose that opens one petal for each day in a row. |
-| `src/ui/rail.js`, `activity.js`, `score-chart.js` | The side panel, the activity chart and the score chart. |
+| `src/ui/modules.js` | Every module on the Today and Progress pages. Add one here and students can place it. |
+| `src/ui/board.js`, `src/lib/layout.js` | Let students drag, hide and add modules, and remember the arrangement. |
+| `src/ui/activity.js`, `mastery.js`, `scores.js`, `score-chart.js` | The larger modules: activity chart, mastery bars and test scores. |
 | `src/lib/updates.js`, `version.js` | Moves open pages to a new version of the site, and says which version is running. |
 | `src/lib/text.js` | Draws math, tables and lists. Builds page elements itself, so model output can't run as code. |
 | `src/ai/models.js` | The list of models students can download. |

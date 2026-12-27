@@ -12,6 +12,7 @@ const DEFAULTS = {
   theme: 'auto',
   modelId: null,
   planReady: false,
+  layouts: {}, // how the student arranged the pages (see layout.js)
   scores: [], // test scores typed in on the Progress page
   session: null, // the practice set in progress, so closing the tab doesn't lose it
 };

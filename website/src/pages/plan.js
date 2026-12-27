@@ -3,7 +3,7 @@ import { add, fill, h } from '../lib/dom.js';
 import { addDays, dayKey, formatDay } from '../lib/dates.js';
 import { buildPlan } from '../lib/plan.js';
 import { saveSetting, state } from '../lib/store.js';
-import { plural } from '../ui/rail.js';
+import { plural } from '../lib/stats.js';
 import { availableDomains, startCheckup, startPractice } from './start.js';
 
 const DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];

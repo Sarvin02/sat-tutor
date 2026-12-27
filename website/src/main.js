@@ -11,7 +11,6 @@ import { applyTheme, isDark } from './lib/theme.js';
 import { watchForUpdates } from './lib/updates.js';
 import { icon } from './ui/icons.js';
 import { phaseLabel } from './ui/model-card.js';
-import { rail } from './ui/rail.js';
 import { rose } from './ui/rose.js';
 import { planPage } from './pages/plan.js';
 import { practicePage } from './pages/practice.js';
@@ -28,9 +27,9 @@ const PAGES = {
   review: { label: 'Review', render: reviewPage },
   plan: { label: 'Plan', render: planPage },
   progress: { label: 'Progress', render: progressPage },
-  tutor: { label: 'Tutor', render: tutorPage, wide: true },
+  tutor: { label: 'Tutor', render: tutorPage },
   settings: { label: 'Settings', render: settingsPage, hidden: true },
-  session: { label: 'Practice set', render: sessionPage, hidden: true, parent: 'practice', wide: true },
+  session: { label: 'Practice set', render: sessionPage, hidden: true, parent: 'practice' },
 };
 
 const root = document.getElementById('app');
@@ -58,7 +57,6 @@ function frame() {
     h('a.skip-link', { href: '#main', onclick: (e) => (e.preventDefault(), document.getElementById('main').focus()) }, 'Skip to content'),
     h('header.side', h('a.brand', { href: '#/today' }, rose(), 'SAT Coach'), h('nav', { 'aria-label': 'Main' }, links), h('div.side-foot', theme, status)),
     h('main', { id: 'main', tabindex: '-1' }),
-    h('aside.rail', { 'aria-label': 'Your progress' }),
   );
 }
 
@@ -75,9 +73,6 @@ function show() {
   // A page draws itself into `main` and may return a function to run when the student leaves.
   cleanup = page.render(main, params) ?? null;
   drawTheme();
-  // Pages that need the room, such as a practice set, go without the side panel.
-  root.classList.toggle('no-rail', Boolean(page.wide));
-  document.querySelector('.rail').replaceChildren(page.wide ? '' : rail());
   document.title = `${page.label} | SAT Coach`;
   for (const link of document.querySelectorAll('.nav-link')) {
     if (link.dataset.page === (page.parent ?? name)) link.setAttribute('aria-current', 'page');
