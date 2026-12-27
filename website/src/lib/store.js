@@ -3,6 +3,7 @@ import * as db from './db.js';
 import { dayKey } from './dates.js';
 import { isCorrect } from './grade.js';
 import { nextReview } from './review.js';
+import { isScore } from './scores.js';
 
 const DEFAULTS = {
   testDate: null,
@@ -11,6 +12,7 @@ const DEFAULTS = {
   theme: 'auto',
   modelId: null,
   planReady: false,
+  scores: [], // test scores typed in on the Progress page
   session: null, // the practice set in progress, so closing the tab doesn't lose it
 };
 
@@ -105,7 +107,7 @@ export function exportBackup() {
 
 const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const VALID = {
-  settings: (s) => s.key in DEFAULTS && s.key !== 'session',
+  settings: (s) => s.key in DEFAULTS && s.key !== 'session' && (s.key !== 'scores' || (Array.isArray(s.value) && s.value.every(isScore))),
   attempts: (a) => a.id && a.questionId && a.domain && a.skill && Number.isFinite(a.at) && typeof a.correct === 'boolean',
   reviews: (r) => r.id && r.question?.stem && Array.isArray(r.question.steps) && isDay(r.due) && Number.isInteger(r.step),
   chats: (c) => c.id && Array.isArray(c.messages) && c.messages.every((m) => typeof m.content === 'string'),

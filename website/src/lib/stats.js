@@ -33,3 +33,28 @@ export function streak(attempts, today) {
   }
   return count;
 }
+
+/** The longest run of days in a row, ever. */
+export function bestStreak(attempts) {
+  const days = [...new Set(attempts.map((a) => dayKey(a.at)))].sort();
+  let best = 0;
+  let run = 0;
+  days.forEach((day, i) => {
+    run = i && addDays(days[i - 1], 1) === day ? run + 1 : 1;
+    best = Math.max(best, run);
+  });
+  return best;
+}
+
+export const percentRight = (attempts) => Math.round((100 * attempts.filter((a) => a.correct).length) / attempts.length);
+/** Seconds per question. */
+export const averageTime = (attempts) => Math.round(attempts.reduce((t, a) => t + (a.ms ?? 0), 0) / attempts.length / 1000);
+
+/**
+ * How much of the last `size` questions were right, counting ones not answered yet as not
+ * right. So mastery grows with practice, and two lucky answers don't look like 100%.
+ */
+export function mastery(attempts, size = WINDOW) {
+  const right = attempts.slice(-size).filter((a) => a.correct).length;
+  return { right, size, percent: Math.round((100 * right) / size) };
+}
