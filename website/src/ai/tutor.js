@@ -1,6 +1,7 @@
 // The page's side of the model: starts the worker, sends it requests, and keeps one `tutor`
 // object describing what the model is doing so any screen can show it.
 import { saveSetting, state } from '../lib/store.js';
+import { VERSION } from '../lib/version.js';
 import { modelsFor } from './models.js';
 
 /**
@@ -115,7 +116,7 @@ export async function loadModel() {
     await call('load', { model: tutor.model });
     set({ phase: 'ready' });
   } catch (error) {
-    set({ phase: 'saved', error: `The tutor couldn’t start. Close other heavy tabs and try again, or switch to a lighter model in Settings. (${error.message})` });
+    set({ phase: 'saved', error: `The tutor couldn’t start. Close other heavy tabs and try again, or switch to a lighter model in Settings. (${error.message}, version ${VERSION})` });
     throw error;
   }
 }

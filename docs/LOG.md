@@ -54,6 +54,10 @@ result scored worse than the model it started from. We have no saved scores from
 - On its first try on a real PC, the 1.4 GB tutor model failed to start with `std::bad_alloc`, which means it ran out of memory. The PC had 32 GB. The real limit was 4 GB, the most a browser gives this kind of program, and the engine was making extra copies of the model inside it.
 - The site now hands over the model's weights separately, so those copies are never made. The model itself didn't change.
 
+- The first retry still failed. The browser keeps a saved copy of the site for offline use, and it went on running the old copy, even after a reload, until every tab was closed. After a hard reload, the tutor answered on a real graphics card (RTX 3060) for the first time.
+- The site now switches to a new version by itself, and shows its version number in Settings and in tutor errors.
+- The first real reply showed a display bug: the model writes `$ x $` with spaces inside the dollar signs, and the site expected `$x$`. It now reads both, and still leaves prices alone.
+
 **Lesson:** the pre-launch tests covered only the smaller model, so they missed this. Test the one people will use.
 
 ## Where things stand
