@@ -47,7 +47,8 @@ jobs:
       - name: Test and build
         if: steps.pages.outputs.on
         working-directory: website
-        run: npm ci && npm test && npm run build
+        # --ignore-scripts: skips downloading a server-side model engine this browser-only site never uses
+        run: npm ci --ignore-scripts && npm test && npm run build
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.on
         with:
