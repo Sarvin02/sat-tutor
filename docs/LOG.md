@@ -60,6 +60,14 @@ result scored worse than the model it started from. We have no saved scores from
 
 **Lesson:** the pre-launch tests covered only the smaller model, so they missed this. Test the one people will use.
 
+## December 27: a new look, and more reason to come back
+
+- The first design was plain, and nothing in it rewarded steady work.
+- The new one is black and red, with a rose that opens one petal for each day in a row. It adds levels, an activity chart, mastery by skill, a seven-day plan, and filters for missed questions. All of it is worked out from answers saved on the student's device.
+- Because red is the brand color, it never means "wrong". Right answers are green and misses are amber.
+- Students can add their own test scores. The site won't estimate one, because its questions haven't been measured against real test-takers.
+- Challenges are planned for later.
+
 ## Where things stand
 
 - The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
