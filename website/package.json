@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
     "@fontsource-variable/literata": "^5.3.1",
     "@huggingface/transformers": "^4.3.2",
     "katex": "^0.19.1"

@@ -3,6 +3,7 @@ import { add, fill, h } from '../lib/dom.js';
 import { addDays, dayKey, formatDay } from '../lib/dates.js';
 import { buildPlan } from '../lib/plan.js';
 import { saveSetting, state } from '../lib/store.js';
+import { plural } from '../ui/rail.js';
 import { availableDomains, startCheckup, startPractice } from './start.js';
 
 const DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
@@ -39,6 +40,12 @@ export function planPage(main) {
     fill(out,
       unknown && h('div.notice', h('p', 'This is mostly a guess until you’ve answered a few questions in each area. The quick check is 14 questions and takes about 20 minutes.'),
         h('button.primary', { onclick: startCheckup }, 'Take the quick check')),
+      h('h2', 'Next seven days'),
+      h('ol.days', plan.week.map(({ day, tasks }, i) => h('li', { 'aria-current': i === 0 && 'date' },
+        h('strong', i === 0 ? 'Today' : formatDay(day, { weekday: 'short', month: 'short', day: 'numeric' })),
+        day === state.settings.testDate ? h('p', 'Test day')
+          : tasks.length ? h('ul.plain', tasks.map((t) => h('li', h('span', t.kind === 'domain' ? t.domain : 'Mixed set'), h('span.quiet', plural(t.count, 'question')))))
+            : h('p.quiet', 'Rest day')))),
       h('h2', 'Where your points are'),
       h('p', 'Areas are ranked by how often you miss them, times how much of the test they cover.'),
       h('ol.focus', plan.focus.map((d) => h('li',
