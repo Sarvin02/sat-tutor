@@ -73,16 +73,19 @@ export function board(main, page, title) {
         (again?.querySelector(`[data-action="${action}"]:enabled`) ?? again?.querySelector('.module-bar button:enabled') ?? toggle).focus();
       },
     }, icon(action));
-    const bar = h('div.module-bar', icon('grip'), h('strong', name),
+    const bar = h('div.module-bar', icon('grip'), h('strong', name), h('div.module-tools',
       button('up', 'Move up', index === 0, () => move(id, column, index - 1)),
       button('down', 'Move down', index === layout[column].length - 1, () => move(id, column, index + 1)),
       button('across', 'Move to the other column', false, () => move(id, other, Math.min(index, layout[other].length))),
-      button('hide', 'Hide', false, () => move(id)));
+      button('hide', 'Hide', false, () => move(id))));
     bar.addEventListener('pointerdown', (e) => {
       if (e.button === 0 && !e.target.closest('button')) startDrag(e, id, el);
     });
     // `inert` keeps a tap meant for arranging from starting a practice set.
     el.append(bar, h('div.module-body', { inert: true }, body ?? h('p.quiet', 'Nothing to show here yet. It appears once you’ve answered some questions.')));
+    // The bar already says the name, so don't show the same title twice.
+    const heading = el.querySelector('.module-body > h2');
+    if (heading?.textContent === name) heading.remove();
     return el;
   }
 
@@ -92,6 +95,9 @@ export function board(main, page, title) {
     let spot = null;
     let point = down;
     let frame;
+    const start = el.getBoundingClientRect();
+    const grab = { x: down.clientX - start.left, y: down.clientY - start.top };
+    const shift = { x: 0, y: 0 };
     el.classList.add('dragging');
 
     const track = () => {
@@ -99,7 +105,6 @@ export function board(main, page, title) {
       const edge = 70;
       const pull = point.clientY < edge ? point.clientY - edge : Math.max(0, point.clientY - (innerHeight - edge));
       if (pull) scrollBy(0, pull / 5);
-      el.style.transform = `translate(${point.clientX - down.clientX}px, ${point.clientY - down.clientY + scrollY - startScroll}px)`;
       const distance = (c) => {
         const box = columns[c].getBoundingClientRect();
         return Math.hypot(Math.max(box.left - point.clientX, 0, point.clientX - box.right), Math.max(box.top - point.clientY, 0, point.clientY - box.bottom));
@@ -113,9 +118,13 @@ export function board(main, page, title) {
       spot = { column, index: found < 0 ? others.length : found };
       if (found < 0) columns[column].append(line);
       else others[found].before(line);
+      // Measure last: scrolling and the drop line both move the module.
+      const box = el.getBoundingClientRect();
+      shift.x += point.clientX - grab.x - box.left;
+      shift.y += point.clientY - grab.y - box.top;
+      el.style.transform = `translate(${shift.x}px, ${shift.y}px)`;
       frame = requestAnimationFrame(track);
     };
-    const startScroll = scrollY;
     const onMove = (e) => { point = e; };
     const finish = (drop) => {
       stopDrag = null;

@@ -66,6 +66,7 @@ result scored worse than the model it started from. We have no saved scores from
 - The new one is black and red, with a rose that opens one petal for each day in a row. It adds levels, an activity chart, mastery by skill, a seven-day plan, and filters for missed questions. All of it is worked out from answers saved on the student's device.
 - The first rose looked generic, so it was redrawn in a bold inked style with shading and leaves.
 - Satya didn't want the layout to look borrowed from another study site. So the home and progress pages became modules that students can drag, hide and add, and the streak became a row of seven roses.
+- On a real screen, arranging cut off the bottom of tall modules, because each one had a height limit to make dragging easier. Modules now show in full, and only the title bar moves while dragging.
 - Because red is the brand color, it never means "wrong". Right answers are green and misses are amber.
 - Students can add their own test scores. The site won't estimate one, because its questions haven't been measured against real test-takers.
 - Challenges are planned for later.
