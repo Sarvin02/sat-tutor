@@ -199,14 +199,17 @@ main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .module-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 0.75rem; }
 .arranging .column { min-height: 8rem; align-content: start; padding: 0.6rem; margin: -0.6rem; border-radius: 20px; background: var(--desk); }
 .arranging .module, .arranging .module.bare { gap: 0; padding: 0; overflow: hidden; border: 1.5px solid var(--line); }
-.module-bar { display: flex; align-items: center; gap: 0.15rem; padding: 0.3rem 0.4rem 0.3rem 0.8rem; background: var(--tint); cursor: grab; touch-action: none; user-select: none; }
-.module-bar strong { flex: 1; min-width: 0; margin-left: 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.module-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; padding: 0.3rem 0.4rem 0.3rem 0.8rem; background: var(--tint); cursor: grab; touch-action: none; user-select: none; }
+.module-bar strong { flex: 1 0 auto; margin-left: 0.4rem; }
+.module-tools { display: flex; gap: 0.15rem; margin-left: auto; }
 .module-bar .icon { width: 1.125rem; height: 1.125rem; }
 .module-bar > .icon { stroke-width: 3; color: var(--soft); }
 .module-bar button { min-height: 2.5rem; width: 2.5rem; padding: 0; border-color: transparent; }
-.module-body { display: grid; gap: 1rem; max-height: 15rem; padding: 1.1rem 1.25rem; overflow: hidden; }
+.module-body { display: grid; gap: 1rem; padding: 1.1rem 1.25rem; }
 .bare .module-body { padding: 0; }
-.module.dragging { position: relative; z-index: 2; opacity: 0.9; box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); cursor: grabbing; pointer-events: none; }
+.module.dragging { position: relative; z-index: 2; box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); cursor: grabbing; pointer-events: none; }
+/* Only the bar is dragged, so a tall module doesn't cover the places it could go. */
+.dragging .module-body { display: none; }
 .drop-line { height: 5px; border-radius: 3px; background: var(--action); }
 .tray-slot:empty { display: none; }
 .tray { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; background: var(--tint); border-radius: 12px; }
