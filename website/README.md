@@ -36,7 +36,7 @@ follow-up questions and free chat. The site labels which is which, because a sma
 | `src/lib/prompts.js` | Writes the messages the model reads, in the same wording it was trained on. |
 | `src/lib/levels.js`, `stats.js` | Work out levels, streaks and mastery from the saved answers. |
 | `src/lib/scores.js` | Checks the test scores a student types in. The site never estimates one. |
-| `src/ui/rose.js` | Draws the logo, a rose that opens one petal for each day in a row. |
+| `src/ui/rose.js`, `scripts/build-icon.mjs` | Draw the logo and tab icon, a rose that opens one petal for each day in a row. |
 | `src/ui/rail.js`, `activity.js`, `score-chart.js` | The side panel, the activity chart and the score chart. |
 | `src/lib/updates.js`, `version.js` | Moves open pages to a new version of the site, and says which version is running. |
 | `src/lib/text.js` | Draws math, tables and lists. Builds page elements itself, so model output can't run as code. |

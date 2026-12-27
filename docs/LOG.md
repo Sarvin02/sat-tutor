@@ -64,6 +64,7 @@ result scored worse than the model it started from. We have no saved scores from
 
 - The first design was plain, and nothing in it rewarded steady work.
 - The new one is black and red, with a rose that opens one petal for each day in a row. It adds levels, an activity chart, mastery by skill, a seven-day plan, and filters for missed questions. All of it is worked out from answers saved on the student's device.
+- The first rose looked generic, so it was redrawn by hand-placed points in a bold inked style, with shading and leaves.
 - Because red is the brand color, it never means "wrong". Right answers are green and misses are amber.
 - Students can add their own test scores. The site won't estimate one, because its questions haven't been measured against real test-takers.
 - Challenges are planned for later.
