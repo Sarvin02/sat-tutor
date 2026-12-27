@@ -67,6 +67,8 @@ result scored worse than the model it started from. We have no saved scores from
 - The first rose looked generic, so it was redrawn in a bold inked style with shading and leaves.
 - Satya didn't want the layout to look borrowed from another study site. So the home and progress pages became modules that students can drag, hide and add, and the streak became a row of seven roses.
 - On a real screen, arranging cut off the bottom of tall modules, because each one had a height limit to make dragging easier. Modules now show in full, and only the title bar moves while dragging.
+- With every module free to go anywhere, some layouts broke: the rose's text ran over its picture in the narrow column, and the wide column was left mostly empty. Wide modules now stay in the wide column, smaller ones can still go in either, and layouts that were already broken fix themselves.
+- Satya still found the page too long. The modules are now more compact, the two columns even themselves out so neither runs far past the other, and Today fits on a laptop screen without scrolling.
 - Because red is the brand color, it never means "wrong". Right answers are green and misses are amber.
 - Students can add their own test scores. The site won't estimate one, because its questions haven't been measured against real test-takers.
 - Challenges are planned for later.

@@ -3,7 +3,7 @@ import { h } from '../lib/dom.js';
 import { addDays, dayKey, formatDay, parseDay } from '../lib/dates.js';
 import { plural } from '../lib/stats.js';
 
-const WEEKS = 26;
+const WEEKS = 39; // about nine months, which keeps the squares small and the chart short
 const STEPS = [1, 5, 10, 20]; // answers needed for each shade
 const shade = (n) => STEPS.filter((s) => n >= s).length;
 

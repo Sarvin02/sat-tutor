@@ -104,7 +104,7 @@ export function roseMarkup(open = FULL_BLOOM, leaves = true) {
       <path fill="${RED.mid}" transform="translate(${rim.map((v) => n(v * 2)).join(' ')})" d="${d}"/><path fill="${RED.deep}" d="${curve(shade)}"/></g>
       <path fill="none" stroke="${INK}" stroke-width="6.5" stroke-linejoin="round" d="${d}"/></g>`;
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${leaves ? '-24 -12 464 464' : '22 14 362 362'}" class="rose" aria-hidden="true">${leaves ? LEAVES.map(leaf).join('') : ''}${petals.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${leaves ? '-24 -12 464 464' : '22 14 362 362'}" class="rose" aria-hidden="true">${leaves ? `<g class="leaves">${LEAVES.map(leaf).join('')}</g>` : ''}${petals.join('')}</svg>`;
 }
 
 export function rose(open, leaves) {
