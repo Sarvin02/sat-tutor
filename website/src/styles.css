@@ -210,6 +210,7 @@ main > .board, main > .page-head, main > .tray-slot { max-width: 84rem; }
 .module.dragging { position: relative; z-index: 2; box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); cursor: grabbing; pointer-events: none; }
 /* Only the bar is dragged, so a tall module doesn't cover the places it could go. */
 .dragging .module-body { display: none; }
+.closed-off { opacity: 0.35; }
 .drop-line { height: 5px; border-radius: 3px; background: var(--action); }
 .tray-slot:empty { display: none; }
 .tray { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; background: var(--tint); border-radius: 12px; }

@@ -1,7 +1,7 @@
 // A page made of modules the student can rearrange: drag them, or use the buttons, which also
 // work from a keyboard. The arrangement is saved on this device after every change.
 import { add, fill, h } from '../lib/dom.js';
-import { COLUMNS, DEFAULTS, hiddenFrom, layoutFor } from '../lib/layout.js';
+import { COLUMNS, columnsFor, DEFAULTS, hiddenFrom, layoutFor } from '../lib/layout.js';
 import { saveSetting, state } from '../lib/store.js';
 import { icon } from './icons.js';
 import { MODULES } from './modules.js';
@@ -27,8 +27,8 @@ export function board(main, page, title) {
     const from = placeOf(id);
     if (from) layout[from.column].splice(from.index, 1);
     if (column) layout[column].splice(index, 0, id);
-    save();
     draw();
+    save();
   }
 
   function draw() {
@@ -36,17 +36,35 @@ export function board(main, page, title) {
     toggle.textContent = arranging ? 'Done' : 'Arrange';
     toggle.className = arranging ? 'primary' : '';
     grid.classList.toggle('arranging', arranging);
-    for (const column of COLUMNS) fill(columns[column], layout[column].map((id) => moduleView(id)));
+    drawColumns();
+    for (let id = overhanging(); id; id = overhanging()) {
+      layout.side.splice(layout.side.indexOf(id), 1);
+      layout.main.push(id);
+      drawColumns();
+    }
     // With one column empty, the other takes the whole width, except while arranging.
     grid.classList.toggle('single', !arranging && COLUMNS.some((c) => !columns[c].children.length));
     drawTray();
+  }
+
+  function drawColumns() {
+    for (const column of COLUMNS) fill(columns[column], layout[column].map((id) => moduleView(id)));
+  }
+
+  /** The last narrow module, if that column runs so far past the wide one that it should move over. */
+  function overhanging() {
+    const [main, side] = COLUMNS.map((c) => columns[c].getBoundingClientRect());
+    const last = columns.side.lastElementChild;
+    // On small screens the columns are stacked, so there is no gap to fill.
+    if (!last || !columns.main.children.length || main.top !== side.top) return null;
+    return side.height - main.height > last.offsetHeight ? last.dataset.module : null;
   }
 
   function drawTray() {
     if (!arranging) return tray.replaceChildren();
     const hidden = hiddenFrom(layout, KNOWN);
     fill(tray, h('div.tray',
-      h('p', 'Drag a module by its bar, or use its buttons. Changes save by themselves.'),
+      h('p', 'Drag a module by its bar, or use its buttons. Wide ones, such as the rose and Activity, stay in the wide column. Changes save by themselves.'),
       hidden.length > 0 && h('div.tray-row', h('strong', 'Add'), hidden.map((id) => h('button.chip', {
         onclick: () => {
           move(id, 'main', 0);
@@ -76,7 +94,7 @@ export function board(main, page, title) {
     const bar = h('div.module-bar', icon('grip'), h('strong', name), h('div.module-tools',
       button('up', 'Move up', index === 0, () => move(id, column, index - 1)),
       button('down', 'Move down', index === layout[column].length - 1, () => move(id, column, index + 1)),
-      button('across', 'Move to the other column', false, () => move(id, other, Math.min(index, layout[other].length))),
+      columnsFor(id).includes(other) && button('across', 'Move to the other column', false, () => move(id, other, Math.min(index, layout[other].length))),
       button('hide', 'Hide', false, () => move(id))));
     bar.addEventListener('pointerdown', (e) => {
       if (e.button === 0 && !e.target.closest('button')) startDrag(e, id, el);
@@ -99,6 +117,8 @@ export function board(main, page, title) {
     const grab = { x: down.clientX - start.left, y: down.clientY - start.top };
     const shift = { x: 0, y: 0 };
     el.classList.add('dragging');
+    const allowed = columnsFor(id);
+    for (const c of COLUMNS) columns[c].classList.toggle('closed-off', !allowed.includes(c));
 
     const track = () => {
       // Scroll when held near the top or bottom of the window.
@@ -109,7 +129,7 @@ export function board(main, page, title) {
         const box = columns[c].getBoundingClientRect();
         return Math.hypot(Math.max(box.left - point.clientX, 0, point.clientX - box.right), Math.max(box.top - point.clientY, 0, point.clientY - box.bottom));
       };
-      const column = COLUMNS.reduce((a, b) => (distance(b) < distance(a) ? b : a));
+      const column = allowed.reduce((a, b) => (distance(b) < distance(a) ? b : a));
       const others = [...columns[column].querySelectorAll('.module')].filter((m) => m !== el);
       const found = others.findIndex((m) => {
         const box = m.getBoundingClientRect();
@@ -135,6 +155,7 @@ export function board(main, page, title) {
       document.removeEventListener('keydown', onKey);
       line.remove();
       el.classList.remove('dragging');
+      for (const c of COLUMNS) columns[c].classList.remove('closed-off');
       el.style.transform = '';
       if (drop && spot) {
         move(id, spot.column, spot.index);
