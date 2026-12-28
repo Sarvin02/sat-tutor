@@ -8,13 +8,13 @@ import { modelCard } from './model-card.js';
 // Some models write their private reasoning between <think> tags. Students shouldn't see it.
 const visible = (text) => text.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').trimStart();
 
-function messageView(message) {
+export function messageView(message, name = 'Tutor') {
   const mine = message.role === 'user';
   const el = h(`article.message.${mine ? 'mine' : 'theirs'}`);
   const draw = () => {
     const text = visible(message.content);
     el.replaceChildren(
-      h('p.message-from', mine ? 'You' : message.checked ? 'Worked solution, checked by code' : 'Tutor'),
+      h('p.message-from', mine ? 'You' : message.checked ? 'Worked solution, checked by code' : name),
       text ? rich(text) : h('p.thinking', 'Working on it…'),
       message.note ? h('p.message-note', message.note) : '',
     );

@@ -13,6 +13,7 @@ const DEFAULTS = {
   modelId: null,
   planReady: false,
   layouts: {}, // how the student arranged the pages (see layout.js)
+  coachNotes: {}, // the coach's last note of each kind, so it isn't written again on every visit
   scores: [], // test scores typed in on the Progress page
   session: null, // the practice set in progress, so closing the tab doesn't lose it
 };

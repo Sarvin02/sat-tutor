@@ -23,7 +23,7 @@ export function board(main, page, title) {
   const tray = h('div.tray-slot');
   add(main, h('div.page-head', h('h1', title), toggle), tray, news, grid);
 
-  const save = () => saveSetting('layouts', { ...state.settings.layouts, [layoutKey(page, names)]: layout });
+  const save = () => saveSetting('layouts', { ...state.settings.layouts, [layoutKey(page, names)]: { ...layout, has: KNOWN } });
   const placeOf = (id) => names.map((column) => ({ column, index: layout[column].indexOf(id) })).find((p) => p.index >= 0);
 
   /** Puts a module at a position, counted without the module itself. No column hides it. */

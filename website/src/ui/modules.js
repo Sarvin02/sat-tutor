@@ -8,6 +8,7 @@ import { dueReviews, REASONS } from '../lib/review.js';
 import { answeredOn, averageTime, bestStreak, groupBy, mastery, percentRight, plural, streak } from '../lib/stats.js';
 import { state } from '../lib/store.js';
 import { availableDomains, startCheckup, startPractice, startReview } from '../pages/start.js';
+import { coachBrief } from './coach.js';
 import { activityChart } from './activity.js';
 import { icon } from './icons.js';
 import { masteryBars } from './mastery.js';
@@ -163,6 +164,7 @@ function reasonsModule() {
 
 export const MODULES = {
   rose: { name: 'Your rose', draw: roseModule, bare: true },
+  coach: { name: 'Your coach', draw: () => (todaysWork().isNew ? null : coachBrief()) },
   streak: { name: 'Streak', draw: streakModule },
   plan: { name: 'Today’s plan', draw: planModule },
   focus: { name: 'Where to focus', draw: focusModule },

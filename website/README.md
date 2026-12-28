@@ -33,6 +33,9 @@ follow-up questions and free chat. The site labels which is which, because a sma
 | `src/lib/grade.js` | Marks answers. Compares grid-ins as exact fractions, so 6/8 counts for 3/4. |
 | `src/lib/review.js` | Brings missed questions back after 1, 3, 7 and 14 days. |
 | `src/lib/plan.js` | Ranks areas by how often they're missed times how much of the test they cover, then builds the schedule. |
+| `src/lib/coach.js` | The coach's words and rules: writes the report card the model reads, its instructions, the rules-only version of each note, and the checks a reply must pass. |
+| `src/ai/coach.js`, `src/ui/coach.js` | Ask the model for a note, keep the ones that pass, and show the coach on Today, Plan and Review. |
+| `coach-eval/` | Scores a model on the coach's jobs (see below). |
 | `src/lib/prompts.js` | Writes the messages the model reads, in the same wording it was trained on. |
 | `src/lib/levels.js`, `stats.js` | Work out levels, streaks and mastery from the saved answers. |
 | `src/lib/scores.js` | Checks the test scores a student types in. The site never estimates one. |
@@ -53,6 +56,41 @@ follow-up questions and free chat. The site labels which is which, because a sma
 with the question and its checked solution, so the model builds on a right answer instead of solving it
 again. The worker turns the text into tokens (numbers for word pieces), the model predicts one token at a
 time on the graphics chip, and each piece appears as it is written.
+
+## How the coach works
+
+The model never makes the plan. A 1.7B model is too small to rank skills and fit a calendar reliably, so each
+side does what it is good at:
+
+1. **Code plans.** `plan.js` scores each area, ranks them and fills the calendar.
+2. **Code writes a report card:** a few lines of facts, with the reason each area is on the list.
+3. **The model explains it.** It sees the card, plus one finished example so it knows what a good note looks like.
+4. **Code checks the reply.** Every number has to be on the card, areas have to come up in the right order, and
+   the reason has to be given. If anything fails, the student sees the rules-only note instead.
+
+The checks catch wrong numbers and wrong order. They can't catch every odd sentence, so the label under each
+note says exactly what was checked. Follow-up answers get a lighter check, because they have no set answer.
+
+"I have soccer on Tuesdays" works the same way: the model turns it into a small piece of data, code keeps only
+what the student's own words back up, and nothing changes until the student agrees.
+
+After a missed question in Practice, the coach adds a short note about the mistake. It only does this when the
+question bank has a checked reason why that choice is wrong. The checked solution always stays on the page.
+
+### Score a model on the coach's jobs
+
+`coach-eval/` holds eight made-up students, 14 missed questions and 44 schedule messages that never change, so two models can be
+compared fairly. Twenty of the messages were kept aside while the prompts were written.
+
+```bash
+npm run build                        # makes the question bank the students are built from
+node coach-eval/run.mjs --url http://localhost:11434/v1 --model qwen3:1.7b --out ../results/coach-mine.json
+```
+
+That asks a model in Ollama. To test the exact files the browser uses, run `npm install` (without
+`--ignore-scripts`), download the model's folder from Hugging Face, and pass `--folder` instead of `--url` and
+`--model`. The scores count replies that pass the checks, so read the replies in the file too. The untrained models' results are in
+[`results/`](../results/), as `coach-base-*.json`.
 
 ## Swap in a different model
 

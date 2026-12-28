@@ -1,6 +1,7 @@
 // Answering questions: one at a time, with the explanation right after each answer.
 import { bubble } from '../ui/bubbles.js';
 import { chatView } from '../ui/chat.js';
+import { coachMistake } from '../ui/coach.js';
 import { add, fill, h } from '../lib/dom.js';
 import { choiceText, isGradable, letterOf } from '../lib/grade.js';
 import { pickQuestions } from '../lib/pick.js';
@@ -40,6 +41,11 @@ export function sessionPage(main) {
   const leave = async () => {
     await saveSetting('session', null);
     location.hash = session.kind === 'review' ? '#/review' : '#/practice';
+  };
+
+  const finish = async (page) => {
+    await saveSetting('session', null);
+    location.hash = page;
   };
 
   function sheet() {
@@ -186,6 +192,7 @@ export function sessionPage(main) {
         h(`section.feedback.${answer.correct ? 'right' : 'missed'}`,
           result,
           !answer.correct && q.format === 'mcq' && h('div.why', h('strong', `Why ${answer.response} is wrong`), rich(q.whyWrong?.[answer.response] ?? `${choiceText(q, answer.response)} doesn’t match the steps below.`)),
+          !answer.correct && coachMistake(q, answer, save),
           h('h3', 'Worked solution'),
           h('ol.steps', q.steps.map((s) => h('li', rich(s)))),
           others.length > 0 && h('details', h('summary', 'Why the other choices are wrong'), h('ul', others.map((l) => h('li', h('strong', `${l}. `), inline(q.whyWrong[l]))))),
@@ -248,7 +255,10 @@ export function sessionPage(main) {
           h('ul.skill-links', skills.map((skill) => h('li', h('span', skill), h('button', { onclick: () => startPractice({ title: skill, filter: { skill }, count: 5 }) }, 'Practice 5')))),
           h('p', `The ${missed.length === 1 ? 'question you missed comes' : `${missed.length} questions you missed come`} back in Review tomorrow.`)]
         : answered.length > 0 && h('p', 'Nothing missed. The next set on these skills will be harder.'),
-      h('div.actions', h('button.primary', { onclick: async () => { await saveSetting('session', null); location.hash = '#/today'; } }, 'Done')),
+      session.checkup && h('p', 'Your coach has turned these answers into a plan.'),
+      h('div.actions',
+        session.checkup && h('button.primary', { onclick: () => finish('#/plan') }, 'See your plan'),
+        h('button', { class: session.checkup ? null : 'primary', onclick: () => finish('#/today') }, 'Done')),
     );
   }
 

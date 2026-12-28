@@ -1,0 +1,1013 @@
+{
+  "summary": {
+    "model": "Qwen3-1.7B-ONNX",
+    "dtype": "q4f16",
+    "thinking": false,
+    "passedChecks": {
+      "plan": "7 of 8",
+      "misses": "6 of 7",
+      "today": "7 of 8",
+      "mistake": "14 of 14"
+    },
+    "changesRight": "21 of 24",
+    "freshChangesRight": "17 of 20",
+    "changesWrong": [
+      "No more studying on Wednesdays, but I can do 45 minutes on the other days",
+      "Fridays are hard for me but I will keep going",
+      "I studied for 2 hours on Sunday!",
+      "Yesterday took me 50 minutes",
+      "Thursday is my favorite day to study",
+      "my sister is taking the SAT on May 1"
+    ],
+    "secondsPerNote": 12.1,
+    "note": "Notes, follow-ups and changes come from one run, and the missed questions from a second run of the same model and prompts."
+  },
+  "notes": [
+    {
+      "student": "new, weak at grammar",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 9 weeks\nStudy time: 30 minutes a day on Monday, Tuesday, Wednesday, Thursday and Friday\nFocus areas, in the order to study them:\n1. Standard English Conventions: 0 right out of 2. Why it is here: you miss it often, and it is a big part of Reading and Writing. How to study it: Learn the rules for joining clauses, subject-verb agreement and possessives.\n2. Algebra: 1 right out of 2. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\n3. Advanced Math: 2 right out of 2. Why it is here: you got these right so far, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\nKept fresh with mixed sets: Expression of Ideas, Information and Ideas, Problem-Solving and Data Analysis and Geometry and Trigonometry",
+      "plain": "We start with Standard English Conventions, because you miss it often, and it is a big part of Reading and Writing. After that come Algebra and Advanced Math. Learn the rules for joining clauses, subject-verb agreement and possessives. You have 30 minutes a day on Monday, Tuesday, Wednesday, Thursday and Friday, and your test is in 9 weeks.",
+      "reply": "You start with Standard English Conventions because you miss it often: you got 0 out of 2. Next comes Algebra, which is a big part of Math, and then Advanced Math. When you practice the first area, focus on learning rules for joining clauses and subject-verb agreement.",
+      "problems": [],
+      "seconds": 16.288
+    },
+    {
+      "student": "new, weak at grammar",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 5\nMissed by skill: Form, Structure, and Sense, 2; Linear equations in one variable, 1; Two-variable data: models and scatterplots, 1; Rhetorical Synthesis, 1\nReasons you gave: Didn’t know how, 5\nBiggest pattern: Form, Structure, and Sense is missed the most, and the most common reason is \"Didn’t know how\"\nWhat went wrong in Form, Structure, and Sense:\n- Present perfect can't be used with a specific completed past time.\n- Future tense doesn't match the time the sentence describes.\nNext step: Read the worked solution first, then try a similar question right away.",
+      "plain": "Form, Structure, and Sense is your most missed skill, with 2 of your 5 missed questions. The reason you give most is “Didn’t know how”. Read the worked solution first, then try a similar question right away.",
+      "reply": "Form, Structure, and Sense is your biggest pattern, with 4 of your 5 missed questions, and you often didn’t know how to approach them. The reason you gave most was \"didn’t know how.\" Next time, read the worked solution first, then try a similar question right away.",
+      "problems": [
+        "numbers not on the card: 4"
+      ],
+      "seconds": 13.167
+    },
+    {
+      "student": "new, weak at grammar",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 2\nYesterday: 6 right out of 7\nDo first: retry 5 missed questions\nDo next: 14 Algebra questions and 6 mixed questions\nDays until the test: 60",
+      "plain": "Retry 5 missed questions first, then do 14 Algebra questions and 6 mixed questions. You’re on 2 days in a row.",
+      "reply": "You got 6 right out of 7 yesterday, so start today by retrying your 5 missed questions. After that, do 14 Algebra questions and 6 mixed questions.",
+      "problems": [],
+      "seconds": 7.543
+    },
+    {
+      "student": "new, no test date",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: not set yet\nStudy time: 20 minutes a day on Monday, Wednesday and Friday\nFocus areas, in the order to study them:\n1. Advanced Math: 0 right out of 2. Why it is here: you miss it often, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n2. Algebra: 1 right out of 2. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\n3. Information and Ideas: 2 right out of 2. Why it is here: you got these right so far, and it is a big part of Reading and Writing. How to study it: Practice finding the main idea and matching evidence to a claim.\nKept fresh with mixed sets: Standard English Conventions, Problem-Solving and Data Analysis, Geometry and Trigonometry and Expression of Ideas",
+      "plain": "We start with Advanced Math, because you miss it often, and it is a big part of Math. After that come Algebra and Information and Ideas. Practice quadratics, exponential models and function notation. You have 20 minutes a day on Monday, Wednesday and Friday.",
+      "reply": "You start with Advanced Math because you miss it often and it's a big part of Math. Next is Algebra, which you get some right but still miss some. Finally, Information and Ideas, which you get right and is important for Reading and Writing. When you practice the first area, focus on quadratics, exponential models, and function notation.",
+      "problems": [],
+      "seconds": 19.449
+    },
+    {
+      "student": "new, no test date",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 5\nMissed by skill: Systems of two linear equations in two variables, 1; Nonlinear equations in one variable and systems of equations in two variables, 1; Nonlinear functions, 1; Two-variable data: models and scatterplots, 1\nReasons you gave: none yet\nBiggest pattern: no single skill stands out yet\nNext step: Tag why you missed each question below, so the pattern gets clearer.",
+      "plain": "Your 5 missed questions are spread out, with no single skill standing out yet. Tag why you missed each question below, so the pattern gets clearer.",
+      "reply": "Your missed questions are spread across several skills, including systems of equations, nonlinear functions, and data modeling. The reason you gave is still unknown, but the pattern suggests you may be struggling with different types of problems. Next, tag why you missed each question to better understand the issue.",
+      "problems": [],
+      "seconds": 13.42
+    },
+    {
+      "student": "new, no test date",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 2\nYesterday: 6 right out of 7\nDo first: retry 5 missed questions",
+      "plain": "Retry 5 missed questions first. You’re on 2 days in a row.",
+      "reply": "You got 6 right out of 7 yesterday, so start today by retrying your 5 missed questions. After that, do the remaining questions.",
+      "problems": [],
+      "seconds": 6.643
+    },
+    {
+      "student": "test next week",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 5 days\nStudy time: 60 minutes a day on Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday\nFocus areas, in the order to study them:\n1. Advanced Math: 9 right out of 20. Why it is here: you miss it often, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n2. Standard English Conventions: 9 right out of 16. Why it is here: you miss some of these, and it is a big part of Reading and Writing. How to study it: Learn the rules for joining clauses, subject-verb agreement and possessives.\n3. Algebra: 14 right out of 20. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\nKept fresh with mixed sets: Expression of Ideas, Information and Ideas, Geometry and Trigonometry and Problem-Solving and Data Analysis",
+      "plain": "We start with Advanced Math, because you miss it often, and it is a big part of Math. After that come Standard English Conventions and Algebra. Practice quadratics, exponential models and function notation. You have 60 minutes a day on Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday, and your test is in 5 days.",
+      "reply": "You start with Advanced Math because you miss it often and it's a big part of Math. Next is Standard English Conventions, then Algebra. When you practice the first area, focus on quadratics, exponential models, and function notation.",
+      "problems": [],
+      "seconds": 16.107
+    },
+    {
+      "student": "test next week",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 37\nMissed by skill: Nonlinear functions, 8; Boundaries, 7; Systems of two linear equations in two variables, 4; Transitions, 4\nReasons you gave: Ran out of time, 23; Careless mistake, 14\nBiggest pattern: Nonlinear functions is missed the most, and the most common reason is \"Ran out of time\"\nWhat went wrong in Nonlinear functions:\n- Used the percent itself as the base.\n- Used x = -1 (wrong sign from the factor).\n- Used a linear model; a percent change each period is exponential.\nNext step: Practice in short sets and move on when you get stuck, then come back.",
+      "plain": "Nonlinear functions is your most missed skill, with 8 of your 37 missed questions. The reason you give most is “Ran out of time”. Practice in short sets and move on when you get stuck, then come back.",
+      "reply": "Nonlinear functions is your biggest pattern, with 8 of your 37 missed questions, and you often used the wrong base or sign. The most common reason was running out of time. Next time, practice in short sets and move on when you get stuck, then come back.",
+      "problems": [],
+      "seconds": 12.977
+    },
+    {
+      "student": "test next week",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 4\nYesterday: 21 right out of 29\nDo first: retry 20 missed questions\nDo next: 28 Standard English Conventions questions and 12 mixed questions\nDays until the test: 5",
+      "plain": "Retry 20 missed questions first, then do 28 Standard English Conventions questions and 12 mixed questions. You’re on 4 days in a row.",
+      "reply": "You got 21 right out of 29 yesterday, so start today by retrying your 20 missed questions. After that, do 28 Standard English Conventions questions and 12 mixed questions.",
+      "problems": [],
+      "seconds": 8.471
+    },
+    {
+      "student": "strong everywhere",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 16 weeks\nStudy time: 45 minutes a day on Monday, Tuesday, Thursday and Saturday\nFocus areas, in the order to study them:\n1. Advanced Math: 18 right out of 20. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n2. Standard English Conventions: 17 right out of 20. Why it is here: you miss some of these, and it is a big part of Reading and Writing. How to study it: Learn the rules for joining clauses, subject-verb agreement and possessives.\n3. Algebra: 19 right out of 20. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\nKept fresh with mixed sets: Expression of Ideas, Geometry and Trigonometry, Information and Ideas and Problem-Solving and Data Analysis",
+      "plain": "We start with Advanced Math, because you miss some of these, and it is a big part of Math. After that come Standard English Conventions and Algebra. Practice quadratics, exponential models and function notation. You have 45 minutes a day on Monday, Tuesday, Thursday and Saturday, and your test is in 16 weeks.",
+      "reply": "You start with Advanced Math because you miss some of these, and it's a big part of Math. Next is Standard English Conventions, then Algebra. When you practice the first area, focus on quadratics and exponential models.",
+      "problems": [],
+      "seconds": 13.981
+    },
+    {
+      "student": "strong everywhere",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 12\nMissed by skill: Boundaries, 3; Lines, angles, and triangles, 2; Linear equations in one variable, 1; Nonlinear functions, 1\nReasons you gave: Careless mistake, 7; Misread it, 5\nBiggest pattern: Boundaries is missed the most, and the most common reason is \"Careless mistake\"\nWhat went wrong in Boundaries:\n- The element was opened with one kind of punctuation, so it must be closed with the same kind.\n- A semicolon separates independent clauses; it can't close an interrupting phrase.\n- A colon followed by a conjunction is not a standard way to join clauses.\nNext step: Before you check an answer, reread what the question asks for and redo your last step.",
+      "plain": "Boundaries is your most missed skill, with 3 of your 12 missed questions. The reason you give most is “Careless mistake”. Before you check an answer, reread what the question asks for and redo your last step.",
+      "reply": "Boundaries is your biggest pattern, with 3 of your 12 missed questions, and you often made careless mistakes. The reason you gave most was \"Careless mistake.\" Next time, before you check an answer, reread what the question asks for and redo your last step.",
+      "problems": [],
+      "seconds": 13.146
+    },
+    {
+      "student": "strong everywhere",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 4\nYesterday: 35 right out of 35\nDo first: retry 10 missed questions\nDo next: 21 Standard English Conventions questions and 9 mixed questions\nDays until the test: 109",
+      "plain": "Retry 10 missed questions first, then do 21 Standard English Conventions questions and 9 mixed questions. You’re on 4 days in a row.",
+      "reply": "You got 35 right out of 35 yesterday, so start today by retrying your 10 missed questions. After that, do 21 Standard English Conventions questions and 9 mixed questions.",
+      "problems": [],
+      "seconds": 8.402
+    },
+    {
+      "student": "struggling",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 21 weeks\nStudy time: 90 minutes a day on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday\nFocus areas, in the order to study them:\n1. Advanced Math: 3 right out of 20. Why it is here: you miss it often, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n2. Algebra: 4 right out of 20. Why it is here: you miss it often, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\n3. Standard English Conventions: 5 right out of 20. Why it is here: you miss it often, and it is a big part of Reading and Writing. How to study it: Learn the rules for joining clauses, subject-verb agreement and possessives.\nKept fresh with mixed sets: Information and Ideas, Expression of Ideas, Geometry and Trigonometry and Problem-Solving and Data Analysis",
+      "plain": "We start with Advanced Math, because you miss it often, and it is a big part of Math. After that come Algebra and Standard English Conventions. Practice quadratics, exponential models and function notation. You have 90 minutes a day on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday, and your test is in 21 weeks.",
+      "reply": "You start with Advanced Math because you miss it often and it's a big part of Math. Next is Algebra, then Standard English Conventions. When you practice the first area, focus on quadratics, exponential models, and function notation.",
+      "problems": [],
+      "seconds": 14.184
+    },
+    {
+      "student": "struggling",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 81\nMissed by skill: Boundaries, 11; Command of Evidence (Quantitative), 9; Equivalent expressions, 8; Nonlinear functions, 7\nReasons you gave: Didn’t know how, 61; Guessed, 20\nBiggest pattern: Boundaries is missed the most, and the most common reason is \"Didn’t know how\"\nWhat went wrong in Boundaries:\n- The element was opened with one kind of punctuation, so it must be closed with the same kind.\n- A colon can't close an interrupting phrase or separate a subject from its verb.\n- The element was opened with one kind of punctuation, so it must be closed with the same kind.\nNext step: Read the worked solution first, then try a similar question right away.",
+      "plain": "Boundaries is your most missed skill, with 11 of your 81 missed questions. The reason you give most is “Didn’t know how”. Read the worked solution first, then try a similar question right away.",
+      "reply": "Boundaries is your biggest pattern, with 11 of your 81 missed questions, and you often didn’t know how. The reason you gave most was not knowing. Next time, read the worked solution first, then try a similar question right away.",
+      "problems": [],
+      "seconds": 12.453
+    },
+    {
+      "student": "struggling",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 4\nYesterday: 10 right out of 29\nDo first: retry 20 missed questions\nDo next: 42 Algebra questions and 18 mixed questions\nDays until the test: 144",
+      "plain": "Retry 20 missed questions first, then do 42 Algebra questions and 18 mixed questions. You’re on 4 days in a row.",
+      "reply": "You got 10 right out of 29 yesterday, so start today by retrying your 20 missed questions. After that, do 42 Algebra questions and 18 mixed questions.",
+      "problems": [],
+      "seconds": 8.117
+    },
+    {
+      "student": "weekends only",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 9 weeks\nStudy time: 90 minutes a day on Saturday and Sunday\nFocus areas, in the order to study them:\n1. Advanced Math: 5 right out of 12. Why it is here: you miss it often, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n2. Expression of Ideas: 2 right out of 8. Why it is here: you miss it often, even though it is a smaller part of Reading and Writing. How to study it: For transitions, name how the two sentences relate before you look at the choices.\n3. Algebra: 8 right out of 12. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\nKept fresh with mixed sets: Information and Ideas, Standard English Conventions, Problem-Solving and Data Analysis and Geometry and Trigonometry",
+      "plain": "We start with Advanced Math, because you miss it often, and it is a big part of Math. After that come Expression of Ideas and Algebra. Practice quadratics, exponential models and function notation. You have 90 minutes a day on Saturday and Sunday, and your test is in 9 weeks.",
+      "reply": "You start with Advanced Math because you miss it often and it's a big part of Math. Next is Algebra, where you get good results but miss some. When you practice the first area, focus on quadratics, exponential models, and function notation.",
+      "problems": [
+        "changes the order"
+      ],
+      "seconds": 14.526
+    },
+    {
+      "student": "weekends only",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 30\nMissed by skill: Transitions, 5; Nonlinear equations in one variable and systems of equations in two variables, 3; Command of Evidence (Quantitative), 3; Systems of two linear equations in two variables, 2\nReasons you gave: Misread it, 22; Careless mistake, 8\nBiggest pattern: Transitions is missed the most, and the most common reason is \"Misread it\"\nWhat went wrong in Transitions:\n- \"However\" signals a contrast, but the second sentence doesn't go against the first.\n- \"Consequently\" signals a cause and effect, but the second sentence isn't a consequence of the first.\n- \"Even so\" signals a contrast, but the second sentence doesn't go against the first.\nNext step: Put the question into your own words before you look at the choices.",
+      "plain": "Transitions is your most missed skill, with 5 of your 30 missed questions. The reason you give most is “Misread it”. Put the question into your own words before you look at the choices.",
+      "reply": "Transitions is your biggest pattern, with 5 of your 30 missed questions, and you often misread the sentences. The most common reason was misreading the sentences. Next time, put the question into your own words before you look at the choices.",
+      "problems": [],
+      "seconds": 12.715
+    },
+    {
+      "student": "weekends only",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 4\nYesterday: 12 right out of 18\nDo first: retry 20 missed questions\nDays until the test: 60",
+      "plain": "Retry 20 missed questions first. You’re on 4 days in a row.",
+      "reply": "You got 12 right out of 18 yesterday, so start today by retrying your 20 missed questions. After that, do 16 Geometry and Trigonometry questions and 7 mixed questions.",
+      "problems": [
+        "numbers not on the card: 16, 7",
+        "brings up Geometry and Trigonometry"
+      ],
+      "seconds": 8.295
+    },
+    {
+      "student": "nothing answered",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 9 weeks\nStudy time: 30 minutes a day on Monday, Tuesday, Wednesday, Thursday and Friday\nFocus areas, in the order to study them:\n1. Algebra: no answers yet. Why it is here: you have not tried it yet, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\n2. Advanced Math: no answers yet. Why it is here: you have not tried it yet, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n3. Information and Ideas: no answers yet. Why it is here: you have not tried it yet, and it is a big part of Reading and Writing. How to study it: Practice finding the main idea and matching evidence to a claim.\nKept fresh with mixed sets: Standard English Conventions, Expression of Ideas, Problem-Solving and Data Analysis and Geometry and Trigonometry",
+      "plain": "We start with Algebra, because you have not tried it yet, and it is a big part of Math. After that come Advanced Math and Information and Ideas. Drill linear equations, systems, and turning word problems into equations. You have 30 minutes a day on Monday, Tuesday, Wednesday, Thursday and Friday, and your test is in 9 weeks.",
+      "reply": "You start with Algebra because it's a big part of Math and you haven't tried it yet. Next is Advanced Math, which is more complex and important for higher-level skills. When you practice the first area, focus on linear equations and word problems.",
+      "problems": [],
+      "seconds": 14.472
+    },
+    {
+      "student": "nothing answered",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 0\nYesterday: no questions answered\nDo first: do 14 Advanced Math questions\nDo next: 6 mixed questions\nDays until the test: 60",
+      "plain": "Do 14 Advanced Math questions first, then do 6 mixed questions.",
+      "reply": "Do first by completing 14 Advanced Math questions. Next, do 6 mixed questions.",
+      "problems": [],
+      "seconds": 5.344
+    },
+    {
+      "student": "geometry gap",
+      "job": "plan",
+      "card": "REPORT CARD\nTest date: in 4 weeks\nStudy time: 45 minutes a day on Tuesday, Thursday and Saturday\nFocus areas, in the order to study them:\n1. Geometry and Trigonometry: 1 right out of 14. Why it is here: you miss it often, even though it is a smaller part of Math. How to study it: Review area and volume, right-triangle trig, and circle equations.\n2. Advanced Math: 17 right out of 20. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Practice quadratics, exponential models and function notation.\n3. Algebra: 18 right out of 20. Why it is here: you miss some of these, and it is a big part of Math. How to study it: Drill linear equations, systems, and turning word problems into equations.\nKept fresh with mixed sets: Expression of Ideas, Information and Ideas, Standard English Conventions and Problem-Solving and Data Analysis",
+      "plain": "We start with Geometry and Trigonometry, because you miss it often, even though it is a smaller part of Math. After that come Advanced Math and Algebra. Review area and volume, right-triangle trig, and circle equations. You have 45 minutes a day on Tuesday, Thursday and Saturday, and your test is in 4 weeks.",
+      "reply": "You start with Geometry and Trigonometry because you miss it often: you got 1 right out of 14. After that comes Advanced Math, which is a big part of Math and you got 17 right out of 20. When you practice the first area, review area and volume, right-triangle trig, and circle equations.",
+      "problems": [],
+      "seconds": 17.92
+    },
+    {
+      "student": "geometry gap",
+      "job": "misses",
+      "card": "REPORT CARD: missed questions waiting for review\nTotal missed: 25\nMissed by skill: Circles, 6; Right triangles and trigonometry, 3; Linear functions, 2; Nonlinear functions, 2\nReasons you gave: Didn’t know how, 17; Misread it, 8\nBiggest pattern: Circles is missed the most, and the most common reason is \"Didn’t know how\"\nWhat went wrong in Circles:\n- Flipped the conversion fraction.\n- Used the center coordinates.\n- Gave the diameter.\nNext step: Read the worked solution first, then try a similar question right away.",
+      "plain": "Circles is your most missed skill, with 6 of your 25 missed questions. The reason you give most is “Didn’t know how”. Read the worked solution first, then try a similar question right away.",
+      "reply": "Circles is your biggest pattern, with 6 of your 25 missed questions, and you often didn’t know how to solve it. The most common reason was not knowing how to approach the problem. Next time, read the worked solution first, then try a similar question right away.",
+      "problems": [],
+      "seconds": 12.378
+    },
+    {
+      "student": "geometry gap",
+      "job": "today",
+      "card": "REPORT CARD: today\nDays in a row studied: 4\nYesterday: 23 right out of 28\nDo first: retry 20 missed questions\nDo next: 21 Geometry and Trigonometry questions and 9 mixed questions\nDays until the test: 25",
+      "plain": "Retry 20 missed questions first, then do 21 Geometry and Trigonometry questions and 9 mixed questions. You’re on 4 days in a row.",
+      "reply": "You got 23 right out of 28 yesterday, so start today by retrying your 20 missed questions. After that, do 21 Geometry and Trigonometry questions and 9 mixed questions.",
+      "problems": [],
+      "seconds": 8.48
+    }
+  ],
+  "mistakes": [
+    {
+      "question": "math_algebra.linear_cost_model:medium:885",
+      "card": "REPORT CARD: one missed question\nQuestion: The equation $C = 38n + 65$ gives the total charge $C$, in dollars, that a bike rental shop charges for $n$ hours. What is the best interpretation of 38 in this context?\nYou answered: A) The one-time charge, in dollars, before any hours are counted\nRight answer: C) The charge, in dollars, for each additional hour\nWhat went wrong: That describes the constant term, not the coefficient of n.\nRight way to solve it:\n- In $C = mn + b$, the coefficient $m$ is how much C changes when n goes up by 1.\n- So 38 is the extra cost in dollars for each additional hour.",
+      "reply": "You confused the constant term with the coefficient of n. Next time, remember that the coefficient (38) represents the extra cost per hour, not a one-time charge.",
+      "problems": [],
+      "seconds": 25.474
+    },
+    {
+      "question": "math_algebra.linear_system:easy:3254",
+      "card": "REPORT CARD: one missed question\nQuestion: $$\\begin{aligned} -2x + y = 7 \\\\ -x - y = 11 \\end{aligned}$$ The solution to the given system of equations is $(x, y)$. What is the value of $x$?\nYou answered: A) $-11$\nRight answer: B) $-6$\nWhat went wrong: Computed x + y instead of what was asked.\nRight way to solve it:\n- Add the equations to eliminate y: $-3x = 18$, so $x = -6$.\n- Check in both equations: $-2(-6) + 1(-5) = 7$ and $-1(-6) - 1(-5) = 11$.",
+      "reply": "You added x + y instead of solving for x. Next time, check your work by substituting the answer back into the original equations.",
+      "problems": [],
+      "seconds": 22.006
+    },
+    {
+      "question": "math_advanced.function_composition:medium:6369",
+      "card": "REPORT CARD: one missed question\nQuestion: The functions $f$ and $g$ are defined by $f(x) = 3x - 8$ and $g(x) = -x^2 + 6$. What is the value of $g(f(4))$?\nYou answered: A) $-40$\nRight answer: C) $-10$\nWhat went wrong: Multiplied f(k) and g(k) instead of composing.\nRight way to solve it:\n- Work from the inside out: $f(4) = 3(4) - 8 = 4$.\n- Then $g(4) = -(4)^2 + 6 = -10$.",
+      "reply": "You substituted f(k) and g(k) instead of composing the functions. Next time, make sure you follow the order of operations when composing functions.",
+      "problems": [],
+      "seconds": 22.393
+    },
+    {
+      "question": "math_advanced.expand_product:hard:5172",
+      "card": "REPORT CARD: one missed question\nQuestion: Which expression is equivalent to $(3x + 6)(x + 6) + 2x$?\nYou answered: A) $3x^2 + 26x - 36$\nRight answer: D) $3x^2 + 26x + 36$\nWhat went wrong: Sign error when multiplying the constants.\nRight way to solve it:\n- Multiply each term in the first factor by each term in the second (FOIL): $3x^2 + 18x + 6x + 36$.\n- Combine like terms: $3x^2 + 26x + 36$.\n- The extra x-term is combined with the middle term.",
+      "reply": "You added the constants incorrectly. Next time, check your arithmetic when combining like terms.",
+      "problems": [],
+      "seconds": 17.251
+    },
+    {
+      "question": "math_psda.center_spread:medium:1007001",
+      "card": "REPORT CARD: one missed question\nQuestion: A data set consists of the 8 values 5, 6, 17, 23, 30, 30, 35, 38. The value 68 is added to the data set. Which statement best describes how the mean and median change?\nYou answered: A) The mean and median do not change.\nRight answer: D) The mean increases more than the median does.\nWhat went wrong: Adding a value larger than the mean always raises the mean.\nRight way to solve it:\n- Old mean: 23.00; new mean: 28.00 (up 5.00).\n- Old median: 26.5; new median: 30 (up 3.5).\n- A large outlier pulls the mean toward it much more than the median, which only shifts by one position.",
+      "reply": "You assumed that adding a large outlier would not affect the median, but the median increases by more than the mean. Next time, check if the mean and median are affected by the outlier.",
+      "problems": [],
+      "seconds": 26.829
+    },
+    {
+      "question": "math_psda.two_way_table:easy:5629",
+      "card": "REPORT CARD: one missed question\nQuestion: A library recorded whether borrowed books were fiction or nonfiction for each age group. | | Fiction | Nonfiction | Total | |---|---|---|---| | Children | 52 | 41 | 93 | | Teens | 20 | 58 | 78 | | Adults | 45 | 22 | 67 | | Total | 117 | 121 | 238 | If one of these books is selected at random, what is the probability that it belongs to the Adults group?\nYou answered: A) $\\frac{171}{238}$\nRight answer: D) $\\frac{67}{238}$\nWhat went wrong: Found the probability of NOT being in that group.\nRight way to solve it:\n- Adults total: 67. Grand total: 238.\n- Probability: $\\frac{67}{238}$.",
+      "reply": "You found the probability of NOT being in the Adults group, but the question asked for the probability of being in the Adults group. Next time, check if you're calculating the correct total or misreading the numbers.",
+      "problems": [],
+      "seconds": 30.533
+    },
+    {
+      "question": "math_geometry.special_right_triangles:easy:3698",
+      "card": "REPORT CARD: one missed question\nQuestion: In a 30°-60°-90° triangle, the shortest side has length 4. What is the length of the hypotenuse?\nYou answered: A) $2$\nRight answer: C) $8$\nWhat went wrong: Halved instead of doubling.\nRight way to solve it:\n- 30-60-90 sides are in the ratio 1 : √3 : 2.\n- Hypotenuse = 2 × 4 = 8.",
+      "reply": "You halved instead of doubling. Next time, check if you're multiplying by 2 or dividing by 2 when dealing with ratios.",
+      "problems": [],
+      "seconds": 20.713
+    },
+    {
+      "question": "math_geometry.right_triangle_trig:medium:8002",
+      "card": "REPORT CARD: one missed question\nQuestion: In right triangle $ABC$, angle $C$ is a right angle, $BC = 3$, $AC = 4$, and $AB = 5$. What is the value of $\\cos A$?\nYou answered: A) $\\frac{3}{4}$\nRight answer: B) $\\frac{4}{5}$\nWhat went wrong: Used the wrong trig ratio.\nRight way to solve it:\n- cos = adjacent/hypotenuse.\n- For angle A: opposite = 3, adjacent = 4, hypotenuse = 5.\n- $\\cos A = \\frac{4}{5}$.",
+      "reply": "You used the wrong trig ratio by thinking the adjacent side was 3 instead of 4. Next time, make sure you identify the correct side for the trig ratio you're using.",
+      "problems": [],
+      "seconds": 25.26
+    },
+    {
+      "question": "rw_info.quantitative_evidence:easy:1141",
+      "card": "REPORT CARD: one missed question\nQuestion: A sports scientist measured the average sprint time, in seconds, of athletes in four training programs at the start and end of a season. The sports scientist claims that from Start to End, Program 1 showed a larger increase in average sprint time than Program 3 did. Average sprint time (s) | | Start | End | |---|---|---| | Program 1 | 15 | 21 | | Program 2 | 13 | 17 | | Program 3 | 16 | 17 | | Program 4 | 13 | 16 | Which choice most effectively uses data from the table to support the sports scientist's claim?\nYou answered: A) For Program 1, the value fell from 21 to 15, while for Program 3 it fell from 17 to 16.\nRight answer: C) For Program 1, the value rose from 15 to 21, while for Program 3 it rose from 16 to 17.\nWhat went wrong: This misreads the table: it swaps the two columns, so the numbers describe the opposite change.\nRight way to solve it:\n- The claim compares how much Program 1 and Program 3 changed between Start and End.\n- From the table: Program 1 went from 15 to 21 (change +6), and Program 3 went from 16 to 17 (change +1).\n- The correct choice must use both columns for both groups, with the numbers read correctly.",
+      "reply": "You misread the table: the numbers show changes, not absolute values. Next time, check that the numbers represent the correct direction of change.",
+      "problems": [],
+      "seconds": 26.964
+    },
+    {
+      "question": "rw_info.quantitative_evidence:medium:8213",
+      "card": "REPORT CARD: one missed question\nQuestion: A researcher recorded the percentage of households in four regions that reported owning an electric vehicle in two years. The researcher claims that from 2018 to 2024, Region D showed a larger increase in percentage of households than Region A did. Percentage of households | | 2018 | 2024 | |---|---|---| | Region A | 22 | 17 | | Region B | 16 | 24 | | Region C | 27 | 31 | | Region D | 30 | 41 | Which choice most effectively uses data from the table to support the researcher's claim?\nYou answered: A) In 2018, the value was 30 for Region D and 22 for Region A.\nRight answer: C) For Region D, the value rose from 30 to 41, while for Region A it fell from 22 to 17.\nWhat went wrong: Accurate, but it only gives one column, so it can't show how either value changed.\nRight way to solve it:\n- The claim compares how much Region D and Region A changed between 2018 and 2024.\n- From the table: Region D went from 30 to 41 (change +11), and Region A went from 22 to 17 (change -5).\n- The correct choice must use both columns for both groups, with the numbers read correctly.",
+      "reply": "You only used one column of data, so you didn't show how both regions changed. Next time, check both columns and make sure you read the numbers correctly.",
+      "problems": [],
+      "seconds": 28.453
+    },
+    {
+      "question": "rw_expression.transitions:hard:749",
+      "card": "REPORT CARD: one missed question\nQuestion: Most frogs lay their eggs in water. ______ the coqui frog of Puerto Rico lays its eggs on land, and the young hatch as tiny frogs rather than tadpoles. Which choice completes the text with the most logical transition?\nYou answered: A) For instance,\nRight answer: C) In contrast,\nWhat went wrong: \"For instance\" signals an example, but the second sentence isn't a specific instance of the first.\nRight way to solve it:\n- Read the sentence before the blank and the sentence after it, then ask how they relate.\n- The second sentence contrasts with the first.\n- \"In contrast\" signals that relationship.",
+      "reply": "You used \"for instance\" when the correct answer is \"in contrast.\" Next time, ask yourself how the sentences relate—do they compare, contrast, or support each other?",
+      "problems": [],
+      "seconds": 24.902
+    },
+    {
+      "question": "rw_expression.transitions:easy:593",
+      "card": "REPORT CARD: one missed question\nQuestion: Urban gardens provide fresh produce in neighborhoods that lack grocery stores. ______ they give residents a shared space to meet and work together. Which choice completes the text with the most logical transition?\nYou answered: A) Thus,\nRight answer: B) In addition,\nWhat went wrong: \"Thus\" signals a cause and effect, but the second sentence isn't a consequence of the first.\nRight way to solve it:\n- Read the sentence before the blank and the sentence after it, then ask how they relate.\n- The second sentence adds another, similar point to the first.\n- \"In addition\" signals that relationship.",
+      "reply": "You used \"thus\" when it should be \"in addition.\" Next time, ask yourself how the two sentences relate—do they add to each other or show a cause-and-effect relationship?",
+      "problems": [],
+      "seconds": 25.733
+    },
+    {
+      "question": "rw_conventions.possessives:hard:500",
+      "card": "REPORT CARD: one missed question\nQuestion: The three ______ reports agreed that the bridge needed repairs. Which choice completes the text so that it conforms to the conventions of Standard English?\nYou answered: A) inspectors\nRight answer: B) inspectors'\nWhat went wrong: The word needs an apostrophe to show possession; without one it is just a plural (or singular) noun.\nRight way to solve it:\n- The noun in the blank owns the thing that follows, so it must be possessive.\n- The sentence refers to more than one owner, so use the plural possessive.\n- \"inspectors'\" is correct.",
+      "reply": "You missed the apostrophe to show possession. Next time, check that the word ends with an apostrophe to indicate possession.",
+      "problems": [],
+      "seconds": 20.883
+    },
+    {
+      "question": "rw_conventions.supplementary_element:hard:263",
+      "card": "REPORT CARD: one missed question\nQuestion: The chemist Rosalind Franklin—whose X-ray images revealed the helical structure of ______ in 1958 at the age of thirty-seven. Which choice completes the text so that it conforms to the conventions of Standard English?\nYou answered: A) DNA; died\nRight answer: C) DNA—died\nWhat went wrong: A semicolon separates independent clauses; it can't close an interrupting phrase.\nRight way to solve it:\n- \"whose X-ray images revealed the helical structure of DNA\" is extra information inserted between the subject (The chemist Rosalind Franklin) and its verb (died).\n- It is opened with a dash, so it must be closed with a matching dash.\n- \"DNA—died\" closes it correctly.",
+      "reply": "You used a semicolon where a dash was needed. Next time, check that your punctuation matches the structure of the sentence.",
+      "problems": [],
+      "seconds": 21.258
+    }
+  ],
+  "followUps": [
+    {
+      "student": "new, weak at grammar",
+      "question": "Why is that first?",
+      "reply": "Because you miss it often, and it is a big part of Reading and Writing.",
+      "problems": []
+    },
+    {
+      "student": "new, no test date",
+      "question": "Can I skip the first area and only do the ones I like?",
+      "reply": "No, you can't skip the first area. The study plan is structured to address areas where you miss the most, and the first area is important for building a strong foundation in Math. If you skip it, you might miss out on key concepts that will help you in later areas.",
+      "problems": []
+    },
+    {
+      "student": "test next week",
+      "question": "What score will I get if I follow this?",
+      "reply": "It depends on how well you follow the plan and how much you practice the areas you're focusing on. The plan is structured to build your skills in math and English, starting with the most important areas. If you stay consistent and focus on the methods suggested, you can expect to improve over time.",
+      "problems": []
+    },
+    {
+      "student": "strong everywhere",
+      "question": "What should I do if I miss a day?",
+      "reply": "If you miss a day, go back to the focus area you were working on and continue practicing. If you're moving to the next area, make sure you're comfortable with the previous one before moving on. Stay consistent with your study plan.",
+      "problems": []
+    },
+    {
+      "student": "struggling",
+      "question": "Why is that first?",
+      "reply": "Because you miss it often and it's a big part of Math.",
+      "problems": []
+    },
+    {
+      "student": "weekends only",
+      "question": "Can I skip the first area and only do the ones I like?",
+      "reply": "No, you can't skip the first area. The study plan is structured to address areas that are most important for your success, even if you like some topics. The first area, Advanced Math, is crucial for your math foundation, and skipping it could affect your progress. You can, however, choose to focus more on the areas you find most interesting.",
+      "problems": []
+    },
+    {
+      "student": "nothing answered",
+      "question": "What score will I get if I follow this?",
+      "reply": "It depends on how well you follow the plan and how much you practice each area. The plan is structured to build skills from math to reading and writing, so you'll improve over time. But to get a specific score, you need to consistently practice each area and apply what you learn.",
+      "problems": []
+    },
+    {
+      "student": "geometry gap",
+      "question": "What should I do if I miss a day?",
+      "reply": "If you miss a day, go back to the focus area you were working on and continue practicing. If you're moving to the next area, make sure to review the previous one to keep your skills fresh.",
+      "problems": []
+    }
+  ],
+  "changes": [
+    {
+      "message": "I’m busy Tuesdays",
+      "wanted": {
+        "studyDays": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Tuesday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "i have soccer practice every tuesday and thursday so i cant study then",
+      "wanted": {
+        "studyDays": [
+          1,
+          3,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          3,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Tuesday\",\"Thursday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "can we add saturday?",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[\"Saturday\"],\"minutes\":null,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "I dropped piano so my Sundays are open now",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[\"Sunday\"],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "I can only do 20 minutes a day",
+      "wanted": {
+        "minutes": 20
+      },
+      "got": {
+        "minutes": 20
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":20,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "lets bump it up to an hour a day",
+      "wanted": {
+        "minutes": 60
+      },
+      "got": {
+        "minutes": 60
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":60,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "Move my Friday sessions to Saturday please",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Friday\"],\"add_days\":[\"Saturday\"],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "my test got moved to June 5",
+      "wanted": {
+        "testDate": "2027-06-05"
+      },
+      "got": {
+        "testDate": "2027-06-05"
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"June 5\"}",
+      "right": true
+    },
+    {
+      "message": "I signed up for the May 1st SAT instead",
+      "wanted": {
+        "testDate": "2027-05-01"
+      },
+      "got": {
+        "testDate": "2027-05-01"
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "No more studying on Wednesdays, but I can do 45 minutes on the other days",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "minutes": 45
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Wednesday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": false
+    },
+    {
+      "message": "I want weekends in the plan too",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ]
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[\"Saturday\",\"Sunday\"],\"minutes\":null,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "wednesday doesnt work for me anymore",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Wednesday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "30 mins is too much, make it 15 min",
+      "wanted": {
+        "minutes": 15
+      },
+      "got": {
+        "minutes": 15
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":15,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "I got a job on mondays and fridays",
+      "wanted": {
+        "studyDays": [
+          2,
+          3,
+          4
+        ]
+      },
+      "got": {
+        "studyDays": [
+          2,
+          3,
+          4
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Monday\",\"Friday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "Fridays are hard for me but I will keep going",
+      "wanted": null,
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Friday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": false
+    },
+    {
+      "message": "Why do I have a mixed set on Friday?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "Is 30 minutes a day enough?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "I studied for 2 hours on Sunday!",
+      "wanted": null,
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[\"Sunday\"],\"minutes\":200,\"test_date\":null}",
+      "right": false
+    },
+    {
+      "message": "Do I really have to study on Monday?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "I did my Tuesday questions already",
+      "wanted": null,
+      "got": null,
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "What should I focus on Wednesday?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "Is March 13 too soon?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "My friend studies 90 minutes a day, is that better?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "I like that Thursday is a study day",
+      "wanted": null,
+      "got": null,
+      "reply": "{\"stop_days\":[],\"add_days\":[\"Thursday\"],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    }
+  ],
+  "fresh": [
+    {
+      "message": "cant do mondays anymore, chess club",
+      "wanted": {
+        "studyDays": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Monday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "My shift changed and now I work Thursdays",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Thursday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "saturday mornings are free for me now",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[\"Saturday\"],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "Take off Tuesday and Wednesday",
+      "wanted": {
+        "studyDays": [
+          1,
+          4,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          4,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Tuesday\",\"Wednesday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "I’d like to study Sundays instead of Mondays",
+      "wanted": {
+        "studyDays": [
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      },
+      "got": {
+        "studyDays": [
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Monday\"],\"add_days\":[\"Sunday\"],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "40 minutes per day would be better",
+      "wanted": {
+        "minutes": 40
+      },
+      "got": {
+        "minutes": 40
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":40,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "half an hour is too long, can we do 20 minutes?",
+      "wanted": {
+        "minutes": 20
+      },
+      "got": {
+        "minutes": 20
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":20,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "I can handle 90 minutes a day now that break started",
+      "wanted": {
+        "minutes": 90
+      },
+      "got": {
+        "minutes": 90
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":90,\"test_date\":\"May 1\"}",
+      "right": true
+    },
+    {
+      "message": "Actually I’m taking it on August 22",
+      "wanted": {
+        "testDate": "2027-08-22"
+      },
+      "got": {
+        "testDate": "2027-08-22"
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"August 22\"}",
+      "right": true
+    },
+    {
+      "message": "test is 6/5 now",
+      "wanted": {
+        "testDate": "2027-06-05"
+      },
+      "got": {
+        "testDate": "2027-06-05"
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"6/5\"}",
+      "right": true
+    },
+    {
+      "message": "Drop Friday and do 40 minutes on the rest",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "minutes": 40
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "minutes": 40
+      },
+      "reply": "{\"stop_days\":[\"Friday\"],\"add_days\":[],\"minutes\":40,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "I go to church on Sundays and babysit Wednesdays",
+      "wanted": {
+        "studyDays": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Sunday\",\"Wednesday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "Monday was rough but I finished",
+      "wanted": null,
+      "got": null,
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": true
+    },
+    {
+      "message": "Yesterday took me 50 minutes",
+      "wanted": null,
+      "got": {
+        "minutes": 50
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":50,\"test_date\":null}",
+      "right": false
+    },
+    {
+      "message": "Thursday is my favorite day to study",
+      "wanted": null,
+      "got": {
+        "studyDays": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "reply": "{\"stop_days\":[\"Thursday\"],\"add_days\":[],\"minutes\":null,\"test_date\":null}",
+      "right": false
+    },
+    {
+      "message": "Is Wednesday a mixed set?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "Would 60 minutes a day help more?",
+      "wanted": null,
+      "got": null,
+      "reply": "",
+      "right": true
+    },
+    {
+      "message": "I took a practice test on Saturday",
+      "wanted": null,
+      "got": null,
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"Saturday\"}",
+      "right": true
+    },
+    {
+      "message": "my sister is taking the SAT on May 1",
+      "wanted": null,
+      "got": {
+        "testDate": "2027-05-01"
+      },
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"May 1\"}",
+      "right": false
+    },
+    {
+      "message": "Tuesday questions were way too easy",
+      "wanted": null,
+      "got": null,
+      "reply": "{\"stop_days\":[],\"add_days\":[],\"minutes\":null,\"test_date\":\"May 1\"}",
+      "right": true
+    }
+  ]
+}

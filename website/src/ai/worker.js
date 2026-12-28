@@ -143,9 +143,9 @@ const actions = {
     await store.deleteModel(choice);
   },
 
-  async reply({ messages }, report) {
+  async reply({ messages, system = SYSTEM_PROMPT, limit = MAX_REPLY_TOKENS }, report) {
     stopper.reset();
-    const inputs = fitPrompt(messages);
+    const inputs = fitPrompt(messages, system);
     const streamer = new TextStreamer(tokenizer, {
       skip_prompt: true,
       skip_special_tokens: true,
@@ -153,13 +153,13 @@ const actions = {
     });
     const output = await model.generate({
       ...inputs,
-      max_new_tokens: MAX_REPLY_TOKENS,
+      max_new_tokens: limit,
       do_sample: false, // always the likeliest next word: same as our evaluation, and best for math
       streamer,
       stopping_criteria: stopper,
     });
     const tokens = output.dims.at(-1) - inputs.input_ids.dims.at(-1);
-    return { cutOff: !stopper.interrupted && tokens >= MAX_REPLY_TOKENS };
+    return { cutOff: !stopper.interrupted && tokens >= limit, stopped: stopper.interrupted };
   },
 
   async stopReply() {
@@ -168,9 +168,9 @@ const actions = {
 };
 
 /** Turns the chat into tokens, dropping the oldest follow-ups if it has grown too long. */
-function fitPrompt(messages) {
+function fitPrompt(messages, system) {
   const encode = (list) =>
-    tokenizer.apply_chat_template([{ role: 'system', content: SYSTEM_PROMPT }, ...list], {
+    tokenizer.apply_chat_template([{ role: 'system', content: system }, ...list], {
       add_generation_prompt: true,
       enable_thinking: false, // the model is trained and tested with thinking off
       return_dict: true,

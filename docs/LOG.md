@@ -90,9 +90,21 @@ result scored worse than the model it started from. We have no saved scores from
 - Large monitors now get slightly bigger text and more side by side: a third column of modules, practice areas next to each other, and the question on the left with the answers on the right. A question fills the whole window in large type, and after answering, the solution and the tutor open beside it.
 - Three columns are arranged and saved separately from two, so changing one screen's layout doesn't disturb the other. Nothing changed at laptop size.
 
+## December 28: the study coach
+
+- A friend of Satya's who works in AI infrastructure suggested making the model part of planning and review, not only the tutor chat. A 1.7B model can't be trusted to rank skills and fit a calendar, so code does that and writes a short report card. The model explains the card, and code checks what it wrote.
+- The first prompt sounded fine and passed our checks, but the reasons were vague. With stricter checks, 7 of 8 plan notes failed. Some reasons were made up, such as Algebra being important for reading.
+- Telling the model to use the real reasons didn't work. Showing it one finished example did.
+- Final test of the untrained Qwen3-1.7B, on the same 4-bit copy the browser uses, thinking off: 20 of 23 notes passed. The other 3 had a wrong number, a copied example or a skipped area, and code caught them. It read 17 of 20 schedule messages correctly that were kept aside from the prompt work. Its three errors were news it took for requests, which is why the student confirms every change.
+- The 0.6B model passed 17 of 23 and got 15 of 20 messages. Some of its passing notes still mix up details.
+- In Practice, the coach adds a note after a missed question. All 14 test notes passed the checks, but reading them showed one that was wrong about a median and one that misnamed the mistake. The checks can't catch that kind of error, so the checked solution stays on the page.
+- Asked about typed answers, where the question bank doesn't know the mistake, the model made one up all 4 times. The coach skips those.
+
+**Lesson:** a small model copies an example better than it follows an instruction.
+
 ## Where things stand
 
 - The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
 - The 95.9% was measured with an 8-bit copy in Ollama. The browser uses a smaller 4-bit copy that hasn't been scored.
 - The training data is still v2. The new generator and the v3 data haven't been built, and v3 training hasn't started.
-- The AI study coach is being designed and isn't on the site.
+- The AI study coach is on the site, run by the untrained model. Its speed on a real graphics card hasn't been measured.
