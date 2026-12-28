@@ -484,12 +484,39 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
   .page-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr)); gap: 0 3.5rem; align-content: start; }
   .page-settings > h1 { grid-column: 1 / -1; }
 
-  /* The question on the left and the answers on the right, as on the real test. */
-  .page-session > * { max-width: 60rem; margin-inline: auto; }
-  .page-session:has(.session-body) > * { max-width: 92rem; }
-  .page-session .question { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; align-items: start; }
-  .question-side { display: grid; gap: 1.25rem; }
-  .page-session.with-chat .question { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  /* A question fills the window, with its text on the left and the answers on the right, as on the
+     real test. The type is larger, and larger still when there is less to read. */
+  .page-session { display: flex; flex-direction: column; padding-bottom: 2rem; }
+  .page-session > * { width: 100%; max-width: 60rem; margin-inline: auto; }
+  .page-session:has(.session-body) > * { max-width: none; }
+  .session-body, .question { flex: 1; display: grid; }
+  .question { --type: 1.5rem; --choice-type: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .question[data-length='medium'] { --type: 1.9rem; }
+  .question[data-length='short'] { --type: 2.5rem; }
+  .question p { max-width: none; }
+  .question :is(.passage, .stem) { font-size: var(--type); line-height: 1.5; }
+  .question .choice-text { font-size: var(--choice-type); line-height: 1.4; }
+  .question-side { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+  .question-side:first-child { padding: 1.75rem 2.25rem; background: var(--desk); border: 1.5px solid var(--line); border-radius: 16px; }
+  .question:not(:has(.feedback)) .question-side:first-child > .quiet + * { margin-top: auto; }
+  .question:not(:has(.feedback)) .question-side:first-child > :last-child { margin-bottom: auto; }
+  .question :is(.passage, .stem, .choice-text) .katex { white-space: nowrap; }
+  .question .answer { flex: 1; grid-template-rows: minmax(0, 1fr) auto auto; }
+  .question .choices { max-width: none; grid-auto-rows: minmax(5rem, 1fr); }
+  .question .choice label { height: 100%; padding-inline: 1.75rem; gap: 1.4rem; --size: 2.5rem; }
+  .question .grid-in { align-content: center; justify-items: stretch; font-size: 1.25rem; }
+  .question .grid-in input { width: 100%; min-height: 7rem; padding-inline: 1.75rem; font-size: 3rem; }
+  .question .answer > .actions button { min-height: 3.5rem; padding-inline: 1.75rem; font-size: 1.125rem; }
+  .feedback-slot:empty, .chat-slot:empty { display: none; }
+
+  /* Once it's answered, the solution needs the room. */
+  .question:has(.feedback) .answer { flex: none; }
+  .question:has(.feedback) .choices { grid-auto-rows: auto; }
+  .question .feedback { font-size: 1.1875rem; }
+  .page-session.with-chat .session-body { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+  .page-session.with-chat .chat-slot { align-self: start; }
+  .page-session.with-chat .question[data-length] { --type: 1.3rem; --choice-type: 1.2rem; }
+  .page-session.with-chat .feedback { font-size: 1.1875rem; }
 
   .page-tutor > *, .tutor-body:has(.chats[hidden]) { max-width: 66rem; margin-inline: auto; }
 }
@@ -499,10 +526,22 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
   .skill-section .domain { break-inside: avoid; margin-top: 0; padding-top: 1.25rem; }
   .misses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-  /* With the tutor open there are three parts: question, answers, chat. */
-  .page-session.with-chat > * { max-width: none; }
-  .with-chat .session-body { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
-  .page-session.with-chat .question { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; }
+  .question { --type: 1.9rem; --choice-type: 2rem; }
+  .question[data-length='medium'] { --type: 2.6rem; }
+  .question[data-length='short'] { --type: 3.4rem; }
+
+  /* Question, answers and solution side by side, and the tutor as a fourth part. */
+  .question:has(.feedback) { --type: min(1.7rem, 1vw); --choice-type: min(1.6rem, 0.95vw); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .question:has(.feedback)[data-length='medium'] { --type: min(2.1rem, 1.2vw); }
+  .question:has(.feedback)[data-length='short'] { --type: min(2.75rem, 1.45vw); }
+  .page-session.with-chat .question[data-length] { --type: min(1.4rem, 0.95vw); --choice-type: min(1.25rem, 0.85vw); }
+  .question:has(.feedback) .question-side:first-child > .quiet + * { margin-top: auto; }
+  .question:has(.feedback) .question-side:first-child > :last-child { margin-bottom: auto; }
+  .question:has(.feedback) .question-side:last-child { display: contents; }
+  .question:has(.feedback) .choices { grid-auto-rows: minmax(5rem, 1fr); }
+  .question .feedback-slot { padding: 1.75rem 2.25rem; border: 1.5px solid var(--line); border-radius: 16px; }
+  .question .feedback { padding: 0; border: 0; gap: 1.4rem; font-size: 1.4rem; }
+  .page-session.with-chat .session-body { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
 }
 
 /* ---- Medium screens: one column of modules ---- */

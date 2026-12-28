@@ -53,6 +53,12 @@ export function sessionPage(main) {
     }));
   }
 
+  // Large monitors show short questions in larger type.
+  function lengthOf(q) {
+    const letters = (q.passage ?? '').length + q.stem.length;
+    return letters < 110 ? 'short' : letters < 260 ? 'medium' : 'long';
+  }
+
   function draw() {
     stopChat?.();
     stopChat = null;
@@ -210,7 +216,7 @@ export function sessionPage(main) {
       h('div.session-top', h('h1', session.title), timer, h('button.quiet-button', { type: 'button', onclick: leave }, 'End set')),
       sheet(),
       h('div.session-body',
-        h('div.question',
+        h('div.question', { 'data-length': lengthOf(q) },
           h('div.question-side',
             h('p.quiet', `${q.skill}, ${q.difficulty}`),
             q.passage && h('div.passage', rich(q.passage)),
