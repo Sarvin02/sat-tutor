@@ -10,6 +10,8 @@ graphics hardware.
 > **Status: early.** The dataset generator, the evaluation script and one measured fine-tune are done.
 > The current fine-tune is **not good enough to ship yet** (see [Results](#results-so-far)). A **first version of
 > [the website](website/)** is online, with the original, untrained Qwen3-1.7B as its tutor.
+> **In progress: version 3**, with a better question generator, a new fine-tune and an AI study coach
+> (see [the plan](#in-progress-version-3)). None of it is finished yet.
 > The [project log](docs/LOG.md) tells the story so far, in order.
 > **Try it: https://sarvin02.github.io/sat-tutor/**
 
@@ -128,11 +130,37 @@ from 8-bit copies in Ollama, not the smaller 4-bit copy the website uses.
 **Limits of this test:** 400 of the 412 questions come from the same templates as the training data
 (with different content), and only 12 are hand-written. The training set is also about 80% math.
 
+## In progress: version 3
+
+This is a plan, and parts of it may change. Version 2 taught us what to fix, and v3 has three parts.
+
+| Part | What it is | Status |
+|---|---|---|
+| Question generator | New questions that match the real test's skills, difficulty and length more closely | Planned, not built |
+| Fine-tuned model (v3) | A new fine-tune of the original Qwen3-1.7B, with thinking on | Waiting on the new data. Training hasn't started |
+| AI study coach | Explains the student's plan, points out patterns in their misses and checks in with them | Being designed |
+
+**Why a new generator.** The v2 questions are correct, but they aren't enough like the real test:
+
+- Many "hard" math questions take only two or three steps.
+- Reading and Writing training has no Craft and Structure questions, such as words in context, though they are a large part of the real test.
+- About a third of the Reading and Writing passages are under 25 words, shorter than the real test uses.
+
+The new generator will use College Board's published test specifications as a guide to skills and difficulty.
+The questions will still be original and checked before use.
+
+**How the coach will work.** A small model shouldn't do the planning math. Code will score each skill and build the
+schedule, then give the model a short summary, and the model will explain it and coach from it.
+
+**How we'll judge v3.** The untrained model gets tested first, and that is the "before" score. A fine-tune ships only if
+it beats that. If it does, the plan is to publish it on Hugging Face.
+
 ## Roadmap
 
 - [x] Verified question generator and first dataset
 - [x] Evaluation script, with base and fine-tuned scores
 - [x] First measured fine-tune (v2) and error analysis
+- [ ] New question generator, closer to the real test (planned)
 - [ ] Better data: full arithmetic steps, more varied grammar and transition questions. So far there is only a checker (`satgen/checks.py`) that finds wrong or skipped steps; the data itself is still v2
 - [x] Fairer scoring: right value and format reported separately
 - [ ] More hand-written test questions
@@ -140,8 +168,11 @@ from 8-bit copies in Ollama, not the smaller 4-bit copy the website uses.
 - [x] Test Qwen3-1.7B with thinking on for all 412 questions
 - [x] Choose the model for v3: the original Qwen3-1.7B, with thinking on
 - [ ] Turn thinking on in the website's tutor
-- [ ] Decide what v3 training should focus on. One idea, not decided: grammar and teaching quality, since math is already strong
+- [ ] AI study coach (being designed)
+- [ ] Score the untrained model on coaching, as the "before" score
+- [ ] Decide what v3 training should focus on. Ideas, not decided: coaching, grammar and teaching quality, since math is already strong
 - [ ] Retrain until it beats the base model on both scores
+- [ ] If it wins, publish it on Hugging Face
 - [ ] Export the model for the browser
 - [x] Website, first version: tutor chat, practice, missed-question review and study plans
 - [x] Put the website online

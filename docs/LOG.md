@@ -73,8 +73,20 @@ result scored worse than the model it started from. We have no saved scores from
 - Students can add their own test scores. The site won't estimate one, because its questions haven't been measured against real test-takers.
 - Challenges are planned for later.
 
+## December 28: the plan for version 3
+
+- Checking the v2 questions against College Board's published specifications showed three gaps. Many "hard" math questions take only two or three steps, the Reading and Writing training data has no Craft and Structure questions, and about a third of its passages are under 25 words.
+- So v3 needs a new question generator, not just more questions from the old one. It is planned and not built.
+- We started designing an AI study coach. Code will do the scoring and scheduling, because a small model is unreliable at that. The model will explain the plan and coach.
+- The untrained model will be tested on coaching first, so a later fine-tune has a "before" score to beat.
+
+**Decision:** still fine-tune, rather than settle for the untrained model. If v3 beats it, the plan is to publish v3 on Hugging Face.
+
+**Still open:** whether coaching becomes the main thing v3 is trained on.
+
 ## Where things stand
 
 - The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
 - The 95.9% was measured with an 8-bit copy in Ollama. The browser uses a smaller 4-bit copy that hasn't been scored.
-- The training data is still v2. The v3 data hasn't been built.
+- The training data is still v2. The new generator and the v3 data haven't been built, and v3 training hasn't started.
+- The AI study coach is being designed and isn't on the site.
