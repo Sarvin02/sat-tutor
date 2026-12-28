@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DEFAULTS, hiddenFrom, layoutFor } from '../src/lib/layout.js';
+import { DEFAULTS, hiddenFrom, layoutFor, layoutKey, THREE } from '../src/lib/layout.js';
 
 const known = [...new Set(Object.values(DEFAULTS).flatMap((d) => [...d.main, ...d.side]))];
 
@@ -31,4 +31,14 @@ test('the coach joins layouts saved before it existed, but stays hidden once hid
 
 test('every original layout keeps wide modules in the wide column', () => {
   for (const page of Object.keys(DEFAULTS)) assert.deepEqual(layoutFor(page, { [page]: DEFAULTS[page] }, known), DEFAULTS[page]);
+});
+
+test('three columns are made from the two until the student arranges them', () => {
+  const two = { main: ['scores', 'rose', 'activity'], side: ['test', 'level'] };
+  const twoSaved = { ...two, has: known };
+  assert.deepEqual(layoutFor('today', { today: twoSaved }, known, THREE), { main: ['scores', 'activity'], extra: ['rose'], side: ['test', 'level'] });
+  const own = { main: ['rose'], extra: ['level'], side: ['test', 'mastery'] };
+  const saved = { today: twoSaved, [layoutKey('today', THREE)]: { ...own, has: known } };
+  assert.deepEqual(layoutFor('today', saved, known, THREE), { main: ['rose', 'mastery'], extra: ['level'], side: ['test'] });
+  assert.deepEqual(layoutFor('today', saved, known), two);
 });

@@ -4,6 +4,7 @@
 // written by rules. That is also what students see when their computer can't run the model.
 import { addDays, dayKey, daysBetween, formatDay } from './dates.js';
 import { DOMAINS } from './domains.js';
+import { choiceText } from './grade.js';
 import { groupBy, plural, WINDOW } from './stats.js';
 
 /** What the model is told about its job. The tutor's prompt is separate (see prompts.js). */
@@ -130,6 +131,32 @@ export function todayNote({ plan, tasks, due, days, attempts, today }) {
   };
 }
 
+/** After a missed question. The page already shows the checked solution, so there is no `plain`. */
+export function mistakeNote({ question: q, response }) {
+  const choice = (letter) => (q.format === 'mcq' ? `${letter}) ${choiceText(q, letter)}` : letter);
+  const why = q.format === 'mcq' && q.whyWrong?.[response];
+  const card = [
+    'REPORT CARD: one missed question',
+    `Question: ${[q.passage, q.stem].filter(Boolean).join(' ').replace(/\s+/g, ' ')}`,
+    `You answered: ${choice(response)}`,
+    `Right answer: ${choice(q.answer)}`,
+    `What went wrong: ${why || 'not known, because this was a typed answer'}`,
+    'Right way to solve it:',
+    ...q.steps.map((s) => `- ${s}`),
+  ].join('\n');
+  return {
+    job: 'mistake',
+    card,
+    ask: why ? 'In 2 sentences, tell me where I went wrong and what to check next time.' : 'In 2 sentences, tell me the step to go back and check, and what to do next time.',
+    plain: '',
+    must: [],
+    order: [],
+    // Letters it may name as the answer. Calling the missed choice right is the worst mistake it could make.
+    answer: q.answer,
+    response,
+  };
+}
+
 export const NOTES = { plan: planNote, misses: missesNote, today: todayNote };
 
 // One finished example of each note, shown to the model before the real one. Told only in words
@@ -154,6 +181,15 @@ What went wrong in Percentages:
 - This takes the percent of the new price instead of the original.
 Next step: Cross out one choice you can rule out before you pick, and say why it is wrong.`,
   'Percentages is your biggest pattern, with 6 of your 13 missed questions, and you often mixed up the original price with the new one. The reason you gave most was guessing. Next time, cross out one choice you can rule out before you pick, and say why it is wrong.'],
+  mistake: [`REPORT CARD: one missed question
+Question: A jacket's price rose 20% to $60. What was the original price?
+You answered: B) $48
+Right answer: C) $50
+What went wrong: This takes 20% off the new price instead of undoing the increase on the original.
+Right way to solve it:
+- The new price is 1.20 times the original, so 1.20p = 60.
+- Divide both sides by 1.20: p = 50.`,
+  'You took 20% off the new price, but the 20% was added to the original price, so going backward means dividing by 1.20. Next time, ask yourself which amount the percent was taken from before you calculate.'],
   today: [`REPORT CARD: today
 Days in a row studied: 4
 Yesterday: 8 right out of 11
@@ -197,6 +233,10 @@ export function problemsWith(reply, note, { skills = [], cutOff = false } = {}) 
   if (words < 8) problems.push('too short');
   if (words > 140) problems.push('too long');
   if (/^\s*([-*•]|\d+[.)])\s/m.test(reply) || /^#+\s/m.test(reply) || /answer:/i.test(reply)) problems.push('wrong format');
+  if (note.answer) {
+    const claims = [...reply.matchAll(/\b(?:correct|right) (?:answer|choice)(?: is| was|:)? \**\(?([A-D])\b|\b([A-D])\)? is (?:correct|right)\b/g)].map((m) => m[1] ?? m[2]);
+    if (claims.some((letter) => letter !== note.answer)) problems.push('names the wrong answer');
+  }
   for (const wordings of note.must) if (!wordings.some((w) => text.includes(plainText(w)))) problems.push(`doesn’t mention ${wordings[0]}`);
   // Names must come up in the card's order. Stopping early is fine, but skipping one is not.
   const places = note.order.map((name) => text.indexOf(plainText(name)));

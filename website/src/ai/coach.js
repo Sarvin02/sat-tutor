@@ -1,6 +1,6 @@
 // Runs the coach: hands the model a report card, checks what comes back, and keeps the good ones.
 // The wording and the checks are in lib/coach.js.
-import { askFor, askForChange, CHANGE_PROMPT, COACH_PROMPT, NOT_SURE, NOTES, problemsWith, problemsWithAnswer, readChange } from '../lib/coach.js';
+import { askFor, askForChange, CHANGE_PROMPT, COACH_PROMPT, mistakeNote, NOT_SURE, NOTES, problemsWith, problemsWithAnswer, readChange } from '../lib/coach.js';
 import { dayKey } from '../lib/dates.js';
 import { buildPlan, taskProgress } from '../lib/plan.js';
 import { dueReviews } from '../lib/review.js';
@@ -41,6 +41,16 @@ export async function writeNote(note) {
   const problems = problemsWith(text, note, { skills, cutOff });
   if (problems.length) console.info('The coach’s note failed a check:', problems, text);
   await saveSetting('coachNotes', { ...state.settings.coachNotes, [note.job]: { card: note.card, model: tutor.model.id, text: problems.length ? null : text.trim() } });
+}
+
+/** A short note on one missed question, or null if the reply failed a check. */
+export async function writeMistake(question, response) {
+  const note = mistakeNote({ question, response });
+  let text = '';
+  const { cutOff, stopped } = await askTutor(askFor(note), (bit) => { text += bit; }, { system: COACH_PROMPT, limit: NOTE_LIMIT });
+  const problems = problemsWith(text, note, { cutOff: cutOff || stopped });
+  if (problems.length) console.info('The coach’s note failed a check:', problems, text);
+  return problems.length ? null : text.trim();
 }
 
 /** Reads a schedule change out of a message. Null when there isn't one. */

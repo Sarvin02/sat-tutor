@@ -75,26 +75,30 @@ export function settingsPage(main) {
 
   add(main,
     h('h1', 'Settings'),
-    h('h2', 'Tutor'), card.el, choice, after,
-    tutor.model?.stock !== false && h('p.quiet', 'These are public Qwen3 models. SAT Coach’s own model is still being trained and will show up here once it beats them.'),
-    h('h2', 'Appearance'),
-    h('label.select', 'Theme', h('select', { onchange: async (e) => { await saveSetting('theme', e.target.value); applyTheme(); } },
-      [['auto', 'Match this device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => h('option', { value: v, selected: state.settings.theme === v }, t)))),
-    h('h2', 'Your data'),
-    h('p', 'Answers, missed questions and chats are saved only in this browser. Clearing your browsing data deletes them, so save a backup now and then, or use one to move to another computer.'),
-    h('div.actions',
-      h('button', { onclick: () => download(`sat-coach-backup-${dayKey()}.json`, exportBackup()) }, 'Save a backup'),
-      h('label.button', { for: 'backup-file' }, file, 'Restore a backup'),
-      confirmButton('Delete all my data', 'Tap again to delete everything', async () => {
-        await eraseEverything();
-        applyTheme();
-        message.textContent = 'Your answers, missed questions and chats are deleted.';
-      })),
-    restoreSlot, message,
-    h('h2', 'About'),
-    h('p', 'SAT Coach is a free, open-source student project. ', h('a', { href: 'https://github.com/Sarvin02/sat-tutor' }, 'See the code on GitHub'), '.'),
-    h('p.quiet', `Version ${VERSION}`),
-    h('p.quiet', 'SAT is a trademark of the College Board, which is not affiliated with and does not endorse this project.'),
+    h('section',
+      h('h2', 'Tutor'), card.el, choice, after,
+      tutor.model?.stock !== false && h('p.quiet', 'These are public Qwen3 models. SAT Coach’s own model is still being trained and will show up here once it beats them.')),
+    h('section',
+      h('h2', 'Appearance'),
+      h('label.select', 'Theme', h('select', { onchange: async (e) => { await saveSetting('theme', e.target.value); applyTheme(); } },
+        [['auto', 'Match this device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => h('option', { value: v, selected: state.settings.theme === v }, t))))),
+    h('section',
+      h('h2', 'Your data'),
+      h('p', 'Answers, missed questions and chats are saved only in this browser. Clearing your browsing data deletes them, so save a backup now and then, or use one to move to another computer.'),
+      h('div.actions',
+        h('button', { onclick: () => download(`sat-coach-backup-${dayKey()}.json`, exportBackup()) }, 'Save a backup'),
+        h('label.button', { for: 'backup-file' }, file, 'Restore a backup'),
+        confirmButton('Delete all my data', 'Tap again to delete everything', async () => {
+          await eraseEverything();
+          applyTheme();
+          message.textContent = 'Your answers, missed questions and chats are deleted.';
+        })),
+      restoreSlot, message),
+    h('section',
+      h('h2', 'About'),
+      h('p', 'SAT Coach is a free, open-source student project. ', h('a', { href: 'https://github.com/Sarvin02/sat-tutor' }, 'See the code on GitHub'), '.'),
+      h('p.quiet', `Version ${VERSION}`),
+      h('p.quiet', 'SAT is a trademark of the College Board, which is not affiliated with and does not endorse this project.')),
   );
   return () => (stop(), card.stop());
 }

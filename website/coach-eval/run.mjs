@@ -5,14 +5,14 @@
 //
 // --folder runs the browser's own ONNX files on the processor (see README.md for the setup), and
 // --url asks any server that speaks the OpenAI format, such as Ollama. --think turns thinking on.
-// --only runs some of the parts: notes, changes (used while writing the prompts) or fresh (kept aside).
+// --only runs some of the parts: notes, mistakes, changes (used while writing the prompts) or fresh (kept aside).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { askFor, askForChange, CHANGE_PROMPT, COACH_PROMPT, isOneOff, mayBeChange, NOTES, problemsWith, problemsWithAnswer, readChange } from '../src/lib/coach.js';
-import { base, freshMessages, messages, questions, skills, students, TODAY } from './students.mjs';
+import { askFor, askForChange, CHANGE_PROMPT, COACH_PROMPT, isOneOff, mayBeChange, mistakeNote, NOTES, problemsWith, problemsWithAnswer, readChange } from '../src/lib/coach.js';
+import { base, freshMessages, messages, mistakes, questions, skills, students, TODAY } from './students.mjs';
 
-const { values: options } = parseArgs({ options: { folder: { type: 'string' }, dtype: { type: 'string', default: 'q4f16' }, url: { type: 'string' }, model: { type: 'string' }, think: { type: 'boolean', default: false }, only: { type: 'string', default: 'notes,changes,fresh' }, out: { type: 'string' } } });
+const { values: options } = parseArgs({ options: { folder: { type: 'string' }, dtype: { type: 'string', default: 'q4f16' }, url: { type: 'string' }, model: { type: 'string' }, think: { type: 'boolean', default: false }, only: { type: 'string', default: 'notes,mistakes,changes,fresh' }, out: { type: 'string' } } });
 if (!options.out || !(options.folder || (options.url && options.model))) throw new Error('Give --out, and either --folder or both --url and --model.');
 const LIMITS = { note: 300, change: 120, thinking: 2048 }; // the same limits as src/ai/coach.js
 
@@ -65,6 +65,13 @@ for (const student of parts.includes('notes') ? students : []) {
   }
 }
 
+const missed = [];
+for (const mistake of parts.includes('mistakes') ? mistakes : []) {
+  const note = mistakeNote(mistake);
+  const reply = await ask(COACH_PROMPT, askFor(note), LIMITS.note);
+  missed.push({ question: mistake.question.id, card: note.card, reply: reply.text, problems: problemsWith(reply.text, note, { cutOff: reply.cutOff }), seconds: reply.seconds });
+}
+
 const same = (a, b) => JSON.stringify(Object.entries(a ?? {}).sort()) === JSON.stringify(Object.entries(b ?? {}).sort());
 async function tryMessages(tests) {
   const changes = [];
@@ -82,11 +89,14 @@ const fresh = parts.includes('fresh') ? await tryMessages(freshMessages) : [];
 const count = (rows, test) => `${rows.filter(test).length} of ${rows.length}`;
 const summary = {
   model: options.model ?? basename(options.folder), dtype: options.folder ? options.dtype : undefined, thinking: options.think,
-  passedChecks: Object.fromEntries(Object.keys(NOTES).map((job) => [job, count(notes.filter((n) => n.job === job), (n) => !n.problems.length)])),
+  passedChecks: {
+    ...Object.fromEntries(Object.keys(NOTES).map((job) => [job, count(notes.filter((n) => n.job === job), (n) => !n.problems.length)])),
+    mistake: count(missed, (n) => !n.problems.length),
+  },
   changesRight: count(changes, (c) => c.right),
   freshChangesRight: count(fresh, (c) => c.right),
   changesWrong: [...changes, ...fresh].filter((c) => !c.right).map((c) => c.message),
   secondsPerNote: Number((notes.reduce((t, n) => t + n.seconds, 0) / (notes.length || 1)).toFixed(1)),
 };
-writeFileSync(options.out, `${JSON.stringify({ summary, notes, followUps, changes, fresh }, null, 2)}\n`);
+writeFileSync(options.out, `${JSON.stringify({ summary, notes, mistakes: missed, followUps, changes, fresh }, null, 2)}\n`);
 console.log(JSON.stringify(summary, null, 2));

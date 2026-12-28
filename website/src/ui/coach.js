@@ -1,6 +1,6 @@
 // The coach on screen. There is always a note: the rules-only one first, then the model's own once
 // it has been written and checked.
-import { answer, findChange, noteFor, savedNote, writeNote } from '../ai/coach.js';
+import { answer, findChange, noteFor, savedNote, writeMistake, writeNote } from '../ai/coach.js';
 import { loadModel, onTutorChange, tutor } from '../ai/tutor.js';
 import { asksForScore, isOneOff, mayBeChange, NO_SCORES } from '../lib/coach.js';
 import { fill, h } from '../lib/dom.js';
@@ -13,7 +13,7 @@ const STARTERS = ['Why is that first?', 'What should I do if I miss a day?', 'I�
 const ONE_DAY = 'That sounds like one day, so your weekly plan stays as it is. Missing a day doesn’t undo your progress. Just pick up with the next one.';
 
 const broken = new Set(); // cards that led to an error, so they aren't tried again until a reload
-let writing = null; // the card being written about
+let writing = null; // the card, or the missed answer, being written about
 const talk = []; // the conversation on the Plan page, kept until a reload
 
 /** Shows the note for a job, and asks the model for its version when it is running. */
@@ -60,6 +60,34 @@ export function coachBrief() {
   const draw = () => {
     const view = noteView('today');
     fill(el, h('h2', TITLES.today), view.body, starter() ?? h('p', h('a', { href: '#/plan' }, 'Ask about your plan')));
+  };
+  draw();
+  keepFresh(el, draw);
+  return el;
+}
+
+/**
+ * The coach's note under a missed question. It adds to the checked solution and never replaces it,
+ * so when there is no model, or its note fails a check, nothing is shown. `record` is the saved
+ * answer, which keeps the note.
+ */
+export function coachMistake(question, record, save) {
+  const el = h('div.coach-mistake', { role: 'status' });
+  const draw = () => {
+    if (record.coach === undefined && !writing && tutor.phase === 'ready' && !tutor.busy) {
+      writing = record;
+      setTimeout(() => writeMistake(question, record.response).catch(() => null).then((text) => {
+        record.coach = text;
+        writing = null;
+        save();
+        dispatchEvent(new Event('sat:coach'));
+      }));
+    }
+    const start = record.coach === undefined && starter();
+    el.hidden = !record.coach && writing !== record && !start;
+    fill(el, record.coach
+      ? [h('strong', 'Your coach'), rich(record.coach), h('p.coach-by', 'Written by the AI coach. The solution below was checked by code, so trust that if they differ.')]
+      : writing === record ? h('p.coach-by', 'Your coach is looking at your answer…') : start);
   };
   draw();
   keepFresh(el, draw);
