@@ -490,7 +490,8 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
   .page-practice > * { grid-column: 1 / -1; max-width: none; }
   .page-practice > .skill-section { grid-column: auto; margin-top: 2rem; }
 
-  .page-plan > .plan-out, .page-review > .misses { max-width: none; }
+  .page-plan > .plan-out, .page-review > :is(.misses, .notice, .coach-panel, .toolbar) { max-width: none; }
+  .page-review .coach-note p { max-width: none; }
   .days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .coach-panel:has(.coach-form:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; }
   .coach-panel .coach { grid-row: 1 / span 3; align-content: start; }

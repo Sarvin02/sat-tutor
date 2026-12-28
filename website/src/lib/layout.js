@@ -29,6 +29,8 @@ export function layoutFor(page, saved, known, columns = TWO) {
   if (!columns.every((c) => Array.isArray(own?.[c]))) {
     if (columns.length === 2) return structuredClone(DEFAULTS[page]);
     const { main, side } = layoutFor(page, saved, known);
+    // Laptops leave this one out of Today to keep the page short. Here there is room.
+    if (!saved?.[page] && known.includes('numbers') && !side.includes('numbers')) side.push('numbers');
     return { main: main.filter((_, i) => i % 2 === 0), extra: main.filter((_, i) => i % 2 === 1), side };
   }
   const seen = new Set();

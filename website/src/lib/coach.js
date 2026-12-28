@@ -131,29 +131,33 @@ export function todayNote({ plan, tasks, due, days, attempts, today }) {
   };
 }
 
-/** After a missed question. The page already shows the checked solution, so there is no `plain`. */
+/**
+ * After a missed question. The page already shows the checked solution, so there is no `plain`.
+ * Null when the question bank doesn't say why that answer is wrong, as with typed answers: asked to
+ * work it out alone, the untrained model made up a mistake every time.
+ */
 export function mistakeNote({ question: q, response }) {
-  const choice = (letter) => (q.format === 'mcq' ? `${letter}) ${choiceText(q, letter)}` : letter);
   const why = q.format === 'mcq' && q.whyWrong?.[response];
+  if (!why) return null;
+  const choice = (letter) => `${letter}) ${choiceText(q, letter)}`;
   const card = [
     'REPORT CARD: one missed question',
     `Question: ${[q.passage, q.stem].filter(Boolean).join(' ').replace(/\s+/g, ' ')}`,
     `You answered: ${choice(response)}`,
     `Right answer: ${choice(q.answer)}`,
-    `What went wrong: ${why || 'not known, because this was a typed answer'}`,
+    `What went wrong: ${why}`,
     'Right way to solve it:',
     ...q.steps.map((s) => `- ${s}`),
   ].join('\n');
   return {
     job: 'mistake',
     card,
-    ask: why ? 'In 2 sentences, tell me where I went wrong and what to check next time.' : 'In 2 sentences, tell me the step to go back and check, and what to do next time.',
+    ask: 'In 2 sentences, tell me where I went wrong and what to check next time.',
     plain: '',
     must: [],
     order: [],
-    // Letters it may name as the answer. Calling the missed choice right is the worst mistake it could make.
+    // Calling any other choice right is the worst mistake it could make.
     answer: q.answer,
-    response,
   };
 }
 

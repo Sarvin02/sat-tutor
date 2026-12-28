@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { base, bank, skills, students, TODAY } from '../coach-eval/students.mjs';
-import { asksForScore, askFor, isOneOff, mayBeChange, NOTES, problemsWith, problemsWithAnswer, readChange } from '../src/lib/coach.js';
+import { bank, base, mistakes, skills, students, TODAY } from '../coach-eval/students.mjs';
+import { asksForScore, askFor, isOneOff, mayBeChange, mistakeNote, NOTES, problemsWith, problemsWithAnswer, readChange } from '../src/lib/coach.js';
 
 const named = (name) => students.find((s) => s.name === name);
 const check = (reply, note) => problemsWith(reply, note, { skills });
@@ -44,6 +44,15 @@ test('false replies are caught', () => {
   assert.match(check('You start with Standard English Conventions because you miss it often. Study it for three weeks, then Algebra.', plan).join(), /numbers not on the card: 3/);
 });
 
+test('the note on a missed question can’t call a wrong choice right, and needs a checked reason', () => {
+  const note = mistakeNote(mistakes[0]);
+  const other = 'ABCD'.replace(note.answer, '')[0];
+  const reply = (letter) => `You mixed up the two amounts in the question. The correct answer is ${letter}, so check that first.`;
+  assert.deepEqual(check(reply(note.answer), note), []);
+  assert.match(check(reply(other), note).join(), /names the wrong answer/);
+  assert.equal(mistakeNote({ question: bank.find((q) => q.format !== 'mcq'), response: '1' }), null);
+});
+
 test('a schedule change needs the student’s own words behind it', () => {
   const read = (message, change) => readChange(JSON.stringify({ stop_days: [], add_days: [], minutes: null, test_date: null, ...change }), message, base, TODAY)?.settings ?? null;
   assert.deepEqual(read('no more tuesdays', { stop_days: ['Tuesday'] }), { studyDays: [1, 3, 4, 5] });
@@ -62,5 +71,4 @@ test('only messages about the schedule are read as changes', () => {
   assert.ok(!mayBeChange('Why is that first?') && !mayBeChange('Why do I have a mixed set on Friday?'));
   assert.ok(isOneOff('I can’t study this Tuesday') && !isOneOff('I can’t study Tuesdays'));
   assert.ok(asksForScore('Will I get a 1400?') && !asksForScore('Why is that first?'));
-  assert.ok(bank.length > 0);
 });

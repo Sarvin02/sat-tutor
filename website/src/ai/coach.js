@@ -43,9 +43,10 @@ export async function writeNote(note) {
   await saveSetting('coachNotes', { ...state.settings.coachNotes, [note.job]: { card: note.card, model: tutor.model.id, text: problems.length ? null : text.trim() } });
 }
 
-/** A short note on one missed question, or null if the reply failed a check. */
+/** A short note on one missed question, or null if there is nothing to go on or it failed a check. */
 export async function writeMistake(question, response) {
   const note = mistakeNote({ question, response });
+  if (!note) return null;
   let text = '';
   const { cutOff, stopped } = await askTutor(askFor(note), (bit) => { text += bit; }, { system: COACH_PROMPT, limit: NOTE_LIMIT });
   const problems = problemsWith(text, note, { cutOff: cutOff || stopped });

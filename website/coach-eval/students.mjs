@@ -61,17 +61,13 @@ function build(spec, index) {
 }
 export const students = STUDENTS.map(build);
 
-// Missed questions for the note in Practice: two multiple-choice
-// questions from each area, and one typed answer from the areas that have them.
+// Missed questions for the note in Practice, two from each area. The coach only writes about
+// choices the question bank has a checked reason for.
 const pickRandom = seeded(99);
-const spread = (pool, n) => Array.from({ length: n }, () => pool[Math.floor(pickRandom() * pool.length)]);
 export const mistakes = PLANNABLE.flatMap((domain) => {
-  const own = bank.filter((q) => q.domain === domain);
-  const typed = own.filter((q) => q.format !== 'mcq');
-  return [
-    ...spread(own.filter((q) => q.format === 'mcq'), 2).map((question) => ({ question, response: Object.keys(question.whyWrong ?? {}).sort()[0] ?? 'ABCD'.replace(question.answer, '')[0] })),
-    ...(typed.length ? spread(typed, 1).map((question) => ({ question, response: String(Number.isInteger(Number(question.answer)) ? Number(question.answer) + 2 : 1) })) : []),
-  ];
+  const pool = bank.filter((q) => q.domain === domain && q.format === 'mcq' && Object.keys(q.whyWrong ?? {}).length);
+  return Array.from({ length: 2 }, () => pool[Math.floor(pickRandom() * pool.length)])
+    .map((question) => ({ question, response: Object.keys(question.whyWrong).sort()[0] }));
 });
 
 // What a student might type, and the change it should lead to (null means none).

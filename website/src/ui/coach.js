@@ -2,7 +2,7 @@
 // it has been written and checked.
 import { answer, findChange, noteFor, savedNote, writeMistake, writeNote } from '../ai/coach.js';
 import { loadModel, onTutorChange, tutor } from '../ai/tutor.js';
-import { asksForScore, isOneOff, mayBeChange, NO_SCORES } from '../lib/coach.js';
+import { asksForScore, isOneOff, mayBeChange, mistakeNote, NO_SCORES } from '../lib/coach.js';
 import { fill, h } from '../lib/dom.js';
 import { saveSetting } from '../lib/store.js';
 import { rich } from '../lib/text.js';
@@ -72,6 +72,7 @@ export function coachBrief() {
  * answer, which keeps the note.
  */
 export function coachMistake(question, record, save) {
+  if (!mistakeNote({ question, response: record.response })) return null;
   const el = h('div.coach-mistake', { role: 'status' });
   const draw = () => {
     if (record.coach === undefined && !writing && tutor.phase === 'ready' && !tutor.busy) {

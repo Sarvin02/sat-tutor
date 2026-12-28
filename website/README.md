@@ -74,9 +74,12 @@ note says exactly what was checked. Follow-up answers get a lighter check, becau
 "I have soccer on Tuesdays" works the same way: the model turns it into a small piece of data, code keeps only
 what the student's own words back up, and nothing changes until the student agrees.
 
+After a missed question in Practice, the coach adds a short note about the mistake. It only does this when the
+question bank has a checked reason why that choice is wrong. The checked solution always stays on the page.
+
 ### Score a model on the coach's jobs
 
-`coach-eval/` holds eight made-up students and 44 schedule messages that never change, so two models can be
+`coach-eval/` holds eight made-up students, 14 missed questions and 44 schedule messages that never change, so two models can be
 compared fairly. Twenty of the messages were kept aside while the prompts were written.
 
 ```bash
@@ -86,7 +89,8 @@ node coach-eval/run.mjs --url http://localhost:11434/v1 --model qwen3:1.7b --out
 
 That asks a model in Ollama. To test the exact files the browser uses, run `npm install` (without
 `--ignore-scripts`), download the model's folder from Hugging Face, and pass `--folder` instead of `--url` and
-`--model`. The scores count replies that pass the checks, so read the replies in the file too.
+`--model`. The scores count replies that pass the checks, so read the replies in the file too. The untrained models' results are in
+[`results/`](../results/), as `coach-base-*.json`.
 
 ## Swap in a different model
 
