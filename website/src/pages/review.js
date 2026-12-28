@@ -5,6 +5,7 @@ import { dueReviews } from '../lib/review.js';
 import { dropReview, state } from '../lib/store.js';
 import { inline } from '../lib/text.js';
 import { plural } from '../lib/stats.js';
+import { coachPanel } from '../ui/coach.js';
 import { reasonPicker } from './session.js';
 import { startReview } from './start.js';
 
@@ -39,6 +40,8 @@ export function reviewPage(main) {
       h('p', due.length ? `${due.length} ${due.length === 1 ? 'question is' : 'questions are'} ready to retry today.` : `Nothing is due today. The next one comes back on ${formatDay(all[0].due)}.`),
       due.length > 0 && h('button.primary', { onclick: () => startReview(due.slice(0, 20)) }, `Review ${Math.min(due.length, 20)}`)),
   );
+  const coach = coachPanel('misses');
+  add(main, coach.el);
   const pick = (key, label) => h('label.select', label, h('select', { onchange: (e) => { filters[key] = e.target.value; dispatchEvent(new Event('sat:refresh')); } },
     h('option', { value: '' }, 'Any'), options(key).map((v) => h('option', { value: v, selected: filters[key] === v }, v[0].toUpperCase() + v.slice(1)))));
   const filtered = Object.values(filters).some(Boolean);

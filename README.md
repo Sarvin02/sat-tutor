@@ -29,6 +29,7 @@ graphics hardware.
 | Hints | One nudge forward without giving away the answer | On the website |
 | Practice questions | 5,700 questions by skill and difficulty, with answers checked by code | On the website |
 | Study plans | A plan built from the student's weak areas | On the website |
+| Study coach | Explains the plan, finds the pattern in missed questions, and turns "I'm busy Tuesdays" into a change the student confirms | On the website, untrained model |
 | Missed-question review | Missed questions come back after 1, 3, 7 and 14 days | On the website |
 | Progress tracking | Strengths and gaps by SAT skill, stored on the device | On the website |
 

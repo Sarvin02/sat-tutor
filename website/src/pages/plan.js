@@ -4,12 +4,14 @@ import { addDays, dayKey, formatDay } from '../lib/dates.js';
 import { buildPlan } from '../lib/plan.js';
 import { saveSetting, state } from '../lib/store.js';
 import { plural } from '../lib/stats.js';
+import { coachPanel } from '../ui/coach.js';
 import { availableDomains, startCheckup, startPractice } from './start.js';
 
 const DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
 
 export function planPage(main) {
   const out = h('div.plan-out');
+  const coach = coachPanel('plan', { chat: true });
   const change = async (key, value) => {
     await saveSetting(key, value);
     await saveSetting('planReady', true);
@@ -36,10 +38,12 @@ export function planPage(main) {
 
   function draw() {
     const plan = buildPlan({ attempts: state.attempts, settings: state.settings, today: dayKey(), available: availableDomains() });
+    coach.draw();
     const unknown = state.attempts.length < 14;
     fill(out,
       unknown && h('div.notice', h('p', 'This is mostly a guess until you’ve answered a few questions in each area. The quick check is 14 questions and takes about 20 minutes.'),
         h('button.primary', { onclick: startCheckup }, 'Take the quick check')),
+      coach.el,
       h('h2', 'Next seven days'),
       h('ol.days', plan.week.map(({ day, tasks }, i) => h('li', { 'aria-current': i === 0 && 'date' },
         h('strong', i === 0 ? 'Today' : formatDay(day, { weekday: 'short', month: 'short', day: 'numeric' })),

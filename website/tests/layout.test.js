@@ -11,15 +11,22 @@ test('a page with no saved layout, or a broken one, uses the original', () => {
 });
 
 test('a saved layout keeps its order and drops unknown or repeated modules', () => {
-  const layout = layoutFor('today', { today: { main: ['level', 'gone', 'rose'], side: ['rose', 'test', 'test'] } }, known);
+  const layout = layoutFor('today', { today: { main: ['level', 'gone', 'rose'], side: ['rose', 'test', 'test'], has: known } }, known);
   assert.deepEqual(layout, { main: ['level', 'rose'], side: ['test'] });
   assert.ok(hiddenFrom(layout, known).includes('plan'));
   assert.ok(!hiddenFrom(layout, known).includes('level'));
 });
 
 test('a wide module saved in the narrow column goes back to the wide one', () => {
-  const layout = layoutFor('today', { today: { main: ['streak', 'plan', 'howto'], side: ['rose', 'test', 'activity', 'focus', 'level', 'numbers'] } }, known);
+  const layout = layoutFor('today', { today: { main: ['streak', 'plan', 'howto'], side: ['rose', 'test', 'activity', 'focus', 'level', 'numbers'], has: known } }, known);
   assert.deepEqual(layout, { main: ['rose', 'streak', 'activity', 'plan', 'howto'], side: ['test', 'focus', 'level', 'numbers'] });
+});
+
+test('the coach joins layouts saved before it existed, but stays hidden once hidden', () => {
+  const old = { main: ['rose', 'plan'], side: ['test'] };
+  assert.deepEqual(layoutFor('today', { today: old }, known), { main: ['rose', 'plan'], side: ['coach', 'test'] });
+  assert.deepEqual(layoutFor('today', { today: { ...old, has: known } }, known), old);
+  assert.ok(!layoutFor('progress', { progress: old }, known).side.includes('coach'));
 });
 
 test('every original layout keeps wide modules in the wide column', () => {

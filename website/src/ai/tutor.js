@@ -121,13 +121,16 @@ export async function loadModel() {
   }
 }
 
-/** Streams a reply. `onText` gets each new bit of text as the model writes it. */
-export async function askTutor(messages, onText) {
+/**
+ * Streams a reply. `onText` gets each new bit of text as the model writes it. `system` and `limit`
+ * replace the tutor's own instructions and longest reply; the coach uses them.
+ */
+export async function askTutor(messages, onText, { system, limit } = {}) {
   if (tutor.busy) throw new Error('The tutor is still answering.');
   set({ busy: true });
   try {
     await loadModel();
-    return await call('reply', { messages: messages.map(({ role, content }) => ({ role, content })) }, ({ text }) => onText(text));
+    return await call('reply', { messages: messages.map(({ role, content }) => ({ role, content })), system, limit }, ({ text }) => onText(text));
   } finally {
     set({ busy: false });
   }

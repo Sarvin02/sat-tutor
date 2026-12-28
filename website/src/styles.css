@@ -381,6 +381,18 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
 .days .plain li { display: grid; line-height: 1.3; }
 .phases li { padding: 0.5rem 0 0.5rem 1.25rem; }
 
+/* ---- Coach ---- */
+.coach { display: grid; gap: 0.6rem; justify-items: start; }
+.coach-by { color: var(--soft); font-size: 0.8125rem; }
+/* The button lines up with the text above it. */
+.coach > .quiet-button { min-height: 2rem; padding: 0; }
+.coach-panel { display: grid; gap: 1rem; padding: 1.25rem 1.5rem 1.4rem; border: 1.5px solid var(--action); border-radius: 16px; }
+.coach-panel .coach-note { font-size: 1.125rem; }
+.coach-panel .chat-log { gap: 0.9rem; max-height: 24rem; overflow-y: auto; }
+.coach-panel .message .actions { margin-top: 0.75rem; }
+.coach-form { display: flex; gap: 0.65rem; }
+.coach-form input { flex: 1; min-width: 0; }
+
 /* ---- Progress ---- */
 .activity { display: grid; gap: 0.75rem; min-width: 0; }
 .activity-scroll { overflow-x: auto; padding: 0 3px 3px; }

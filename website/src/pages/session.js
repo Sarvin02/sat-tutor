@@ -42,6 +42,11 @@ export function sessionPage(main) {
     location.hash = session.kind === 'review' ? '#/review' : '#/practice';
   };
 
+  const finish = async (page) => {
+    await saveSetting('session', null);
+    location.hash = page;
+  };
+
   function sheet() {
     return h('ol.sheet', { 'aria-label': 'Answers so far' }, session.questions.map((q, i) => {
       const a = session.answers[i];
@@ -242,7 +247,10 @@ export function sessionPage(main) {
           h('ul.skill-links', skills.map((skill) => h('li', h('span', skill), h('button', { onclick: () => startPractice({ title: skill, filter: { skill }, count: 5 }) }, 'Practice 5')))),
           h('p', `The ${missed.length === 1 ? 'question you missed comes' : `${missed.length} questions you missed come`} back in Review tomorrow.`)]
         : answered.length > 0 && h('p', 'Nothing missed. The next set on these skills will be harder.'),
-      h('div.actions', h('button.primary', { onclick: async () => { await saveSetting('session', null); location.hash = '#/today'; } }, 'Done')),
+      session.checkup && h('p', 'Your coach has turned these answers into a plan.'),
+      h('div.actions',
+        session.checkup && h('button.primary', { onclick: () => finish('#/plan') }, 'See your plan'),
+        h('button', { class: session.checkup ? null : 'primary', onclick: () => finish('#/today') }, 'Done')),
     );
   }
 
