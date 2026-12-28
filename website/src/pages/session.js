@@ -211,11 +211,11 @@ export function sessionPage(main) {
       sheet(),
       h('div.session-body',
         h('div.question',
-          h('p.quiet', `${q.skill}, ${q.difficulty}`),
-          q.passage && h('div.passage', rich(q.passage)),
-          h('div.stem', rich(q.stem)),
-          form,
-          status),
+          h('div.question-side',
+            h('p.quiet', `${q.skill}, ${q.difficulty}`),
+            q.passage && h('div.passage', rich(q.passage)),
+            h('div.stem', rich(q.stem))),
+          h('div.question-side', form, status)),
         chatSlot),
     );
     if (answer) reveal(false);
