@@ -139,7 +139,7 @@ This is a plan, and parts of it may change. Version 2 taught us what to fix, and
 |---|---|---|
 | Question generator | New questions that match the real test's skills, difficulty and length more closely | Planned, not built |
 | Fine-tuned model (v3) | A new fine-tune of the original Qwen3-1.7B, with thinking on | Waiting on the new data. Training hasn't started |
-| AI study coach | Explains the student's plan, points out patterns in their misses and checks in with them | Being designed |
+| AI study coach | Explains the student's plan, points out patterns in their misses and checks in with them | On the website, with the untrained model |
 
 **Why a new generator.** The v2 questions are correct, but they aren't enough like the real test:
 
@@ -150,8 +150,8 @@ This is a plan, and parts of it may change. Version 2 taught us what to fix, and
 The new generator will use College Board's published test specifications as a guide to skills and difficulty.
 The questions will still be original and checked before use.
 
-**How the coach will work.** A small model shouldn't do the planning math. Code will score each skill and build the
-schedule, then give the model a short summary, and the model will explain it and coach from it.
+**How the coach works.** A small model shouldn't do the planning math. Code scores each skill and builds the
+schedule, then gives the model a short summary, and the model explains it. Code checks the reply before a student sees it.
 
 **How we'll judge v3.** The untrained model gets tested first, and that is the "before" score. A fine-tune ships only if
 it beats that. If it does, the plan is to publish it on Hugging Face.
@@ -169,8 +169,8 @@ it beats that. If it does, the plan is to publish it on Hugging Face.
 - [x] Test Qwen3-1.7B with thinking on for all 412 questions
 - [x] Choose the model for v3: the original Qwen3-1.7B, with thinking on
 - [ ] Turn thinking on in the website's tutor
-- [ ] AI study coach (being designed)
-- [ ] Score the untrained model on coaching, as the "before" score
+- [x] AI study coach, first version, with the untrained model
+- [x] Score the untrained model on coaching, as the "before" score ([how it works](website/README.md#how-the-coach-works))
 - [ ] Decide what v3 training should focus on. Ideas, not decided: coaching, grammar and teaching quality, since math is already strong
 - [ ] Retrain until it beats the base model on both scores
 - [ ] If it wins, publish it on Hugging Face

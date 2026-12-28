@@ -107,4 +107,4 @@ result scored worse than the model it started from. We have no saved scores from
 - The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
 - The 95.9% was measured with an 8-bit copy in Ollama. The browser uses a smaller 4-bit copy that hasn't been scored.
 - The training data is still v2. The new generator and the v3 data haven't been built, and v3 training hasn't started.
-- The AI study coach is being designed and isn't on the site.
+- The AI study coach is on the site, run by the untrained model. Its speed on a real graphics card hasn't been measured.
