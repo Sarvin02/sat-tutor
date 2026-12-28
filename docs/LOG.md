@@ -84,6 +84,12 @@ result scored worse than the model it started from. We have no saved scores from
 
 **Still open:** whether coaching becomes the main thing v3 is trained on.
 
+## December 28: room to use on a big monitor
+
+- On Satya's 3440 by 1440 monitor, the pages stopped less than halfway across and the rest was empty, because every page had a fixed maximum width.
+- Large monitors now get slightly bigger text and more side by side: a third column of modules, practice areas next to each other, and the question on the left with the answers on the right. A question fills the whole window in large type, and after answering, the solution and the tutor open beside it.
+- Three columns are arranged and saved separately from two, so changing one screen's layout doesn't disturb the other. Nothing changed at laptop size.
+
 ## Where things stand
 
 - The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
