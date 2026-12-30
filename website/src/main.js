@@ -1,6 +1,6 @@
 // Starts the app: loads saved data, draws the frame, and shows the page the address asks for.
 import '@fontsource-variable/atkinson-hyperlegible-next';
-import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/saira/wdth.css';
 import '@fontsource-variable/literata';
 import 'katex/dist/katex.min.css';
 import './styles.css';
@@ -11,7 +11,7 @@ import { applyTheme, isDark } from './lib/theme.js';
 import { watchForUpdates } from './lib/updates.js';
 import { icon } from './ui/icons.js';
 import { phaseLabel } from './ui/model-card.js';
-import { rose } from './ui/rose.js';
+import { core, FULL_CHARGE } from './ui/core.js';
 import { planPage } from './pages/plan.js';
 import { practicePage } from './pages/practice.js';
 import { progressPage } from './pages/progress.js';
@@ -55,7 +55,7 @@ function frame() {
   drawStatus();
   root.replaceChildren(
     h('a.skip-link', { href: '#main', onclick: (e) => (e.preventDefault(), document.getElementById('main').focus()) }, 'Skip to content'),
-    h('header.side', h('a.brand', { href: '#/today' }, rose(), 'SAT Coach'), h('nav', { 'aria-label': 'Main' }, links), h('div.side-foot', theme, status)),
+    h('header.side', h('a.brand', { href: '#/today' }, core(FULL_CHARGE, false), 'SAT Coach'), h('nav', { 'aria-label': 'Main' }, links), h('div.side-foot', theme, status)),
     h('main', { id: 'main', tabindex: '-1' }),
   );
 }

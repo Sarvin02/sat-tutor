@@ -81,7 +81,7 @@ export function settingsPage(main) {
     h('section',
       h('h2', 'Appearance'),
       h('label.select', 'Theme', h('select', { onchange: async (e) => { await saveSetting('theme', e.target.value); applyTheme(); } },
-        [['auto', 'Match this device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => h('option', { value: v, selected: state.settings.theme === v }, t))))),
+        [['dark', 'Dark'], ['light', 'Light'], ['auto', 'Match this device']].map(([v, t]) => h('option', { value: v, selected: state.settings.theme === v }, t))))),
     h('section',
       h('h2', 'Your data'),
       h('p', 'Answers, missed questions and chats are saved only in this browser. Clearing your browsing data deletes them, so save a backup now and then, or use one to move to another computer.'),

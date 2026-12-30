@@ -9,7 +9,7 @@ const DEFAULTS = {
   testDate: null,
   minutes: 30,
   studyDays: [1, 2, 3, 4, 5],
-  theme: 'auto',
+  theme: 'dark',
   modelId: null,
   planReady: false,
   layouts: {}, // how the student arranged the pages (see layout.js)

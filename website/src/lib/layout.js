@@ -3,6 +3,7 @@
 export const TWO = ['main', 'side'];
 export const THREE = ['main', 'extra', 'side'];
 
+// 'rose' is the power core. It keeps its old name because students' saved layouts use it.
 // These need room, so they can only go in a wide column. The rest fit in any.
 const WIDE = ['rose', 'activity', 'mastery', 'scores', 'howto'];
 export const columnsFor = (id, columns = TWO) => columns.filter((c) => c !== 'side' || !WIDE.includes(id));

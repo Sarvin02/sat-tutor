@@ -1,4 +1,4 @@
-// The activity chart: one square for each day, darker or brighter red for more answers.
+// The activity chart: one square for each day, heating up from red to gold with more answers.
 import { h } from '../lib/dom.js';
 import { addDays, dayKey, formatDay, parseDay } from '../lib/dates.js';
 import { plural } from '../lib/stats.js';
