@@ -7,7 +7,6 @@ export const FULL_CHARGE = 7;
 
 const INK = '#12080a';
 const GOLD = ['#6b3a06', '#b8740f', '#f0ae2b', '#ffe7a0'];
-const RED = ['#4a040b', '#8d0d18', '#c81a26', '#ff6a5e'];
 const STEEL = ['#17161a', '#26242b', '#383640', '#5d5a68'];
 const LIGHT = (-125 * Math.PI) / 180; // where the light comes from
 const STEP = (2 * Math.PI) / FULL_CHARGE;
@@ -67,6 +66,8 @@ let drawn = 0; // each drawing needs its own name for its glow
 export function coreMarkup(charge = FULL_CHARGE, fine = true) {
   const id = `core${drawn++}`;
   const power = charge / FULL_CHARGE;
+  // The large one sits on a gold plate, so its frame is dark. Small ones sit on the page.
+  const frame = charge && !fine ? GOLD : STEEL;
   const cells = Array.from({ length: FULL_CHARGE }, (_, i) => cell(i, i < charge, fine)).join('');
   const spokes = Array.from({ length: FULL_CHARGE }, (_, i) => `M${at(30, middle(i) + STEP / 2)}L${at(56, middle(i) + STEP / 2)}`).join('');
   const lens = charge
@@ -76,7 +77,7 @@ export function coreMarkup(charge = FULL_CHARGE, fine = true) {
     : `<path fill="none" stroke="#4a4754" stroke-width="5" d="${spokes}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 2 388 388" class="core${charge ? '' : ' off'}" aria-hidden="true">
     <radialGradient id="${id}"><stop offset="0.3" stop-color="#d8f5ff"/><stop offset="0.6" stop-color="#63c8f0" stop-opacity="0.45"/><stop offset="1" stop-color="#63c8f0" stop-opacity="0"/></radialGradient>
-    ${ring(190, 176, charge ? RED : STEEL)}${ring(176, 160, charge ? RED : STEEL, true)}
+    ${ring(190, 176, frame)}${ring(176, 160, frame, true)}
     <path fill="#0f0d11" d="${shape(...Array.from({ length: FULL_CHARGE }, (_, i) => at(160, middle(i) + STEP / 2)))}"/>
     ${outline(191, fine ? 6 : 10)}${outline(160, 5)}${cells}
     ${charge ? `<circle class="lens" cx="200" cy="200" r="${fine ? 130 : 95}" fill="url(#${id})" opacity="${n(0.35 + 0.55 * power)}"/>` : ''}

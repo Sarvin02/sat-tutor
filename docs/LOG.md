@@ -102,11 +102,11 @@ result scored worse than the model it started from. We have no saved scores from
 
 **Lesson:** a small model copies an example better than it follows an instruction.
 
-## December 30: from the rose to red and gold
+## December 30: from the rose to black and gold
 
 - Satya's friends didn't like the rose, so Satya asked for a red, gold and dark look inspired by armored superheroes. The picture is our own: a seven-sided power core that lights one cell for each day in a row, drawn by code like the rose was. The site uses no film names, logos or art.
-- Red covers the large plate at the top of the home page. Gold marks what can be pressed and what has been earned. The activity chart heats up from red to gold.
-- Misses used to be amber, which would blend in with the gold, so they are now violet. Right answers are still green, and red still never means "wrong".
+- After seeing it, Satya dropped the red for black and gold with hints of blue. Gold marks what can be pressed and what has been earned. Blue is the core's light, used for small marks such as the current page and today's date, and for the coach.
+- Misses used to be amber, which would blend in with the gold, so they are now violet. Right answers are still green.
 - Dark is now the starting theme for everyone. Light is still there, in Settings and the side menu.
 - The layout and the saved arrangements didn't change.
 
