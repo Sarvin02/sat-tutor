@@ -13,7 +13,7 @@ import { activityChart } from './activity.js';
 import { icon } from './icons.js';
 import { masteryBars } from './mastery.js';
 import { meter } from './meter.js';
-import { FULL_BLOOM, rose } from './rose.js';
+import { core, FULL_CHARGE } from './core.js';
 import { scores } from './scores.js';
 
 const CHECKUP = 14;
@@ -34,7 +34,7 @@ const titleOf = (t) => (t.kind === 'domain' ? t.domain : 'Mixed set');
 const startTask = (t) => startPractice({ title: titleOf(t), filter: t.kind === 'domain' ? { domain: t.domain } : {}, count: t.count - t.done });
 const retry = (due) => startReview(due.slice(0, 20));
 
-function roseModule() {
+function coreModule() {
   const { attempts, today, due, tasks, isNew, session } = todaysWork();
   if (isNew) {
     return h('div.hero.first',
@@ -43,26 +43,26 @@ function roseModule() {
         h('p.lead', 'See exactly why an answer was wrong, and get a plan for what to practice. No account, and it works offline.'),
         h('div.actions', h('button.primary', { onclick: startCheckup }, 'Take the quick check'), h('a.button', { href: '#/practice' }, 'Choose a skill instead')),
         h('p.quiet', '14 questions, about 20 minutes, two from each area.')),
-      rose());
+      core());
   }
   const left = tasks.reduce((n, t) => n + t.count - t.done, 0) + due.length;
   const days = streak(attempts, today);
   const next = tasks.find((t) => t.done < t.count);
-  const bloom = Math.min(days, FULL_BLOOM);
+  const charge = Math.min(days, FULL_CHARGE);
   return h('div.hero',
     h('div.hero-text',
       h('h2', left ? `${plural(left, 'question')} to go today` : tasks.length ? 'Done for today' : 'Rest day'),
-      h('p.lead', bloom === FULL_BLOOM
-        ? `${days} days in a row. Your rose is in full bloom.`
-        : days ? `${plural(days, 'day')} in a row. ${plural(FULL_BLOOM - bloom, 'more day')} and your rose is in full bloom.`
-          : 'Study today and your rose starts to open, one petal for each day in a row.'),
+      h('p.lead', charge === FULL_CHARGE
+        ? `${days} days in a row. Your core is fully charged.`
+        : days ? `${plural(days, 'day')} in a row. ${plural(FULL_CHARGE - charge, 'more day')} and your core is fully charged.`
+          : 'Study today to light the first cell of your core. Each day in a row lights one more.'),
       session && h('p', `In progress: ${session.title}, question ${Math.min(session.index + 1, session.questions.length)} of ${session.questions.length}.`),
       h('div.actions',
         session ? h('a.button.primary', { href: '#/session' }, 'Continue your set')
           : due.length ? h('button.primary', { onclick: () => retry(due) }, `Retry ${plural(Math.min(due.length, 20), 'missed question')}`)
             : next ? h('button.primary', { onclick: () => startTask(next) }, next.done ? 'Continue' : 'Start')
               : h('a.button.primary', { href: '#/practice' }, 'Practice anyway'))),
-    rose(bloom));
+    core(charge));
 }
 
 function planModule() {
@@ -115,7 +115,7 @@ function streakModule() {
     const day = addDays(monday, i);
     const studied = answeredOn(attempts, day).length > 0;
     return h('li', { class: day === today ? 'today' : null },
-      rose(studied ? FULL_BLOOM : 0, false), h('span', { 'aria-hidden': 'true' }, formatDay(day, { weekday: 'short' })),
+      core(studied ? FULL_CHARGE : 0, false), h('span', { 'aria-hidden': 'true' }, formatDay(day, { weekday: 'short' })),
       h('span.sr-only', `${formatDay(day, { weekday: 'long' })}: ${studied ? 'studied' : day > today ? 'not here yet' : 'not studied'}`));
   });
   return [
@@ -163,7 +163,7 @@ function reasonsModule() {
 }
 
 export const MODULES = {
-  rose: { name: 'Your rose', draw: roseModule, bare: true },
+  rose: { name: 'Power core', draw: coreModule, bare: true },
   coach: { name: 'Your coach', draw: () => (todaysWork().isNew ? null : coachBrief()) },
   streak: { name: 'Streak', draw: streakModule },
   plan: { name: 'Today’s plan', draw: planModule },

@@ -1,8 +1,8 @@
-// Draws the tab icon from the same rose the site uses, so the two always match.
+// Draws the tab icon from the same power core the site uses, so the two always match.
 import { writeFileSync } from 'node:fs';
-import { roseMarkup } from '../src/ui/rose.js';
+import { coreMarkup } from '../src/ui/core.js';
 
-const drawing = roseMarkup().replace(/<svg[^>]*>|<\/svg>/g, '').replace(/\s*\n\s*/g, '');
-// Cropped closer than on the page, so the flower stays readable at tab size.
+// The bolder drawing, because a tab shows it at about 16 pixels.
+const drawing = coreMarkup(undefined, false).replace(/<svg[^>]*>|<\/svg>/g, '').replace(/\s*\n\s*/g, '');
 writeFileSync(new URL('../public/icon.svg', import.meta.url),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -4 400 400"><rect x="4" y="-4" width="400" height="400" fill="#12090b"/>${drawing}</svg>\n`);
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 400 400"><rect y="-4" width="400" height="400" fill="#070708"/>${drawing}</svg>\n`);

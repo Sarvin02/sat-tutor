@@ -94,7 +94,7 @@ export function board(main, page, title) {
     if (!arranging) return tray.replaceChildren();
     const hidden = hiddenFrom(layout, KNOWN);
     fill(tray, h('div.tray',
-      h('div.tray-row', h('p', 'Drag a module by its bar, or use its buttons. The rose, Activity and other wide ones stay in the wide columns.'),
+      h('div.tray-row', h('p', 'Drag a module by its bar, or use its buttons. The power core, Activity and other wide ones stay in the wide columns.'),
         h('button.quiet-button', { onclick: () => { layout = layoutFor(page, {}, KNOWN, names); draw(); save(); news.textContent = 'Back to the original layout.'; } }, 'Reset this page')),
       hidden.length > 0 && h('div.tray-row', h('strong', 'Add'), hidden.map((id) => h('button.chip', {
         onclick: () => {
