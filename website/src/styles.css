@@ -1,35 +1,34 @@
-/* The look: black and gold plates, cut at the corners, around a glowing power core. Gold marks
-   what you can press and what you've earned. Blue is the core's light, kept for small marks that
-   say "you are here" and for the coach. Right answers are green and misses are violet, and both
-   also differ in shape. */
+/* The look: black plates, cut at the corners, around a glowing power core. Gold is the metal: the
+   core, edges and buttons. Blue is the core's light: progress, links, the coach, and "you are
+   here". Right answers are green and misses are violet, and both also differ in shape. */
 :root {
   color-scheme: dark;
   --paper: #111113;
   --desk: #070708;
   --ink: #f5f2ec;
   --soft: #b3b0b8;
-  --accent: #f6c863;
+  --accent: #86d5f7;
   --line: #36342f;
   --tint: #23211d;
   --mark: #f5f2ec;
   --on-mark: #111113;
   --spark: #6fd0f5;
-  --action: #f3b32b;
-  --fill: #f3b32b;
-  --action-deep: #ffcf62;
+  --action: #d4a347;
+  --fill: #4db9e6;
+  --action-deep: #e4ba66;
   --on-action: #1a1204;
   --right: #63cf98;
   --right-tint: #11291e;
   --miss: #bba8ff;
   --miss-tint: #25203c;
-  --hero: #1c1b19;
-  --hero-deep: #e9aa27;
+  --hero: #0b0b0c;
+  --hero-deep: #1b1a19;
   --hero-ink: #fff7e8;
   --shade-0: #26252a;
-  --shade-1: #4d380b;
-  --shade-2: #94690f;
-  --shade-3: #e0a326;
-  --shade-4: #ffe59a;
+  --shade-1: #14313f;
+  --shade-2: #1f5f7d;
+  --shade-3: #3a9fcb;
+  --shade-4: #b3eaff;
   --ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --reading: 'Literata Variable', Georgia, serif;
   --display: 'Saira Variable', 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
@@ -40,25 +39,25 @@
   --desk: #efeeeb;
   --ink: #1a1815;
   --soft: #625e57;
-  --accent: #7a5300;
+  --accent: #0b5f82;
   --line: #d9d6cf;
   --tint: #f4f1ea;
   --mark: #1a1815;
   --on-mark: #ffffff;
   --spark: #0b6c94;
   --action: #1a1815;
-  --fill: #a87400;
+  --fill: #1d86b2;
   --action-deep: #3a352c;
-  --on-action: #ffd45e;
+  --on-action: #f0d596;
   --right: #1b7547;
   --right-tint: #e2f3e9;
   --miss: #5a3fb5;
   --miss-tint: #ece8fa;
   --shade-0: #e8e6e1;
-  --shade-1: #f5da94;
-  --shade-2: #dfab35;
-  --shade-3: #a26f0e;
-  --shade-4: #4c3203;
+  --shade-1: #bfe3f2;
+  --shade-2: #6dbbdc;
+  --shade-3: #1f7fa8;
+  --shade-4: #0b3d54;
 }
 
 * { box-sizing: border-box; }
@@ -216,7 +215,7 @@ main > .board, main > .page-head, main > .tray-slot { max-width: none; }
 .stats dt { order: 1; color: var(--soft); font-size: 0.875rem; }
 
 /* ---- Today ---- */
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); background: linear-gradient(112deg, var(--hero) 62%, var(--hero-deep) calc(62% + 1px)); color: var(--hero-ink); border-radius: 0 28px; }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); background: radial-gradient(circle at calc(100% - 9rem) 50%, rgb(77 185 230 / 0.42), transparent 13rem), linear-gradient(112deg, var(--hero) 62%, #d4a347 calc(62% + 1px) calc(62% + 4px), var(--hero-deep) calc(62% + 5px)); color: var(--hero-ink); border: 1.5px solid var(--line); border-radius: 0 28px; }
 .hero h2 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); line-height: 1.08; text-wrap: balance; }
 .numbers { display: grid; gap: 0.75rem; }
 .reason-list { list-style: none; }
@@ -224,11 +223,11 @@ main > .board, main > .page-head, main > .tray-slot { max-width: none; }
 .hero-text { display: grid; gap: 0.75rem; justify-items: start; min-width: 0; }
 .hero .core { width: clamp(9rem, 17vw, 13rem); }
 .hero .quiet { color: #c9c2b2; }
-.hero .primary, .hero .primary:hover { background: #f3b32b; border-color: #f3b32b; color: #1a1204; }
-.hero .primary:hover { background: #ffcf62; border-color: #ffcf62; }
+.hero .primary, .hero .primary:hover { background: #d4a347; border-color: #d4a347; color: #1a1204; }
+.hero .primary:hover { background: #e4ba66; border-color: #e4ba66; }
 .hero :focus-visible { outline-color: #6fd0f5; }
 .hero .button:not(.primary) { color: var(--hero-ink); border-color: #7d7360; }
-.hero .button:not(.primary):hover { background: #322c1f; border-color: #f3b32b; }
+.hero .button:not(.primary):hover { background: #322c1f; border-color: #d4a347; }
 @media (prefers-reduced-motion: no-preference) {
   /* The cells light one after another, then the lens comes up. */
   .hero .cell.on { animation: open 0.4s calc(var(--day) * 0.1s) backwards ease-out; }
@@ -247,6 +246,8 @@ main > .board, main > .page-head, main > .tray-slot { max-width: none; }
 .focus-tiles button { min-height: 2rem; padding: 0; }
 .tasks { list-style: none; border-top: 1.5px solid var(--line); }
 .tasks li { display: grid; grid-template-columns: minmax(10rem, 1.2fr) minmax(0, 1fr) 7rem; gap: 0.5rem 1.5rem; align-items: center; min-height: 4.75rem; padding: 0.8rem 0; border-bottom: 1.5px solid var(--line); }
+/* A list of gold buttons is too much gold, so these stay black until pointed at. */
+:root:not([data-theme='light']) .tasks .primary:not(:hover) { background: transparent; border-color: #6d5a33; color: var(--ink); }
 .tasks .complete h3 { color: var(--soft); }
 @container (max-width: 34rem) {
   .tasks li { grid-template-columns: minmax(0, 1fr) auto; }
@@ -425,13 +426,13 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
 .scores > div:has(.score-chart) { width: 100%; overflow-x: auto; }
 .grid-line { stroke: var(--line); }
 .axis { fill: var(--soft); font: 400 13px var(--ui); }
-.score-line { fill: none; stroke: var(--action); stroke-width: 2; stroke-linejoin: round; }
-.score-dot { stroke: var(--action); stroke-width: 2; }
-.score-dot.official, .key-dot.official { fill: var(--action); background: var(--action); }
+.score-line { fill: none; stroke: var(--fill); stroke-width: 2; stroke-linejoin: round; }
+.score-dot { stroke: var(--fill); stroke-width: 2; }
+.score-dot.official, .key-dot.official { fill: var(--fill); background: var(--fill); }
 .score-dot.practice { fill: var(--paper); }
 .score-label { fill: var(--ink); font: 700 15px var(--ui); }
 .score-key { display: flex; align-items: center; gap: 0.4rem; }
-.key-dot { width: 0.7rem; height: 0.7rem; border: 2px solid var(--action); border-radius: 50%; }
+.key-dot { width: 0.7rem; height: 0.7rem; border: 2px solid var(--fill); border-radius: 50%; }
 .key-dot.practice { margin-left: 0.9rem; }
 .score-list { list-style: none; width: 100%; }
 .score-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
@@ -458,7 +459,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
 .chat-list a { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-top: 0.35rem; }
 .chat-list a[aria-current] { font-weight: 700; color: var(--ink); }
 .chat-list button { padding: 0; min-height: 2rem; font-size: 0.875rem; font-weight: 500; color: var(--soft); }
-.model-card { display: grid; gap: 0.75rem; justify-items: start; padding: 1.25rem 1.5rem 1.5rem; border: 1.5px solid var(--accent); border-radius: 12px; }
+.model-card { display: grid; gap: 0.75rem; justify-items: start; padding: 1.25rem 1.5rem 1.5rem; border: 1.5px solid var(--line); border-radius: 12px; }
 .model-card progress { width: min(100%, 26rem); height: 0.75rem; }
 .model-choice { display: grid; gap: 0.75rem; }
 .model-choice legend { font-weight: 650; margin-bottom: 0.5rem; }
@@ -567,7 +568,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2
   main { border-left: 0; padding-bottom: 7rem; }
   .chat-form { bottom: 3.5rem; }
   .hero { flex-direction: column-reverse; align-items: flex-start; }
-  .hero { background: linear-gradient(172deg, var(--hero-deep) 12.5rem, var(--hero) calc(12.5rem + 1px)); }
+  .hero { background: radial-gradient(circle at 7rem 7rem, rgb(77 185 230 / 0.42), transparent 11rem), linear-gradient(172deg, var(--hero-deep) 12.5rem, #d4a347 calc(12.5rem + 1px) calc(12.5rem + 4px), var(--hero) calc(12.5rem + 5px)); }
   .hero .core { width: 11rem; }
   .area-skills li { grid-template-columns: minmax(0, 1fr) 4rem 5.5rem; }
   .tasks li { grid-template-columns: minmax(0, 1fr) auto; }

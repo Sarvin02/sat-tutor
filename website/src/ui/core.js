@@ -6,7 +6,7 @@
 export const FULL_CHARGE = 7;
 
 const INK = '#12080a';
-const GOLD = ['#6b3a06', '#b8740f', '#f0ae2b', '#ffe7a0'];
+const GOLD = ['#50360f', '#946a26', '#d4a347', '#f7e6b8'];
 const STEEL = ['#17161a', '#26242b', '#383640', '#5d5a68'];
 const LIGHT = (-125 * Math.PI) / 180; // where the light comes from
 const STEP = (2 * Math.PI) / FULL_CHARGE;
@@ -66,8 +66,7 @@ let drawn = 0; // each drawing needs its own name for its glow
 export function coreMarkup(charge = FULL_CHARGE, fine = true) {
   const id = `core${drawn++}`;
   const power = charge / FULL_CHARGE;
-  // The large one sits on a gold plate, so its frame is dark. Small ones sit on the page.
-  const frame = charge && !fine ? GOLD : STEEL;
+  const frame = charge ? GOLD : STEEL;
   const cells = Array.from({ length: FULL_CHARGE }, (_, i) => cell(i, i < charge, fine)).join('');
   const spokes = Array.from({ length: FULL_CHARGE }, (_, i) => `M${at(30, middle(i) + STEP / 2)}L${at(56, middle(i) + STEP / 2)}`).join('');
   const lens = charge

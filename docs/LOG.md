@@ -110,6 +110,11 @@ result scored worse than the model it started from. We have no saved scores from
 - Dark is now the starting theme for everyone. Light is still there, in Settings and the side menu.
 - The layout and the saved arrangements didn't change.
 
+## December 31: more black and blue, less yellow
+
+- On the live site, there was too much bright yellow. The gold is now a deeper metal color, the big gold plate behind the power core is black with a thin gold edge, and the buttons in lists are black with a gold outline. Full gold is kept for the main button on a page and the power core.
+- Satya then asked for more blue. Progress bars, the activity chart, the score chart and links are now blue, like the light in the core, and the core casts a blue glow on its panel.
+
 ## Where things stand
 
 - The site's tutor is the original Qwen3-1.7B with thinking **off**. Turning it on is planned but not done.
